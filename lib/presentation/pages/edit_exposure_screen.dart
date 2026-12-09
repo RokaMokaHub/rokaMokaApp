@@ -611,78 +611,83 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 elevation: 2,
                 shadowColor: Colors.black12,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
-                    vertical: 10,
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          gradient: AppColors.brandGradient,
-                          borderRadius: BorderRadius.circular(AppRadius.sm),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => _selectExhibition(ex),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            gradient: AppColors.brandGradient,
+                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                          ),
+                          child: const Icon(
+                            Icons.image_outlined,
+                            color: Colors.white,
+                            size: 22,
+                          ),
                         ),
-                        child: const Icon(
-                          Icons.image_outlined,
-                          color: Colors.white,
-                          size: 22,
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              ex['name'] as String? ?? '',
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 15,
-                              ),
-                            ),
-                            if (ex['description'] != null &&
-                                (ex['description'] as String).isNotEmpty)
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
                               Text(
-                                ex['description'] as String,
-                                maxLines: 1,
+                                ex['name'] as String? ?? '',
+                                semanticsLabel:
+                                    'Editar exposição ${ex['name'] ?? ''}',
+                                maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: AppColors.textSecondary,
-                                  fontSize: 13,
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 15,
                                 ),
                               ),
-                          ],
+                              if (ex['description'] != null &&
+                                  (ex['description'] as String).isNotEmpty)
+                                Text(
+                                  ex['description'] as String,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: AppColors.textSecondary,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(
-                        icon: Icon(Icons.edit_outlined, color: AppColors.brand),
-                        tooltip: 'Editar exposição',
-                        onPressed: () => _selectExhibition(ex),
-                      ),
-                      IconButton(
-                        icon: Icon(
-                          Icons.workspace_premium_outlined,
-                          color:
-                              _emblemByExhibitionId.containsKey(exId)
-                                  ? AppColors.brand
-                                  : AppColors.brand,
+                        IconButton(
+                          icon: Icon(
+                            Icons.workspace_premium_outlined,
+                            color:
+                                _emblemByExhibitionId.containsKey(exId)
+                                    ? AppColors.brand
+                                    : AppColors.brand,
+                          ),
+                          tooltip: 'Gerenciar emblema',
+                          onPressed: () => _gerenciarEmblema(ex),
                         ),
-                        tooltip: 'Gerenciar emblema',
-                        onPressed: () => _gerenciarEmblema(ex),
-                      ),
-                      IconButton(
-                        icon: const Icon(
-                          Icons.delete_outline,
-                          color: Colors.red,
+                        IconButton(
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            color: Colors.red,
+                          ),
+                          tooltip: 'Excluir exposição',
+                          onPressed:
+                              _isDeleting
+                                  ? null
+                                  : () => _excluirExposicao(exId),
                         ),
-                        tooltip: 'Excluir exposição',
-                        onPressed:
-                            _isDeleting ? null : () => _excluirExposicao(exId),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               );
