@@ -191,7 +191,7 @@ Widget _buildStack(int emblemCount, int starCount) {
         spacing: 20,
         children: [
           _buildCards(emblemCount, ['rotas', 'completas']),
-          _buildCards(starCount, ['QR', 'Code coletados']),
+          _buildCards(starCount, ['QR Codes', 'coletados']),
         ],
       ),
     ],
