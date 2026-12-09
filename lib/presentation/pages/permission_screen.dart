@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
@@ -196,33 +197,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 90,
-        title: const Text(
-          'Gerenciar Permissões',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        leading: IconButton(
-          tooltip: 'Voltar',
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: widget.onBack,
-        ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: AppColors.brandGradient,
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(AppRadius.xl),
-              bottomRight: Radius.circular(AppRadius.xl),
-            ),
-          ),
-        ),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(36),
-            bottomRight: Radius.circular(36),
-          ),
-        ),
+      appBar: AppGradientAppBar(
+        title: 'Gerenciar Permissões',
+        onBack: widget.onBack,
       ),
       body:
           _isLoading

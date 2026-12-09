@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:flutter/services.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
@@ -87,36 +88,10 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.surfaceMuted,
-      appBar: AppBar(
-        toolbarHeight: 90,
-        title: Text(
-          title,
-          style: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-        leading: IconButton(
-          tooltip: 'Voltar',
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: _isSaving ? null : _handleBack,
-        ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: AppColors.brandGradient,
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(AppRadius.xl),
-              bottomRight: Radius.circular(AppRadius.xl),
-            ),
-          ),
-        ),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(36),
-            bottomRight: Radius.circular(36),
-          ),
-        ),
+      appBar: AppGradientAppBar(
+        title: title,
+        onBack: _handleBack,
+        backEnabled: !_isSaving,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

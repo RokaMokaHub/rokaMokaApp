@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
@@ -546,38 +547,8 @@ class EditExposureScreenState extends State<EditExposureScreen> {
     );
   }
 
-  AppBar _buildAppBar() {
-    return AppBar(
-      toolbarHeight: 90,
-      title: Text(
-        _step == 0 ? 'Editar Exposição' : 'Editar Exposição',
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-      centerTitle: true,
-      leading: IconButton(
-        tooltip: 'Voltar',
-        icon: const Icon(Icons.arrow_back, color: Colors.white),
-        onPressed: handleBack,
-      ),
-      flexibleSpace: Container(
-        decoration: BoxDecoration(
-          gradient: AppColors.brandGradient,
-          borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(AppRadius.xl),
-            bottomRight: Radius.circular(AppRadius.xl),
-          ),
-        ),
-      ),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(36),
-          bottomRight: Radius.circular(36),
-        ),
-      ),
-    );
+  PreferredSizeWidget _buildAppBar() {
+    return AppGradientAppBar(title: 'Editar Exposição', onBack: handleBack);
   }
 
   // ── Etapa 0: lista de exposições ──────────────────────────────────────────

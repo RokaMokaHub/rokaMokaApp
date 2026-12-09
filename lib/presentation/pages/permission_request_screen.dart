@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/domain/services/request_role_service.dart';
@@ -161,33 +162,9 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        toolbarHeight: 90,
-        title: const Text(
-          'Solicitar Permissão',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        leading: IconButton(
-          tooltip: 'Voltar',
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: widget.onBack,
-        ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: AppColors.brandGradient,
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(AppRadius.xl),
-              bottomRight: Radius.circular(AppRadius.xl),
-            ),
-          ),
-        ),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(36),
-            bottomRight: Radius.circular(36),
-          ),
-        ),
+      appBar: AppGradientAppBar(
+        title: 'Solicitar Permissão',
+        onBack: widget.onBack,
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
