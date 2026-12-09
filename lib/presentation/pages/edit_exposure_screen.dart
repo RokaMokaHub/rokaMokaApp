@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/form_validation.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
@@ -209,7 +210,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
   // ── Salvar ────────────────────────────────────────────────────────────────
 
   Future<void> _salvarEdicao() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!validateAndScrollToFirstError(_formKey)) return;
 
     if (_localSelecionadoId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
