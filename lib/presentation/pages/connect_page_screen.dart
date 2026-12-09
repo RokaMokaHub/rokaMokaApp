@@ -356,6 +356,25 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                         : AppColors.error,
                                               ),
                                             ),
+                                            contentPadding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 26.0,
+                                                  vertical: AppSpacing.sm,
+                                                ),
+                                            enabledBorder: _loginFieldBorder(
+                                              AppColors.brand,
+                                            ),
+                                            focusedBorder: _loginFieldBorder(
+                                              AppColors.brand,
+                                            ),
+                                            errorBorder: _loginFieldBorder(
+                                              AppColors.error,
+                                            ),
+                                            focusedErrorBorder:
+                                                _loginFieldBorder(
+                                                  AppColors.error,
+                                                ),
+                                            errorMaxLines: 2,
                                             errorText:
                                                 _submitted
                                                     ? _usernameErrorText
@@ -404,6 +423,25 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                         : AppColors.error,
                                               ),
                                             ),
+                                            contentPadding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 26.0,
+                                                  vertical: AppSpacing.sm,
+                                                ),
+                                            enabledBorder: _loginFieldBorder(
+                                              AppColors.brand,
+                                            ),
+                                            focusedBorder: _loginFieldBorder(
+                                              AppColors.brand,
+                                            ),
+                                            errorBorder: _loginFieldBorder(
+                                              AppColors.error,
+                                            ),
+                                            focusedErrorBorder:
+                                                _loginFieldBorder(
+                                                  AppColors.error,
+                                                ),
+                                            errorMaxLines: 2,
                                             errorText:
                                                 _submitted
                                                     ? _passwordErrorText
@@ -514,3 +552,9 @@ class _ConnectPageState extends State<ConnectScreen> {
     );
   }
 }
+
+/// Contorno dos campos do login, igual ao do cadastro.
+OutlineInputBorder _loginFieldBorder(Color color) => OutlineInputBorder(
+  borderRadius: BorderRadius.circular(30),
+  borderSide: BorderSide(color: color, width: 2),
+);
