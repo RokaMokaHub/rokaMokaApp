@@ -38,6 +38,7 @@ InputDecoration _fieldDecoration(String label, {bool alignLabel = false}) {
     errorBorder: _fieldErrorBorder,
     focusedErrorBorder: _fieldErrorBorder,
     alignLabelWithHint: alignLabel,
+    errorMaxLines: 2,
   );
 }
 
