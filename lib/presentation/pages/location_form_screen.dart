@@ -193,8 +193,8 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
     Iterable<String>? autofillHints,
   }) {
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(28),
-      borderSide: const BorderSide(color: AppColors.brand, width: 1.5),
+      borderRadius: BorderRadius.circular(AppRadius.pill),
+      borderSide: const BorderSide(color: AppColors.brand, width: 2),
     );
 
     return TextFormField(
@@ -216,13 +216,13 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
         suffixIcon: suffixIcon,
         border: border,
         enabledBorder: border.copyWith(
-          borderSide: const BorderSide(color: AppColors.brand, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.brand, width: 2),
         ),
         focusedBorder: border.copyWith(
           borderSide: const BorderSide(color: AppColors.brand, width: 2),
         ),
         errorBorder: border.copyWith(
-          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
         ),
         focusedErrorBorder: border.copyWith(
           borderSide: const BorderSide(color: AppColors.error, width: 2),

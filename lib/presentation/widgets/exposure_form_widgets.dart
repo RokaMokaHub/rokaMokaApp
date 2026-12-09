@@ -19,6 +19,11 @@ const OutlineInputBorder _fieldBorder = OutlineInputBorder(
   borderSide: BorderSide(color: AppColors.brand, width: _fieldBorderWidth),
 );
 
+const OutlineInputBorder _fieldErrorBorder = OutlineInputBorder(
+  borderRadius: BorderRadius.all(Radius.circular(_fieldRadius)),
+  borderSide: BorderSide(color: AppColors.error, width: _fieldBorderWidth),
+);
+
 InputDecoration _fieldDecoration(String label, {bool alignLabel = false}) {
   return InputDecoration(
     labelText: label,
@@ -30,6 +35,8 @@ InputDecoration _fieldDecoration(String label, {bool alignLabel = false}) {
     border: _fieldBorder,
     enabledBorder: _fieldBorder,
     focusedBorder: _fieldBorder,
+    errorBorder: _fieldErrorBorder,
+    focusedErrorBorder: _fieldErrorBorder,
     alignLabelWithHint: alignLabel,
   );
 }
