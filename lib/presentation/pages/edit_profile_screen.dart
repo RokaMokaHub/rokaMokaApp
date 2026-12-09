@@ -7,8 +7,9 @@ import 'package:roka_moka_app/presentation/widgets/password_text_field.dart';
 import '../../domain/services/auth_service.dart';
 import '../../domain/services/user_service.dart';
 
-// ignore: use_key_in_widget_constructors
 class EditProfileScreen extends StatefulWidget {
+  const EditProfileScreen({super.key});
+
   @override
   State<EditProfileScreen> createState() => _EditProfileState();
 }
@@ -98,7 +99,7 @@ class _EditProfileState extends State<EditProfileScreen> {
             _appBar(context),
             _buildStack(),
             Padding(
-              padding: EdgeInsets.symmetric(
+              padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.md,
                 vertical: 20,
               ),
@@ -106,7 +107,7 @@ class _EditProfileState extends State<EditProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 20,
                 children: [
-                  Text(
+                  const Text(
                     'Editar perfil',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
                     textAlign: TextAlign.left,
@@ -134,28 +135,32 @@ Widget _textField(String placeholder, TextEditingController textController) {
     controller: textController,
     enabled: false,
     decoration: InputDecoration(
-      contentPadding: EdgeInsets.symmetric(
+      contentPadding: const EdgeInsets.symmetric(
         vertical: 10,
         horizontal: AppSpacing.sm,
       ),
       hintText: placeholder,
-      hintStyle: TextStyle(color: AppColors.textHint),
-      suffixIcon: Icon(Icons.edit, color: AppColors.textHint, size: 18.86),
+      hintStyle: const TextStyle(color: AppColors.textHint),
+      suffixIcon: const Icon(
+        Icons.edit,
+        color: AppColors.textHint,
+        size: 18.86,
+      ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppRadius.pill),
-        borderSide: BorderSide(color: AppColors.borderStrong, width: 2),
+        borderSide: const BorderSide(color: AppColors.borderStrong, width: 2),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppRadius.pill),
-        borderSide: BorderSide(color: AppColors.brand, width: 2),
+        borderSide: const BorderSide(color: AppColors.brand, width: 2),
       ),
       disabledBorder: OutlineInputBorder(
         // 👈 Estilo quando desabilitado
         borderRadius: BorderRadius.circular(AppRadius.pill),
-        borderSide: BorderSide(color: AppColors.borderStrong, width: 2),
+        borderSide: const BorderSide(color: AppColors.borderStrong, width: 2),
       ),
     ),
-    style: TextStyle(height: 1.2),
+    style: const TextStyle(height: 1.2),
   );
 }
 
@@ -166,7 +171,7 @@ Widget _buildStack() {
         children: [
           Container(
             height: 100,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: AppColors.brandDark,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(80),
@@ -185,7 +190,7 @@ Widget _buildStack() {
             shape: BoxShape.circle,
             color: AppColors.divider,
             border: Border.all(color: Colors.white, width: 2),
-            image: DecorationImage(
+            image: const DecorationImage(
               image: AssetImage('lib/presentation/assets/images/user_icon.png'),
               fit: BoxFit.none,
             ),
@@ -198,18 +203,18 @@ Widget _buildStack() {
 
 Widget _appBar(BuildContext context) {
   return Container(
-    padding: EdgeInsets.only(
+    padding: const EdgeInsets.only(
       top: 40,
       left: AppSpacing.md,
       right: AppSpacing.md,
     ),
-    decoration: BoxDecoration(color: AppColors.brandDark),
+    decoration: const BoxDecoration(color: AppColors.brandDark),
     child: Row(
       children: [
         IconButton(
           tooltip: 'Voltar',
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
           splashColor: Colors.transparent,
           iconSize: 30,
         ),

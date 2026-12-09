@@ -28,26 +28,23 @@ class BottomNavBar extends StatelessWidget {
     required this.onShowLocations,
   });
 
-  List<Map<String, dynamic>> getNavItems(UserRole role) {
-    final items = [
-      {'icon': Icons.person_outline_rounded, 'label': 'Perfil'},
-      // {'icon': Icons.gps_fixed_sharp, 'label': 'Explorar'}, //retirado no mvp
-      {'icon': Icons.qr_code_scanner, 'label': 'Capturar'},
-      {'icon': FontAwesomeIcons.box, 'label': 'Coleções'},
-      {'icon': FontAwesomeIcons.medal, 'label': 'Emblemas'},
+  List<_NavItem> _navItems(UserRole role) {
+    return [
+      const _NavItem(Icons.person_outline_rounded, 'Perfil'),
+      // _NavItem(Icons.gps_fixed_sharp, 'Explorar'), // retirado no MVP
+      const _NavItem(Icons.qr_code_scanner, 'Capturar'),
+      const _NavItem(FontAwesomeIcons.box, 'Coleções'),
+      const _NavItem(FontAwesomeIcons.medal, 'Emblemas'),
+      if (role == UserRole.comum || role == UserRole.anon)
+        const _NavItem(
+          FontAwesomeIcons.bell,
+          'Cargo',
+          tooltip: 'Solicitar cargo',
+          isRequestRole: true,
+        )
+      else
+        const _NavItem(Icons.more_horiz, 'Mais'),
     ];
-
-    if (role == UserRole.comum || role == UserRole.anon) {
-      items.add({
-        'icon': FontAwesomeIcons.bell,
-        'label': 'Cargo',
-        'tooltip': 'Solicitar cargo',
-      });
-    } else {
-      items.add({'icon': Icons.more_horiz, 'label': 'Mais'});
-    }
-
-    return items;
   }
 
   void _handleNavigation(int index, BuildContext context, UserRole role) {
@@ -67,7 +64,7 @@ class BottomNavBar extends StatelessWidget {
           Navigator.pushNamed(context, permissionRequestRoute);
           break;
         case UserRole.anon:
-          final snackBar = SnackBarRejeitada(
+          final snackBar = const SnackBarRejeitada(
             titulo: "Usuário anônimo não pode solicitar cargo!",
             subtitulo: "Crie uma conta para solicitar.",
           ).buildSnackBar(context);
@@ -234,7 +231,7 @@ class BottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final role = context.watch<UserProvider>().role;
-    final items = getNavItems(role);
+    final items = _navItems(role);
     final isAnon = role == UserRole.anon;
 
     return BottomNavigationBar(
@@ -255,13 +252,12 @@ class BottomNavBar extends StatelessWidget {
       onTap: (index) => _handleNavigation(index, context, role),
       items:
           items.map((item) {
-            final isSolicitarCargo = item['label'] == 'Cargo';
-            final isDisabled = isAnon && isSolicitarCargo;
+            final isDisabled = isAnon && item.isRequestRole;
 
             return BottomNavigationBarItem(
-              icon: _buildIcon(item['icon'], isDisabled ? Colors.grey : null),
-              label: item['label'] as String,
-              tooltip: item['tooltip'] as String?,
+              icon: _buildIcon(item.icon, isDisabled ? Colors.grey : null),
+              label: item.label,
+              tooltip: item.tooltip,
             );
           }).toList(),
     );
@@ -270,7 +266,7 @@ class BottomNavBar extends StatelessWidget {
   /// Constrói o ícone tratando tanto ícones do Material (`IconData`) quanto do
   /// Font Awesome (`FaIconData`, introduzido no font_awesome_flutter 11), que
   /// não são mais `IconData` e exigem o widget `FaIcon`.
-  Widget _buildIcon(Object? icon, Color? color) {
+  Widget _buildIcon(Object icon, Color? color) {
     final Widget glyph;
     if (icon is FaIconData) {
       // Glifos do Font Awesome preenchem mais a caixa que os do Material;
@@ -287,4 +283,22 @@ class BottomNavBar extends StatelessWidget {
       child: Center(child: glyph),
     );
   }
+}
+
+/// Item da barra inferior. `icon` é `IconData` (Material) ou `FaIconData`
+/// (Font Awesome), que não têm supertipo comum além de `Object`.
+class _NavItem {
+  final Object icon;
+  final String label;
+  final String? tooltip;
+
+  /// Item "Cargo" (solicitar cargo), desabilitado para usuário anônimo.
+  final bool isRequestRole;
+
+  const _NavItem(
+    this.icon,
+    this.label, {
+    this.tooltip,
+    this.isRequestRole = false,
+  });
 }

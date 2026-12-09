@@ -21,10 +21,10 @@ class _HomeControllerState extends State<HomeController> {
   int _currentIndex = 0;
   int _lastActiveMainIndex = 0;
   Widget? _modalPageContent;
-  final ProfileScreen _profileScreen = ProfileScreen();
+  final ProfileScreen _profileScreen = const ProfileScreen();
   // final ExplorerScreen _explorarScreen = ExplorerScreen();
-  final CollectionsScreen _collectionsScreen = CollectionsScreen();
-  final EmblemsScreen _emblemsScreen = EmblemsScreen();
+  final CollectionsScreen _collectionsScreen = const CollectionsScreen();
+  final EmblemsScreen _emblemsScreen = const EmblemsScreen();
   late final List<Widget> _contentPages;
 
   late final CreateExposureScreen _createExposureScreenInstance;
@@ -90,12 +90,13 @@ class _HomeControllerState extends State<HomeController> {
     });
   }
 
+  /// Após cadastrar uma exposição, abre Coleções. A aba é montada de novo
+  /// (as abas não ficam vivas fora da tela), então a lista recarrega.
   void _goBackToCollections() {
     setState(() {
       _modalPageContent = null;
       _currentIndex = 2;
       _lastActiveMainIndex = 2;
-      _contentPages[2] = CollectionsScreen();
     });
   }
 

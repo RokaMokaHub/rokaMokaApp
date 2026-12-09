@@ -9,15 +9,14 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../widgets/urgent_alert_dialog.dart';
 
-// ignore: use_key_in_widget_constructors
 class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  // Presumi que a Perfil é a página inicial após o login, então currentIndex = 0;
-  int currentIndex = 0;
   final authService = AuthService();
   final userService = UserService();
   String _appVersion = '';
@@ -26,12 +25,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String? _userName;
   int _emblemCount = 0;
   int _starCount = 0;
-
-  void onTap(int index) {
-    setState(() {
-      currentIndex = index;
-    });
-  }
 
   @override
   void initState() {
@@ -93,7 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       top: AppTabHeader.topPadding(context, designTop: 80),
                       bottom: 20,
                     ),
-                    decoration: BoxDecoration(color: AppColors.brandDark),
+                    decoration: const BoxDecoration(color: AppColors.brandDark),
                     child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -105,7 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               shape: BoxShape.circle,
                               color: AppColors.divider,
                               border: Border.all(color: Colors.white, width: 2),
-                              image: DecorationImage(
+                              image: const DecorationImage(
                                 image: AssetImage(
                                   'lib/presentation/assets/images/user_icon.png',
                                 ),
@@ -113,7 +106,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                           ),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
                           Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: AppSpacing.md,
@@ -154,7 +147,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: Text(
                       _appVersion,
-                      style: TextStyle(fontSize: 12, color: Colors.black45),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.black45,
+                      ),
                     ),
                   ),
                 ],
@@ -174,7 +170,7 @@ Widget _buildStack(int emblemCount, int starCount) {
         children: [
           Container(
             height: 40,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: AppColors.brandDark,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(80),
@@ -201,18 +197,18 @@ Widget _buildCards(int quantity, List<String> texts) {
   return Container(
     width: 158,
     height: 90,
-    decoration: BoxDecoration(
+    decoration: const BoxDecoration(
       color: AppColors.divider,
       borderRadius: BorderRadius.all(Radius.circular(15)),
     ),
     child: Padding(
-      padding: EdgeInsets.all(0.0),
+      padding: const EdgeInsets.all(0.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             quantity.toString(),
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
               color: AppColors.textSecondary,
@@ -220,7 +216,7 @@ Widget _buildCards(int quantity, List<String> texts) {
           ),
           Text(
             texts.first,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
               color: AppColors.textSecondary,
@@ -228,7 +224,7 @@ Widget _buildCards(int quantity, List<String> texts) {
           ),
           Text(
             texts.last,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
               color: AppColors.textSecondary,
@@ -242,7 +238,7 @@ Widget _buildCards(int quantity, List<String> texts) {
 
 Widget _buildListButtons(BuildContext context) {
   return Padding(
-    padding: EdgeInsetsDirectional.only(
+    padding: const EdgeInsetsDirectional.only(
       start: AppSpacing.md,
       end: AppSpacing.md,
     ),
@@ -262,7 +258,7 @@ Widget _buildButton(String descrButton, BuildContext context) {
     width: double.infinity,
     height: 48,
     decoration: BoxDecoration(
-      gradient: LinearGradient(
+      gradient: const LinearGradient(
         colors: [AppColors.brandDark, AppColors.brand], // Cores do degradê
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
@@ -306,7 +302,7 @@ Widget _buildButton(String descrButton, BuildContext context) {
       ),
       child: Text(
         descrButton,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w600,
           color: Colors.white,
