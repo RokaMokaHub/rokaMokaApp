@@ -105,15 +105,16 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
     if (_errorMessage != null) {
       return AppStateView.error(
         title: 'Erro ao carregar coleções',
-        titleStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        message: 'Verifique sua conexão e tente novamente.',
         onRetry: _loadExhibitions,
       );
     }
 
     if (_colecoes.isEmpty) {
       return const AppStateView(
-        title: 'Nenhuma exposição disponível.',
-        titleStyle: TextStyle(color: Colors.grey),
+        icon: Icons.collections_outlined,
+        title: 'Nenhuma exposição disponível',
+        message: 'Quando houver exposições, elas aparecerão aqui.',
       );
     }
 

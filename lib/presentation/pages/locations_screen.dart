@@ -81,11 +81,10 @@ class _LocationsScreenState extends State<LocationsScreen> {
         child: ListView(
           children: const [
             SizedBox(height: 120),
-            Center(
-              child: Text(
-                'Nenhum local cadastrado.',
-                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
-              ),
+            AppStateView(
+              icon: Icons.place_outlined,
+              title: 'Nenhum local cadastrado',
+              message: 'Toque em "Adicionar novo local" para cadastrar.',
             ),
           ],
         ),

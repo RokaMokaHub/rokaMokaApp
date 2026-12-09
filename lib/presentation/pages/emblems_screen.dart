@@ -102,6 +102,7 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
     if (_errorMessage != null) {
       return AppStateView.error(
         title: 'Erro ao carregar emblemas',
+        message: 'Verifique sua conexão e tente novamente.',
         onRetry: _loadEmblemas,
       );
     }
@@ -115,28 +116,11 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                  child: const Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.workspace_premium_outlined,
-                          size: 64,
-                          color: Colors.grey,
-                        ),
-                        SizedBox(height: AppSpacing.sm),
-                        Text(
-                          'Nenhum emblema conquistado ainda.',
-                          style: TextStyle(color: Colors.grey, fontSize: 16),
-                        ),
-                        SizedBox(height: AppSpacing.xs),
-                        Text(
-                          'Colete todas as obras de uma exposição\npara ganhar seu emblema!',
-                          style: TextStyle(color: Colors.grey, fontSize: 13),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
+                  child: const AppStateView(
+                    icon: Icons.workspace_premium_outlined,
+                    title: 'Nenhum emblema conquistado ainda',
+                    message:
+                        'Colete todas as obras de uma exposição para ganhar seu emblema!',
                   ),
                 ),
               ),

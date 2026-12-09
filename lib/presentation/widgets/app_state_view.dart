@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 
 /// Estado de tela centralizado: carregando, erro ou vazio.
 ///
-/// Os padrões reproduzem o visual que as telas já usavam (ícone cinza 48,
-/// título em negrito, "Tentar novamente" como TextButton). O texto é anunciado
-/// pelo leitor de tela como live region.
+/// Padrão visual: ícone cinza 64, título laranja 18 em negrito, mensagem
+/// cinza 14 explicando o que fazer e "Tentar novamente" como TextButton.
+/// O texto é anunciado pelo leitor de tela como live region.
 class AppStateView extends StatelessWidget {
   final IconData? icon;
   final double iconSize;
@@ -20,8 +21,8 @@ class AppStateView extends StatelessWidget {
   const AppStateView({
     super.key,
     this.icon,
-    this.iconSize = 48,
-    this.iconColor = Colors.grey,
+    this.iconSize = 64,
+    this.iconColor = AppColors.textSecondary,
     this.title,
     this.titleStyle,
     this.message,
@@ -50,8 +51,8 @@ class AppStateView extends StatelessWidget {
     this.messageStyle,
     this.onRetry,
   }) : icon = Icons.error_outline,
-       iconSize = 48,
-       iconColor = Colors.grey,
+       iconSize = 64,
+       iconColor = AppColors.textSecondary,
        _loading = false;
 
   @override
@@ -67,36 +68,54 @@ class AppStateView extends StatelessWidget {
     }
 
     return Center(
-      child: Semantics(
-        liveRegion: true,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (icon != null) ...[
-              Icon(icon, size: iconSize, color: iconColor),
-              const SizedBox(height: AppSpacing.sm),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        child: Semantics(
+          liveRegion: true,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: iconSize, color: iconColor),
+                const SizedBox(height: AppSpacing.md),
+              ],
+              if (title != null)
+                Text(
+                  title!,
+                  style: titleStyle ?? _defaultTitleStyle,
+                  textAlign: TextAlign.center,
+                ),
+              if (message != null) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  message!,
+                  style: messageStyle ?? _defaultMessageStyle,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+              if (onRetry != null) ...[
+                const SizedBox(height: AppSpacing.md),
+                TextButton(
+                  onPressed: onRetry,
+                  child: const Text('Tentar novamente'),
+                ),
+              ],
             ],
-            if (title != null)
-              Text(
-                title!,
-                style:
-                    titleStyle ?? const TextStyle(fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
-              ),
-            if (message != null) ...[
-              const SizedBox(height: AppSpacing.xs),
-              Text(message!, style: messageStyle, textAlign: TextAlign.center),
-            ],
-            if (onRetry != null) ...[
-              const SizedBox(height: AppSpacing.xs),
-              TextButton(
-                onPressed: onRetry,
-                child: const Text('Tentar novamente'),
-              ),
-            ],
-          ],
+          ),
         ),
       ),
     );
   }
+
+  static const TextStyle _defaultTitleStyle = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.bold,
+    color: AppColors.brandText,
+  );
+
+  static const TextStyle _defaultMessageStyle = TextStyle(
+    fontSize: 14,
+    height: 1.5,
+    color: AppColors.textSecondary,
+  );
 }

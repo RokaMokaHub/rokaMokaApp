@@ -558,27 +558,18 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       return const AppStateView.loading();
     }
     if (_loadExhibitionsError != null) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Erro ao carregar exposições',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(_loadExhibitionsError!),
-            const SizedBox(height: AppSpacing.md),
-            ElevatedButton(
-              onPressed: _loadExhibitions,
-              child: const Text('Tentar novamente'),
-            ),
-          ],
-        ),
+      return AppStateView.error(
+        title: 'Erro ao carregar exposições',
+        message: _loadExhibitionsError,
+        onRetry: _loadExhibitions,
       );
     }
     if (_exhibitions.isEmpty) {
-      return const Center(child: Text('Nenhuma exposição cadastrada.'));
+      return const AppStateView(
+        icon: Icons.collections_outlined,
+        title: 'Nenhuma exposição cadastrada',
+        message: 'Use "Inserir" no menu Mais para criar uma exposição.',
+      );
     }
     return Column(
       children: [
@@ -709,23 +700,10 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       return const AppStateView.loading();
     }
     if (_loadObraError != null) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'Erro ao carregar dados',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(_loadObraError!),
-            const SizedBox(height: AppSpacing.md),
-            ElevatedButton(
-              onPressed: () => _loadExhibitionData(_selectedExhibitionId!),
-              child: const Text('Tentar novamente'),
-            ),
-          ],
-        ),
+      return AppStateView.error(
+        title: 'Erro ao carregar dados',
+        message: _loadObraError,
+        onRetry: () => _loadExhibitionData(_selectedExhibitionId!),
       );
     }
 

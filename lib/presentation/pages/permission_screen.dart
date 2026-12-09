@@ -260,34 +260,11 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                   Expanded(
                     child:
                         _filteredRequests.isEmpty
-                            ? Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.inbox_outlined,
-                                    size: 80,
-                                    color: Colors.grey[400],
-                                  ),
-                                  const SizedBox(height: AppSpacing.md),
-                                  Text(
-                                    "Nenhuma permissão encontrada",
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      color: Colors.grey[600],
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  const SizedBox(height: AppSpacing.xs),
-                                  Text(
-                                    "Não há solicitações de permissão no momento.",
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.grey[500],
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            ? const AppStateView(
+                              icon: Icons.inbox_outlined,
+                              title: 'Nenhuma permissão encontrada',
+                              message:
+                                  'Não há solicitações de permissão no momento.',
                             )
                             : ListView.builder(
                               padding: const EdgeInsets.symmetric(

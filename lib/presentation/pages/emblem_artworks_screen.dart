@@ -199,43 +199,11 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
     required String mensagem,
     VoidCallback? onRetry,
   }) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 64, color: AppColors.textSecondary),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              titulo,
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.brandText,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              mensagem,
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                color: AppColors.textSecondary,
-                height: 1.5,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            if (onRetry != null) ...[
-              const SizedBox(height: AppSpacing.md),
-              TextButton(
-                onPressed: onRetry,
-                child: const Text('Tentar novamente'),
-              ),
-            ],
-          ],
-        ),
-      ),
+    return AppStateView(
+      icon: icon,
+      title: titulo,
+      message: mensagem,
+      onRetry: onRetry,
     );
   }
 }

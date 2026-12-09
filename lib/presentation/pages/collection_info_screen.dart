@@ -132,7 +132,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
             _buildHeader(context),
             AppStateView.error(
               title: 'Erro ao carregar exposição',
-              titleStyle: const TextStyle(),
+              message: 'Verifique sua conexão e tente novamente.',
               onRetry: _loadData,
             ),
           ],

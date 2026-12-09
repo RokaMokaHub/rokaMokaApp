@@ -251,39 +251,11 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
       children: [
         _OrangeHeader(onBackButtonPressed: () => Navigator.pop(context, false)),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(
-                  Icons.error_outline_rounded,
-                  size: 64,
-                  color: AppColors.brand,
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  'Obra não encontrada',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.brandDark,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  'Não foi possível carregar os detalhes desta obra. Verifique se o QR code está correto ou tente novamente.',
-                  style: TextStyle(
-                    fontSize: 18,
-                    height: 1.6,
-                    color: AppColors.textSecondary,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 36),
-              ],
-            ),
+          child: const AppStateView(
+            icon: Icons.error_outline_rounded,
+            title: 'Obra não encontrada',
+            message:
+                'Não foi possível carregar os detalhes desta obra. Verifique se o QR code está correto ou tente novamente.',
           ),
         ),
       ],
