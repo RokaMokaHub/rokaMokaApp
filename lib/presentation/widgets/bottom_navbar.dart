@@ -38,7 +38,11 @@ class BottomNavBar extends StatelessWidget {
     ];
 
     if (role == UserRole.comum || role == UserRole.anon) {
-      items.add({'icon': FontAwesomeIcons.bell, 'label': 'Solicitar\nCargo'});
+      items.add({
+        'icon': FontAwesomeIcons.bell,
+        'label': 'Cargo',
+        'tooltip': 'Solicitar cargo',
+      });
     } else {
       items.add({'icon': Icons.more_horiz, 'label': 'Mais'});
     }
@@ -234,31 +238,30 @@ class BottomNavBar extends StatelessWidget {
     final isAnon = role == UserRole.anon;
 
     return BottomNavigationBar(
-      iconSize: 20,
+      iconSize: AppSizes.iconMd,
       currentIndex: currentIndex,
       backgroundColor: AppColors.surface,
       selectedItemColor: AppColors.brand,
       unselectedItemColor: AppColors.textSecondary,
       selectedLabelStyle: const TextStyle(
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: FontWeight.w500,
       ),
       unselectedLabelStyle: const TextStyle(
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: FontWeight.w500,
       ),
       type: BottomNavigationBarType.fixed,
       onTap: (index) => _handleNavigation(index, context, role),
       items:
           items.map((item) {
-            final isSolicitarCargo = item['label'].toString().contains(
-              'Solicitar',
-            );
+            final isSolicitarCargo = item['label'] == 'Cargo';
             final isDisabled = isAnon && isSolicitarCargo;
 
             return BottomNavigationBarItem(
               icon: _buildIcon(item['icon'], isDisabled ? Colors.grey : null),
               label: item['label'] as String,
+              tooltip: item['tooltip'] as String?,
             );
           }).toList(),
     );
@@ -268,8 +271,20 @@ class BottomNavBar extends StatelessWidget {
   /// Font Awesome (`FaIconData`, introduzido no font_awesome_flutter 11), que
   /// não são mais `IconData` e exigem o widget `FaIcon`.
   Widget _buildIcon(Object? icon, Color? color) {
-    if (icon is FaIconData) return FaIcon(icon, color: color);
-    if (icon is IconData) return Icon(icon, color: color);
-    return const SizedBox.shrink();
+    final Widget glyph;
+    if (icon is FaIconData) {
+      // Glifos do Font Awesome preenchem mais a caixa que os do Material;
+      // 20 fica visualmente equivalente ao ícone Material de 24.
+      glyph = FaIcon(icon, color: color, size: 20);
+    } else if (icon is IconData) {
+      glyph = Icon(icon, color: color);
+    } else {
+      return const SizedBox.shrink();
+    }
+    // Caixa fixa para todos os rótulos ficarem na mesma linha.
+    return SizedBox.square(
+      dimension: AppSizes.iconMd,
+      child: Center(child: glyph),
+    );
   }
 }
