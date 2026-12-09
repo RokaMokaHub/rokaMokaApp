@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:roka_moka_app/constants/routes.dart';
+import 'package:roka_moka_app/core/theme/app_theme.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 import 'package:roka_moka_app/presentation/controllers/home_controller.dart';
@@ -74,7 +75,7 @@ void main() async {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Erro ao sincronizar usuário: $e');
+        debugPrint('Erro ao sincronizar usuário: $e');
       }
       await authService.clearAuthData();
       loggedIn = false;
@@ -154,16 +155,15 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'Roká Móka',
 
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: buildAppTheme(),
 
-      home: widget.loggedIn
-          ? HomeController()
-          : LoginScreen(
-              sessionExpired: widget.sessionExpired,
-              permissionsChanged: widget.permissionsChanged,
-            ),
+      home:
+          widget.loggedIn
+              ? HomeController()
+              : LoginScreen(
+                sessionExpired: widget.sessionExpired,
+                permissionsChanged: widget.permissionsChanged,
+              ),
 
       routes: {
         loginRoute: (_) => LoginScreen(),
