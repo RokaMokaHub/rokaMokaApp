@@ -1,11 +1,12 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/constants/colors.dart';
-import 'package:roka_moka_app/constants/webservice.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 
-import '../../constants/routes.dart';
 import '../widgets/snack_bar_aceita.dart';
 import '../widgets/snack_bar_rejeitada.dart';
 
@@ -23,7 +24,6 @@ class _SendEmailForgotPasswordScreenState
 
   final userService = UserService();
   final authService = AuthService();
-  bool _loading = false;
 
   final _emailController = TextEditingController();
 
@@ -37,10 +37,11 @@ class _SendEmailForgotPasswordScreenState
 
     try {
       await userService.sendEmailForgotPassword(_emailController.text.trim());
+      if (!mounted) return;
 
       Navigator.pop(context);
 
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: "Sucesso!",
         subtitulo:
             "Um email foi enviado para você com as instruções para redefinir sua senha.",
@@ -49,6 +50,7 @@ class _SendEmailForgotPasswordScreenState
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
       Navigator.pop(context);
     } catch (e) {
+      if (!mounted) return;
       Navigator.pop(context); // fecha o loading
 
       final snackBar = SnackBarRejeitada(
@@ -73,40 +75,9 @@ class _SendEmailForgotPasswordScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
 
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(65),
-        child: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () => Navigator.pop(context),
-          ),
-          flexibleSpace: Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color(primaryColorGradient),
-                  Color(secondaryColorGradient),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(40),
-                bottomRight: Radius.circular(40),
-              ),
-            ),
-          ),
-          title: const Text(
-            'Esqueceu a senha?',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-          ),
-          centerTitle: true,
-        ),
-      ),
+      appBar: const AppGradientAppBar(title: 'Esqueceu a senha?'),
 
       body: Padding(
         padding: const EdgeInsets.all(18),
@@ -119,8 +90,8 @@ class _SendEmailForgotPasswordScreenState
               const Text(
                 'Insira seu email:',
                 style: TextStyle(
-                  fontSize: 20,
-                  color: Colors.black87,
+                  fontSize: AppFontSize.xxl,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -134,36 +105,7 @@ class _SendEmailForgotPasswordScreenState
               ),
               const SizedBox(height: 30),
               // Botão enviar user
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Color(primaryColorGradient),
-                      Color(secondaryColorGradient),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: ElevatedButton(
-                  onPressed: _enviarEmail,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    shadowColor: Colors.transparent,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                  ),
-                  child: const Text(
-                    'Próximo',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
+              AppGradientButton(label: 'Próximo', onPressed: _enviarEmail),
             ],
           ),
         ),
@@ -179,17 +121,33 @@ class _SendEmailForgotPasswordScreenState
     return TextFormField(
       controller: controller,
       validator: validator,
+      keyboardType: TextInputType.emailAddress,
+      textInputAction: TextInputAction.done,
+      autofillHints: const [AutofillHints.email],
+      onFieldSubmitted: (_) => _enviarEmail(),
       decoration: InputDecoration(
-        prefixIcon: const Icon(Icons.person, color: Colors.orangeAccent),
+        prefixIcon: const Icon(Icons.person, color: AppColors.brand),
         labelText: label,
         labelStyle: const TextStyle(
-          color: Colors.grey,
+          color: AppColors.textHint,
           fontWeight: FontWeight.w500,
-          fontSize: 18,
+          fontSize: AppFontSize.xl,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Colors.deepOrange, width: 2.5),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: const BorderSide(color: AppColors.brand, width: 2),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: const BorderSide(color: AppColors.brand, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
         ),
       ),
     );
@@ -201,7 +159,7 @@ class _SendEmailForgotPasswordScreenState
       barrierDismissible: false,
       builder: (context) {
         return const Center(
-          child: CircularProgressIndicator(color: Colors.deepOrange),
+          child: CircularProgressIndicator(color: AppColors.brand),
         );
       },
     );

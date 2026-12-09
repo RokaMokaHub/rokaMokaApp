@@ -78,6 +78,34 @@ class EmblemService {
     }
   }
 
+  /// Emblemas de uma exposição (`GET /emblems?exhibitionId=`). O backend
+  /// responde 404 quando a exposição não tem emblema: retorna lista vazia.
+  Future<List<Map<String, dynamic>>> listEmblemsByExhibition(
+    int exhibitionId,
+  ) async {
+    final token = await _authService.getToken();
+    if (token == null) throw Exception('Token de autenticação não encontrado.');
+
+    final response = await http.get(
+      Uri.parse(emblemsByExhibitionEndpoint(exhibitionId)),
+      headers: {
+        'Content-Type': 'application/json',
+        HttpHeaders.authorizationHeader: 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode == 404) return const [];
+    final data = jsonDecode(response.body);
+    if (response.statusCode == 200) {
+      return (data['body'] as List).cast<Map<String, dynamic>>();
+    }
+    throw Exception(
+      data['exceptionMessage'] ??
+          data['error'] ??
+          'Erro ${response.statusCode} ao listar emblemas.',
+    );
+  }
+
   Future<void> deleteEmblem(int id) async {
     final token = await _authService.getToken();
     if (token == null) throw Exception('Token de autenticação não encontrado.');

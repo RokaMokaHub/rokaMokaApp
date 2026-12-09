@@ -1,6 +1,8 @@
 // show_tela_rejeicao.dart
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 
 void showTelaRejeicao({
   required BuildContext context,
@@ -13,20 +15,20 @@ void showTelaRejeicao({
     builder:
         (_) => Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Container(
             width: MediaQuery.of(context).size.width * 0.9,
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text(
                   "Explique o motivo da rejeição:",
-                  style: TextStyle(fontSize: 18),
+                  style: TextStyle(fontSize: AppFontSize.xl),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.md),
                 SizedBox(
                   height: 150,
                   width: double.infinity,
@@ -36,16 +38,21 @@ void showTelaRejeicao({
                     expands: true,
                     decoration: const InputDecoration(
                       hintText: 'Você foi rejeitado pelo motivo tal.',
-                      hintStyle: TextStyle(fontSize: 12, color: Colors.black45),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(16)),
+                      hintStyle: TextStyle(
+                        fontSize: AppFontSize.xs,
+                        color: AppColors.textHint,
                       ),
-                      contentPadding: EdgeInsets.all(12),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(AppRadius.md),
+                        ),
+                      ),
+                      contentPadding: EdgeInsets.all(AppSpacing.sm),
                     ),
                     textAlignVertical: TextAlignVertical.top,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.lg),
                 Row(
                   children: [
                     Expanded(
@@ -56,15 +63,15 @@ void showTelaRejeicao({
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           backgroundColor: Colors.transparent,
                           shadowColor: Colors.transparent,
                         ),
                         child: Ink(
                           decoration: BoxDecoration(
-                            color: Colors.grey,
-                            borderRadius: BorderRadius.circular(16),
+                            color: AppColors.neutral500,
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -72,7 +79,7 @@ void showTelaRejeicao({
                             child: const Text(
                               "Cancelar",
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -80,7 +87,7 @@ void showTelaRejeicao({
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () {
@@ -90,22 +97,15 @@ void showTelaRejeicao({
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           backgroundColor: Colors.transparent,
                           shadowColor: Colors.transparent,
                         ),
                         child: Ink(
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [
-                                Color(primaryColorGradient),
-                                Color(secondaryColorGradient),
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            borderRadius: BorderRadius.circular(16),
+                            gradient: AppColors.brandGradient,
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -113,7 +113,7 @@ void showTelaRejeicao({
                             child: const Text(
                               "Salvar",
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),

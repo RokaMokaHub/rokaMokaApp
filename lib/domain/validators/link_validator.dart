@@ -32,14 +32,17 @@ class LinkValidator {
   LinkValidator._();
 
   /// Mensagem única usada para qualquer entrada que não seja um link válido.
-  static const String invalidLinkMessage = 'O campo aceita apenas links válidos.';
+  static const String invalidLinkMessage =
+      'O campo aceita apenas links válidos.';
 
   /// E-mail "puro": algo@algo.algo, sem espaços e sem protocolo.
   static final RegExp _emailRegExp = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 
   /// Esquema http/https no início da string (case-insensitive).
-  static final RegExp _schemeRegExp =
-      RegExp(r'^(https?):\/\/', caseSensitive: false);
+  static final RegExp _schemeRegExp = RegExp(
+    r'^(https?):\/\/',
+    caseSensitive: false,
+  );
 
   /// Uma ou mais ocorrências de "www." no início (case-insensitive).
   static final RegExp _wwwRegExp = RegExp(r'^(www\.)+', caseSensitive: false);

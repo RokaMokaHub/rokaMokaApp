@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:provider/provider.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
 
 import '../../constants/routes.dart';
@@ -26,22 +29,23 @@ class BottomNavBar extends StatelessWidget {
     required this.onShowLocations,
   });
 
-  List<Map<String, dynamic>> getNavItems(UserRole role) {
-    final items = [
-      {'icon': Icons.person_outline_rounded, 'label': 'Perfil'},
-      // {'icon': Icons.gps_fixed_sharp, 'label': 'Explorar'}, //retirado no mvp
-      {'icon': Icons.qr_code_scanner, 'label': 'Capturar'},
-      {'icon': FontAwesomeIcons.box, 'label': 'Coleções'},
-      {'icon': FontAwesomeIcons.medal, 'label': 'Emblemas'},
+  List<_NavItem> _navItems(UserRole role) {
+    return [
+      const _NavItem(Icons.person_outline_rounded, 'Perfil'),
+      // _NavItem(Icons.gps_fixed_sharp, 'Explorar'), // retirado no MVP
+      const _NavItem(Icons.qr_code_scanner, 'Capturar'),
+      const _NavItem(FontAwesomeIcons.box, 'Coleções'),
+      const _NavItem(FontAwesomeIcons.medal, 'Emblemas'),
+      if (role == UserRole.comum || role == UserRole.anon)
+        const _NavItem(
+          FontAwesomeIcons.bell,
+          'Cargo',
+          tooltip: 'Solicitar cargo',
+          isRequestRole: true,
+        )
+      else
+        const _NavItem(Icons.more_horiz, 'Mais'),
     ];
-
-    if (role == UserRole.comum || role == UserRole.anon) {
-      items.add({'icon': FontAwesomeIcons.bell, 'label': 'Solicitar\nCargo'});
-    } else {
-      items.add({'icon': Icons.more_horiz, 'label': 'Mais'});
-    }
-
-    return items;
   }
 
   void _handleNavigation(int index, BuildContext context, UserRole role) {
@@ -61,7 +65,7 @@ class BottomNavBar extends StatelessWidget {
           Navigator.pushNamed(context, permissionRequestRoute);
           break;
         case UserRole.anon:
-          final snackBar = SnackBarRejeitada(
+          final snackBar = const SnackBarRejeitada(
             titulo: "Usuário anônimo não pode solicitar cargo!",
             subtitulo: "Crie uma conta para solicitar.",
           ).buildSnackBar(context);
@@ -80,34 +84,36 @@ class BottomNavBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder:
-          (modalContext) => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.notifications_none),
-                title: const Text('Permissões'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  onShowPermissions();
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.image_outlined),
-                title: const Text('Exposição'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  _showExposureChoiceDialog(context);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.place_outlined),
-                title: const Text('Locais'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  onShowLocations();
-                },
-              ),
-            ],
+          (modalContext) => SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.notifications_none),
+                  title: const Text('Permissões'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    onShowPermissions();
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.image_outlined),
+                  title: const Text('Exposição'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    _showExposureChoiceDialog(context);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.place_outlined),
+                  title: const Text('Locais'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    onShowLocations();
+                  },
+                ),
+              ],
+            ),
           ),
     );
   }
@@ -119,18 +125,20 @@ class BottomNavBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder:
-          (modalContext) => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.notifications_none),
-                title: const Text('Permissões'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  onShowPermissions();
-                },
-              ),
-            ],
+          (modalContext) => SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.notifications_none),
+                  title: const Text('Permissões'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    onShowPermissions();
+                  },
+                ),
+              ],
+            ),
           ),
     );
   }
@@ -142,18 +150,20 @@ class BottomNavBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder:
-          (modalContext) => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.image_outlined),
-                title: const Text('Exposição'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  _showExposureChoiceDialog(context);
-                },
-              ),
-            ],
+          (modalContext) => SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.image_outlined),
+                  title: const Text('Exposição'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    _showExposureChoiceDialog(context);
+                  },
+                ),
+              ],
+            ),
           ),
     );
   }
@@ -161,53 +171,54 @@ class BottomNavBar extends StatelessWidget {
   void _showExposureChoiceDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (ctx) => Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Exposição',
-                style: GoogleFonts.poppins(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Color(titleColor),
-                ),
+      builder:
+          (ctx) => Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(28, AppSpacing.xl, 28, 28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Exposição',
+                    style: GoogleFonts.poppins(
+                      fontSize: AppFontSize.title,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.brand,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    'O que você deseja fazer?',
+                    style: GoogleFonts.poppins(
+                      fontSize: AppFontSize.base,
+                      color: AppColors.textSecondary,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 28),
+                  _buildDialogButton(
+                    label: 'Inserir',
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      onShowCreateExposure();
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                  _buildDialogButton(
+                    label: 'Editar',
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      onShowEditExposure();
+                    },
+                  ),
+                  const SizedBox(height: AppSpacing.xxs),
+                ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                'O que você deseja fazer?',
-                style: GoogleFonts.poppins(
-                  fontSize: 15,
-                  color: Color(greySubtitleColor),
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 28),
-              _buildDialogButton(
-                label: 'Inserir',
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  onShowCreateExposure();
-                },
-              ),
-              const SizedBox(height: 14),
-              _buildDialogButton(
-                label: 'Editar',
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  onShowEditExposure();
-                },
-              ),
-              const SizedBox(height: 4),
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 
@@ -215,79 +226,42 @@ class BottomNavBar extends StatelessWidget {
     required String label,
     required VoidCallback onPressed,
   }) {
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(primaryColorGradient), Color(secondaryColorGradient)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(32),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: GoogleFonts.poppins(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-            ),
-          ),
-        ),
-      ),
-    );
+    return AppGradientButton(label: label, onPressed: onPressed);
   }
 
   @override
   Widget build(BuildContext context) {
     final role = context.watch<UserProvider>().role;
-    final items = getNavItems(role);
+    final items = _navItems(role);
     final isAnon = role == UserRole.anon;
 
     return BottomNavigationBar(
-      iconSize: 20,
+      iconSize: AppSizes.iconMd,
       currentIndex: currentIndex,
-      backgroundColor: Colors.white,
-      selectedItemColor: const Color(0xFFE94C19),
-      unselectedItemColor: const Color(0xFF555555),
+      backgroundColor: AppColors.surface,
+      selectedItemColor: AppColors.brand,
+      unselectedItemColor: AppColors.textSecondary,
       selectedLabelStyle: const TextStyle(
-        fontSize: 10,
+        fontSize: AppFontSize.xs,
         fontWeight: FontWeight.w500,
       ),
       unselectedLabelStyle: const TextStyle(
-        fontSize: 10,
+        fontSize: AppFontSize.xs,
         fontWeight: FontWeight.w500,
       ),
       type: BottomNavigationBarType.fixed,
-      onTap: (index) {
-        if (isAnon && index == 5) {
-          final snackBar = SnackBarRejeitada(
-            titulo: "Usuário anônimo não pode solicitar cargo!",
-            subtitulo: "Crie uma conta para solicitar.",
-          ).buildSnackBar(context);
-          ScaffoldMessenger.of(context).showSnackBar(snackBar);
-          return;
-        }
-
-        _handleNavigation(index, context, role);
-      },
+      onTap: (index) => _handleNavigation(index, context, role),
       items:
           items.map((item) {
-            final isSolicitarCargo = item['label'].toString().contains(
-              'Solicitar',
-            );
-            final isDisabled = isAnon && isSolicitarCargo;
+            final isDisabled = isAnon && item.isRequestRole;
 
             return BottomNavigationBarItem(
               icon: _buildIcon(
-                item['icon'],
-                isDisabled ? Colors.grey : null,
+                item.icon,
+                isDisabled ? AppColors.neutral500 : null,
               ),
-              label: item['label'] as String,
+              label: item.label,
+              tooltip: item.tooltip,
             );
           }).toList(),
     );
@@ -296,9 +270,39 @@ class BottomNavBar extends StatelessWidget {
   /// Constrói o ícone tratando tanto ícones do Material (`IconData`) quanto do
   /// Font Awesome (`FaIconData`, introduzido no font_awesome_flutter 11), que
   /// não são mais `IconData` e exigem o widget `FaIcon`.
-  Widget _buildIcon(Object? icon, Color? color) {
-    if (icon is FaIconData) return FaIcon(icon, color: color);
-    if (icon is IconData) return Icon(icon, color: color);
-    return const SizedBox.shrink();
+  Widget _buildIcon(Object icon, Color? color) {
+    final Widget glyph;
+    if (icon is FaIconData) {
+      // Glifos do Font Awesome preenchem mais a caixa que os do Material;
+      // 20 fica visualmente equivalente ao ícone Material de 24.
+      glyph = FaIcon(icon, color: color, size: 20);
+    } else if (icon is IconData) {
+      glyph = Icon(icon, color: color);
+    } else {
+      return const SizedBox.shrink();
+    }
+    // Caixa fixa para todos os rótulos ficarem na mesma linha.
+    return SizedBox.square(
+      dimension: AppSizes.iconMd,
+      child: Center(child: glyph),
+    );
   }
+}
+
+/// Item da barra inferior. `icon` é `IconData` (Material) ou `FaIconData`
+/// (Font Awesome), que não têm supertipo comum além de `Object`.
+class _NavItem {
+  final Object icon;
+  final String label;
+  final String? tooltip;
+
+  /// Item "Cargo" (solicitar cargo), desabilitado para usuário anônimo.
+  final bool isRequestRole;
+
+  const _NavItem(
+    this.icon,
+    this.label, {
+    this.tooltip,
+    this.isRequestRole = false,
+  });
 }

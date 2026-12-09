@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/presentation/pages/location_form_screen.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
 import 'package:roka_moka_app/presentation/widgets/urgent_alert_dialog.dart';
 
@@ -37,44 +41,16 @@ class _LocationsScreenState extends State<LocationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        toolbarHeight: 90,
-        title: const Text(
-          'Locais',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: widget.onBack,
-        ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(primaryColorGradient),
-                Color(secondaryColorGradient),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(32),
-              bottomRight: Radius.circular(32),
-            ),
-          ),
-        ),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(36),
-            bottomRight: Radius.circular(36),
-          ),
-        ),
-      ),
+      backgroundColor: AppColors.surface,
+      appBar: AppGradientAppBar(title: 'Locais', onBack: widget.onBack),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            20,
+            AppSpacing.md,
+            AppSpacing.md,
+          ),
           child: Column(
             children: [
               _buildAddButton(context),
@@ -88,39 +64,16 @@ class _LocationsScreenState extends State<LocationsScreen> {
   }
 
   Widget _buildAddButton(BuildContext context) {
-    return GestureDetector(
-      onTap: () => _openForm(context),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [
-              Color(primaryColorGradient),
-              Color(secondaryColorGradient),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(28),
-        ),
-        child: Center(
-          child: Text(
-            'Adicionar novo local',
-            style: GoogleFonts.poppins(
-              fontSize: 15,
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ),
+    return AppGradientButton(
+      label: 'Adicionar novo local',
+      fontSize: AppFontSize.base,
+      onPressed: () => _openForm(context),
     );
   }
 
   Widget _buildBody(BuildContext context) {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const AppStateView.loading();
     }
 
     if (_locations.isEmpty) {
@@ -129,11 +82,10 @@ class _LocationsScreenState extends State<LocationsScreen> {
         child: ListView(
           children: const [
             SizedBox(height: 120),
-            Center(
-              child: Text(
-                'Nenhum local cadastrado.',
-                style: TextStyle(fontSize: 16, color: Color(greySubtitleColor)),
-              ),
+            AppStateView(
+              icon: Icons.place_outlined,
+              title: 'Nenhum local cadastrado',
+              message: 'Toque em "Adicionar novo local" para cadastrar.',
             ),
           ],
         ),
@@ -227,7 +179,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
 
       if (!mounted) return;
 
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: 'Sucesso!',
         subtitulo: 'Local excluído com sucesso.',
       ).buildSnackBar(context);
@@ -262,11 +214,14 @@ class _LocationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14,
+        vertical: AppSpacing.md,
+      ),
       decoration: BoxDecoration(
-        color: const Color(0xFFD9D9D9),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(borderColor), width: 2.5),
+        color: AppColors.divider,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: AppColors.border, width: 2.5),
       ),
       child: Row(
         children: [
@@ -274,19 +229,19 @@ class _LocationCard extends StatelessWidget {
             child: Text(
               location.name,
               style: const TextStyle(
-                fontSize: 16,
+                fontSize: AppFontSize.lg,
                 fontWeight: FontWeight.w600,
-                color: Color(greySubtitleColor),
+                color: AppColors.textSecondary,
               ),
             ),
           ),
           IconButton(
-            icon: Icon(Icons.edit_outlined, color: Color(titleColor)),
+            icon: const Icon(Icons.edit_outlined, color: AppColors.brand),
             tooltip: 'Editar local',
             onPressed: onEdit,
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline, color: Colors.red),
+            icon: const Icon(Icons.delete_outline, color: AppColors.danger),
             tooltip: 'Excluir local',
             onPressed: onDelete,
           ),

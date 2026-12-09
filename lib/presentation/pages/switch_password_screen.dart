@@ -1,8 +1,11 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 
 import '../widgets/snack_bar_aceita.dart';
 import '../widgets/snack_bar_rejeitada.dart';
@@ -84,8 +87,9 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
           _senhaAtualController.text,
           _name,
         );
+        if (!mounted) return;
 
-        final snackBar = SnackBarAceita(
+        final snackBar = const SnackBarAceita(
           titulo: "Sucesso!",
           subtitulo: "Sua senha foi alterada com sucesso.",
         ).buildSnackBar(context);
@@ -93,6 +97,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
         Navigator.pop(context);
       } catch (e) {
+        if (!mounted) return;
         final snackBar = SnackBarRejeitada(
           titulo: _verificaRetornoLoginInvalido(e.toString()),
           subtitulo: "Tente novamente!",
@@ -116,40 +121,9 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
 
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(75),
-        child: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () => Navigator.pop(context),
-          ),
-          flexibleSpace: Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color(primaryColorGradient),
-                  Color(secondaryColorGradient),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(40),
-                bottomRight: Radius.circular(40),
-              ),
-            ),
-          ),
-          title: const Text(
-            'Alterar senha',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-          ),
-          centerTitle: true,
-        ),
-      ),
+      appBar: const AppGradientAppBar(title: 'Alterar senha'),
 
       body: Padding(
         padding: const EdgeInsets.all(18),
@@ -162,8 +136,8 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
               const Text(
                 'Preencha os seguintes campos para redefinir sua senha.',
                 style: TextStyle(
-                  fontSize: 20,
-                  color: Colors.black87,
+                  fontSize: AppFontSize.xxl,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -181,7 +155,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
                     (v) => v == null || v.isEmpty ? 'Campo obrigatório' : null,
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.md),
 
               // Senha atual (VALIDAÇÃO FORTE)
               _buildPasswordField(
@@ -194,7 +168,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
                 validator: _validatePassword,
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.md),
 
               // Confirmar senha (VALIDAÇÃO FORTE + IGUALDADE)
               _buildPasswordField(
@@ -218,36 +192,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
               const SizedBox(height: 40),
 
               // Botão trocar senha
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Color(primaryColorGradient),
-                      Color(secondaryColorGradient),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: ElevatedButton(
-                  onPressed: _trocarSenha,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    shadowColor: Colors.transparent,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                  ),
-                  child: const Text(
-                    'Trocar senha',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
+              AppGradientButton(label: 'Trocar senha', onPressed: _trocarSenha),
             ],
           ),
         ),
@@ -268,35 +213,36 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
       obscureText: obscure,
       validator: validator,
       decoration: InputDecoration(
-        prefixIcon: const Icon(Icons.lock_outline, color: Colors.grey),
+        prefixIcon: const Icon(Icons.lock_outline, color: AppColors.neutral500),
         suffixIcon: IconButton(
+          tooltip: obscure ? 'Mostrar senha' : 'Ocultar senha',
           icon: Icon(
             obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-            color: Colors.grey,
+            color: AppColors.neutral500,
           ),
           onPressed: onToggle,
         ),
         labelText: label,
         labelStyle: const TextStyle(
-          color: Colors.grey,
+          color: AppColors.textHint,
           fontWeight: FontWeight.w500,
-          fontSize: 18,
+          fontSize: AppFontSize.xl,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Colors.grey, width: 2.5),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: const BorderSide(color: AppColors.neutral500, width: 2),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Color(0xFFFF8734), width: 3),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: const BorderSide(color: AppColors.brand, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Colors.red, width: 2.5),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Colors.redAccent, width: 3),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
         ),
       ),
     );

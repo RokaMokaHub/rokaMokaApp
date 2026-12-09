@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/constants/auth_messages.dart';
 import 'package:roka_moka_app/constants/routes.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/presentation/widgets/urgent_alert_dialog.dart';
 
@@ -15,13 +16,14 @@ Future<void> promptPermissionChangedReLogin(BuildContext context) async {
   final deveRelogar = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => const UrgentAlertDialog(
-      title: 'Perfil atualizado',
-      content: permissionChangedMessage,
-      confirmText: 'Fazer login',
-      cancelText: 'Fechar',
-      confirmTextColor: Colors.white,
-    ),
+    builder:
+        (_) => const UrgentAlertDialog(
+          title: 'Perfil atualizado',
+          content: permissionChangedMessage,
+          confirmText: 'Fazer login',
+          cancelText: 'Fechar',
+          confirmTextColor: AppColors.surface,
+        ),
   );
 
   if (deveRelogar != true || !context.mounted) return;
@@ -29,6 +31,8 @@ Future<void> promptPermissionChangedReLogin(BuildContext context) async {
   await AuthService().clearAuthData();
   if (!context.mounted) return;
 
-  Navigator.of(context, rootNavigator: true)
-      .pushNamedAndRemoveUntil(connectRoute, (route) => false);
+  Navigator.of(
+    context,
+    rootNavigator: true,
+  ).pushNamedAndRemoveUntil(connectRoute, (route) => false);
 }

@@ -1,7 +1,12 @@
 // image_upload_field.dart (novo arquivo)
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
+
 import 'snack_bar_rejeitada.dart';
 
 class ImageUploadField extends StatefulWidget {
@@ -9,13 +14,13 @@ class ImageUploadField extends StatefulWidget {
   final Function(XFile? imageFile) onImageSelected;
 
   const ImageUploadField({
-    Key? key,
+    super.key,
     required this.label,
     required this.onImageSelected,
-  }) : super(key: key);
+  });
 
   @override
-  _ImageUploadFieldState createState() => _ImageUploadFieldState();
+  State<ImageUploadField> createState() => _ImageUploadFieldState();
 }
 
 class _ImageUploadFieldState extends State<ImageUploadField> {
@@ -50,16 +55,17 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                GestureDetector(
-                  child: const Text("Galeria"),
+                ListTile(
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: const Text("Galeria"),
                   onTap: () {
                     _pickImage(ImageSource.gallery);
                     Navigator.of(dialogContext).pop();
                   },
                 ),
-                const Padding(padding: EdgeInsets.all(8.0)),
-                GestureDetector(
-                  child: const Text("Câmera"),
+                ListTile(
+                  leading: const Icon(Icons.photo_camera_outlined),
+                  title: const Text("Câmera"),
                   onTap: () {
                     _pickImage(ImageSource.camera);
                     Navigator.of(dialogContext).pop();
@@ -79,9 +85,9 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
       onTap: _showImageSourceDialog,
       child: Container(
         height: 120,
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey.shade400),
+          border: Border.all(color: AppColors.neutral400),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
@@ -96,12 +102,16 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
                     return const Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.error_outline, color: Colors.red, size: 32),
-                        SizedBox(height: 4),
+                        Icon(
+                          Icons.error_outline,
+                          color: AppColors.danger,
+                          size: 32,
+                        ),
+                        SizedBox(height: AppSpacing.xxs),
                         Text(
                           'Erro ao carregar',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: AppFontSize.xs),
                         ),
                       ],
                     );
@@ -112,13 +122,13 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
               const Icon(
                 Icons.attach_file_outlined,
                 size: 32,
-                color: Colors.grey,
+                color: AppColors.neutral500,
               ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               _displayedImageFile != null ? 'Alterar Imagem' : widget.label,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade700),
+              style: const TextStyle(color: AppColors.neutral700),
             ),
           ],
         ),

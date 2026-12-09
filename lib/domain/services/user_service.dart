@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
-import 'auth_service.dart';
 import 'package:roka_moka_app/constants/webservice.dart';
+
+import 'auth_service.dart';
 
 //Classe responsavel pela criacao de usuario via banco de dados
 class UserService {
@@ -196,8 +198,7 @@ class UserService {
     if (response.statusCode == 200) {
       return data;
     } else {
-      final errorMessage =
-          data['error'] ?? 'Erro ao obter resumo do Mokadex.';
+      final errorMessage = data['error'] ?? 'Erro ao obter resumo do Mokadex.';
       throw errorMessage;
     }
   }

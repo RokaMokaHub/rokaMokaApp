@@ -4,24 +4,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:roka_moka_app/constants/routes.dart';
+import 'package:roka_moka_app/core/theme/app_theme.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 import 'package:roka_moka_app/presentation/controllers/home_controller.dart';
 import 'package:roka_moka_app/presentation/pages/collection_info_screen.dart';
 import 'package:roka_moka_app/presentation/pages/collections_screen.dart';
-import 'package:roka_moka_app/presentation/pages/explorer_screen.dart';
-import 'package:roka_moka_app/presentation/pages/forgot_password_screen.dart';
-import 'package:roka_moka_app/presentation/pages/send_email_forgot_password_screen.dart';
-import 'package:roka_moka_app/presentation/pages/permission_request_screen.dart';
-import 'package:roka_moka_app/presentation/pages/permission_screen.dart';
-
-import 'package:roka_moka_app/presentation/pages/qr_code_screen.dart';
 import 'package:roka_moka_app/presentation/pages/connect_page_screen.dart';
 import 'package:roka_moka_app/presentation/pages/create_exposure_screen.dart';
 import 'package:roka_moka_app/presentation/pages/edit_profile_screen.dart';
 import 'package:roka_moka_app/presentation/pages/emblems_screen.dart';
+import 'package:roka_moka_app/presentation/pages/explorer_screen.dart';
+import 'package:roka_moka_app/presentation/pages/forgot_password_screen.dart';
 import 'package:roka_moka_app/presentation/pages/login_screen.dart';
+import 'package:roka_moka_app/presentation/pages/permission_request_screen.dart';
+import 'package:roka_moka_app/presentation/pages/permission_screen.dart';
 import 'package:roka_moka_app/presentation/pages/profile_screen.dart';
+import 'package:roka_moka_app/presentation/pages/qr_code_screen.dart';
+import 'package:roka_moka_app/presentation/pages/send_email_forgot_password_screen.dart';
 import 'package:roka_moka_app/presentation/pages/signup_screen.dart';
 import 'package:roka_moka_app/presentation/pages/switch_password_screen.dart';
 
@@ -74,7 +74,7 @@ void main() async {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Erro ao sincronizar usuário: $e');
+        debugPrint('Erro ao sincronizar usuário: $e');
       }
       await authService.clearAuthData();
       loggedIn = false;
@@ -154,29 +154,29 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'Roká Móka',
 
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: buildAppTheme(),
 
-      home: widget.loggedIn
-          ? HomeController()
-          : LoginScreen(
-              sessionExpired: widget.sessionExpired,
-              permissionsChanged: widget.permissionsChanged,
-            ),
+      home:
+          widget.loggedIn
+              ? const HomeController()
+              : LoginScreen(
+                sessionExpired: widget.sessionExpired,
+                permissionsChanged: widget.permissionsChanged,
+              ),
 
       routes: {
-        loginRoute: (_) => LoginScreen(),
-        editProfileRoute: (_) => EditProfileScreen(),
-        connectRoute: (_) => ConnectScreen(),
-        signupRoute: (_) => SignupScreen(),
-        profileRoute: (_) => ProfileScreen(),
-        emblemsRoute: (_) => EmblemsScreen(),
-        collectionsRoute: (_) => CollectionsScreen(),
-        qrCodeRoute: (_) => QRCodeScreen(),
-        explorerRoute: (_) => ExplorerScreen(),
-        switchPasswordRoute: (_) => SwitchPasswordScreen(),
-        sendEmailForgotPasswordRoute: (_) => SendEmailForgotPasswordScreen(),
+        loginRoute: (_) => const LoginScreen(),
+        editProfileRoute: (_) => const EditProfileScreen(),
+        connectRoute: (_) => const ConnectScreen(),
+        signupRoute: (_) => const SignupScreen(),
+        profileRoute: (_) => const ProfileScreen(),
+        emblemsRoute: (_) => const EmblemsScreen(),
+        collectionsRoute: (_) => const CollectionsScreen(),
+        qrCodeRoute: (_) => const QRCodeScreen(),
+        explorerRoute: (_) => const ExplorerScreen(),
+        switchPasswordRoute: (_) => const SwitchPasswordScreen(),
+        sendEmailForgotPasswordRoute:
+            (_) => const SendEmailForgotPasswordScreen(),
 
         forgotPasswordRoute: (context) {
           final token = ModalRoute.of(context)!.settings.arguments as String?;

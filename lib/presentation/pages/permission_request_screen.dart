@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/request_role_service.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
-import '../../constants/colors.dart';
+
 import '../widgets/snack_bar_aceita.dart';
 
 class SolicitarPermissaoScreen extends StatefulWidget {
@@ -42,14 +46,14 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
         carregandoPermissao = false;
       });
     } catch (e) {
-      print('Erro ao carregar status da permissão: $e');
+      debugPrint('Erro ao carregar status da permissão: $e');
       setState(() => carregandoPermissao = false);
     }
   }
 
   Future<void> _solicitarPermissao() async {
     if (selectedCargo == null || selectedCargo!.isEmpty) {
-      final snackBar = SnackBarRejeitada(
+      final snackBar = const SnackBarRejeitada(
         titulo: "Solicitação rejeitada!",
         subtitulo: "Selecione um cargo.",
       ).buildSnackBar(context);
@@ -58,26 +62,26 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
     }
 
     try {
-      Map<String, dynamic> data;
-
       if (selectedCargo == 'Curador') {
-        data = await _accessService.requestAccessAsCurator();
+        await _accessService.requestAccessAsCurator();
       } else if (selectedCargo == 'Pesquisador') {
-        data = await _accessService.requestAccessAsResearcher();
+        await _accessService.requestAccessAsResearcher();
       } else {
         throw Exception("Cargo inválido.");
       }
+      if (!mounted) return;
 
       setState(() {
         solicitacaoFeita = true;
       });
 
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: "Solicitação enviada!",
         subtitulo: "Sua solicitação foi enviada com sucesso.",
       ).buildSnackBar(context);
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
     } catch (e) {
+      if (!mounted) return;
       final snackBar = SnackBarRejeitada(
         titulo: "Erro ao solicitar!",
         subtitulo: e.toString(),
@@ -104,53 +108,69 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
   }) {
     bool isSelected = selectedCargo == cargo;
 
-    return GestureDetector(
-      onTap:
-          (solicitacaoFeita || carregandoPermissao)
-              ? null
-              : () => setState(() => selectedCargo = cargo),
+    final enabled = !(solicitacaoFeita || carregandoPermissao);
+
+    return Semantics(
+      button: true,
+      inMutuallyExclusiveGroup: true,
+      selected: isSelected,
+      enabled: enabled,
       child: Opacity(
         opacity: carregandoPermissao ? 0.6 : 1,
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: 8),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.grey.shade300,
-            border: Border.all(
-              color:
-                  isSelected ? const Color(0xFFEF5B25) : Colors.grey.shade500,
-              width: isSelected ? 3 : 2,
-            ),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            children: [
-              Icon(icon, color: Colors.black54, size: 48),
-              const SizedBox(width: 24),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      cargo,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                        color: Colors.grey.shade600,
+        // Material próprio: o Ink pinta dentro do Opacity.
+        child: Material(
+          type: MaterialType.transparency,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: Ink(
+              decoration: BoxDecoration(
+                color: AppColors.neutral300,
+                border: Border.all(
+                  color: isSelected ? AppColors.brand : AppColors.neutral500,
+                  width: isSelected ? 3 : 2,
+                ),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: InkWell(
+                onTap:
+                    enabled
+                        ? () => setState(() => selectedCargo = cargo)
+                        : null,
+                borderRadius: BorderRadius.circular(20),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Row(
+                    children: [
+                      Icon(icon, color: AppColors.textMuted, size: 48),
+                      const SizedBox(width: AppSpacing.lg),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              cargo,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: AppFontSize.xl,
+                                color: AppColors.neutral600,
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.xxs),
+                            Text(
+                              descricao,
+                              style: const TextStyle(
+                                fontSize: AppFontSize.lg,
+                                color: AppColors.neutral600,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      descricao,
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -160,56 +180,26 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        toolbarHeight: 90,
-        title: const Text(
-          'Solicitar Permissão',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: widget.onBack,
-        ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(primaryColorGradient),
-                Color(secondaryColorGradient),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(32),
-              bottomRight: Radius.circular(32),
-            ),
-          ),
-        ),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(36),
-            bottomRight: Radius.circular(36),
-          ),
-        ),
+      backgroundColor: AppColors.surface,
+      appBar: AppGradientAppBar(
+        title: 'Solicitar Permissão',
+        onBack: widget.onBack,
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               'Escolha o cargo que deseja solicitar a permissão:',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: AppFontSize.xl,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey.shade600,
+                color: AppColors.neutral600,
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             _buildCargoTile(
               cargo: 'Curador',
               descricao: 'Gerencie e organize conteúdos das exposições.',
@@ -226,18 +216,11 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                 gradient:
                     (solicitacaoFeita || carregandoPermissao)
                         ? null
-                        : const LinearGradient(
-                          colors: [
-                            Color(primaryColorGradient),
-                            Color(secondaryColorGradient),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                borderRadius: BorderRadius.circular(32),
+                        : AppColors.brandGradient,
+                borderRadius: BorderRadius.circular(AppRadius.xl),
                 color:
                     (solicitacaoFeita || carregandoPermissao)
-                        ? Colors.grey[400]
+                        ? AppColors.neutral400
                         : null,
               ),
               child: ElevatedButton(
@@ -251,45 +234,48 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                   shadowColor: Colors.transparent,
                   minimumSize: const Size(double.infinity, 50),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(32),
+                    borderRadius: BorderRadius.circular(AppRadius.xl),
                   ),
                 ),
                 child: const Text(
                   'Solicitar cargo',
-                  style: TextStyle(color: Colors.white, fontSize: 16),
+                  style: TextStyle(
+                    color: AppColors.textOnBrand,
+                    fontSize: AppFontSize.lg,
+                  ),
                 ),
               ),
             ),
             if (solicitacaoFeita) ...[
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSpacing.xl),
               const Divider(),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
               Center(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(
+                    const Text(
                       'Status da solicitação:',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: AppFontSize.xl,
                         fontWeight: FontWeight.w500,
-                        color: Colors.grey[600],
+                        color: AppColors.neutral600,
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSpacing.xs),
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(
                         vertical: 10,
-                        horizontal: 48,
+                        horizontal: AppSpacing.xxl,
                       ),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade600),
+                        border: Border.all(color: AppColors.neutral600),
                         color:
                             statusPermissao == 'DENY'
-                                ? Colors.red[500]
-                                : Colors.grey[200],
+                                ? AppColors.danger
+                                : AppColors.neutral200,
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: Text.rich(
@@ -299,8 +285,8 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                               text: '$selectedCargo',
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.black54,
-                                fontSize: 16,
+                                color: AppColors.textMuted,
+                                fontSize: AppFontSize.lg,
                               ),
                             ),
                             TextSpan(
@@ -310,8 +296,8 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                                       : ' – Aguardando análise.',
                               style: const TextStyle(
                                 fontWeight: FontWeight.normal,
-                                color: Colors.black87,
-                                fontSize: 16,
+                                color: AppColors.textPrimary,
+                                fontSize: AppFontSize.lg,
                               ),
                             ),
                           ],

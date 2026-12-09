@@ -1,9 +1,12 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/emblem_service.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
+import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Tela somente-leitura que lista todas as obras de uma exposição cujo emblema
 /// já foi conquistado pelo usuário. O acesso é garantido pelo backend
@@ -77,9 +80,12 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
   @override
   Widget build(BuildContext context) {
     final canShowInfo =
-        !_isLoading && !_isForbidden && _errorMessage == null && _obras.isNotEmpty;
+        !_isLoading &&
+        !_isForbidden &&
+        _errorMessage == null &&
+        _obras.isNotEmpty;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       body: Column(
         children: [
           _Header(
@@ -125,28 +131,34 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
-      builder: (_) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const _BottomSheetHandle(),
-          SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-            child: _ExhibitionHeader(
-              exposicao: _exposicao,
-              quantidadeObras: _obras.length,
-              emblemDescricao: _emblemDescricao,
-            ),
+      builder:
+          (_) => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const _BottomSheetHandle(),
+              SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  20,
+                  AppSpacing.sm,
+                  20,
+                  AppSpacing.xl,
+                ),
+                child: _ExhibitionHeader(
+                  exposicao: _exposicao,
+                  quantidadeObras: _obras.length,
+                  emblemDescricao: _emblemDescricao,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
     );
   }
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const AppStateView.loading();
     }
 
     if (_isForbidden) {
@@ -188,43 +200,11 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
     required String mensagem,
     VoidCallback? onRetry,
   }) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 64, color: Color(greySubtitleColor)),
-            const SizedBox(height: 16),
-            Text(
-              titulo,
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(titleColor),
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              mensagem,
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                color: Color(greySubtitleColor),
-                height: 1.5,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            if (onRetry != null) ...[
-              const SizedBox(height: 16),
-              TextButton(
-                onPressed: onRetry,
-                child: const Text('Tentar novamente'),
-              ),
-            ],
-          ],
-        ),
-      ),
+    return AppStateView(
+      icon: icon,
+      title: titulo,
+      message: mensagem,
+      onRetry: onRetry,
     );
   }
 }
@@ -242,32 +222,37 @@ class _Header extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(primaryColorGradient), Color(secondaryColorGradient)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(32),
-          bottomRight: Radius.circular(32),
+          bottomLeft: Radius.circular(AppRadius.xl),
+          bottomRight: Radius.circular(AppRadius.xl),
         ),
       ),
-      padding: EdgeInsets.only(top: topPadding + 4, bottom: 12, right: 4),
+      padding: EdgeInsets.only(
+        top: topPadding + AppSpacing.xxs,
+        bottom: AppSpacing.sm,
+        right: AppSpacing.xxs,
+      ),
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white, size: 26),
+            tooltip: 'Voltar',
+            icon: const Icon(
+              Icons.arrow_back,
+              color: AppColors.textOnBrand,
+              size: 26,
+            ),
             onPressed: onBack,
           ),
-          const Icon(Icons.museum, color: Colors.white, size: 26),
-          const SizedBox(width: 8),
+          const Icon(Icons.museum, color: AppColors.textOnBrand, size: 26),
+          const SizedBox(width: AppSpacing.xs),
           Expanded(
             child: Text(
               titulo,
               style: GoogleFonts.poppins(
-                fontSize: 18,
+                fontSize: AppFontSize.xl,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: AppColors.textOnBrand,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -275,7 +260,11 @@ class _Header extends StatelessWidget {
           ),
           if (onInfo != null)
             IconButton(
-              icon: const Icon(Icons.info_outline, color: Colors.white, size: 24),
+              icon: const Icon(
+                Icons.info_outline,
+                color: AppColors.textOnBrand,
+                size: 24,
+              ),
               tooltip: 'Informações da exposição',
               onPressed: onInfo,
             ),
@@ -291,12 +280,12 @@ class _BottomSheetHandle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       child: Container(
         width: 32,
         height: 4,
         decoration: BoxDecoration(
-          color: const Color(0xFFD9D9D9),
+          color: AppColors.divider,
           borderRadius: BorderRadius.circular(2),
         ),
       ),
@@ -328,11 +317,14 @@ class _ExhibitionHeader extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF3EE),
+        color: AppColors.brandSurface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0x33E94C19)),
+        border: Border.all(color: AppColors.brand.withValues(alpha: 0.2)),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: 10,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -341,7 +333,7 @@ class _ExhibitionHeader extends StatelessWidget {
               const Icon(
                 Icons.museum_outlined,
                 size: 18,
-                color: Color(primaryColor),
+                color: AppColors.brandMuted,
               ),
               const SizedBox(width: 6),
               Expanded(
@@ -350,9 +342,9 @@ class _ExhibitionHeader extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.poppins(
-                    fontSize: 16,
+                    fontSize: AppFontSize.lg,
                     fontWeight: FontWeight.bold,
-                    color: Color(titleColor),
+                    color: AppColors.brandText,
                   ),
                 ),
               ),
@@ -363,8 +355,8 @@ class _ExhibitionHeader extends StatelessWidget {
             Text(
               descricao,
               style: GoogleFonts.poppins(
-                fontSize: 13,
-                color: Colors.black87,
+                fontSize: AppFontSize.sm,
+                color: AppColors.textPrimary,
                 height: 1.4,
               ),
             ),
@@ -374,16 +366,16 @@ class _ExhibitionHeader extends StatelessWidget {
             _InfoLine(icon: Icons.place_outlined, texto: local),
           ],
           if (quantidade != null) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xxs),
             _InfoLine(
               icon: Icons.collections_outlined,
               texto: '$quantidade ${quantidade == 1 ? 'obra' : 'obras'}',
             ),
           ],
           if (emblemDescricao.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             const Divider(height: 1),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             _InfoLine(
               icon: Icons.emoji_events_outlined,
               texto: emblemDescricao,
@@ -406,14 +398,14 @@ class _InfoLine extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 16, color: Color(greySubtitleColor)),
+        Icon(icon, size: 16, color: AppColors.textSecondary),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
             texto,
             style: GoogleFonts.poppins(
-              fontSize: 13,
-              color: Color(greySubtitleColor),
+              fontSize: AppFontSize.sm,
+              color: AppColors.textSecondary,
               height: 1.4,
             ),
           ),
@@ -467,23 +459,23 @@ class _ArtworkCarouselState extends State<_ArtworkCarousel> {
                 (context, index) => Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 6,
-                    vertical: 4,
+                    vertical: AppSpacing.xxs,
                   ),
                   child: _ArtworkCard(artwork: widget.obras[index % _total]),
                 ),
           ),
         ),
         if (_total > 1) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             '${_realIndex + 1} de $_total',
             style: GoogleFonts.poppins(
-              fontSize: 13,
+              fontSize: AppFontSize.sm,
               fontWeight: FontWeight.w600,
-              color: Color(greySubtitleColor),
+              color: AppColors.textSecondary,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.xs),
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 6,
@@ -495,16 +487,14 @@ class _ArtworkCarouselState extends State<_ArtworkCarousel> {
                 width: active ? 20 : 8,
                 height: 8,
                 decoration: BoxDecoration(
-                  color: active
-                      ? Color(secondaryColorGradient)
-                      : const Color(0xFFD9D9D9),
-                  borderRadius: BorderRadius.circular(4),
+                  color: active ? AppColors.brand : AppColors.divider,
+                  borderRadius: BorderRadius.circular(AppRadius.xs),
                 ),
               );
             }),
           ),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.md),
       ],
     );
   }
@@ -527,18 +517,18 @@ class _ArtworkCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
+            color: AppColors.scrim.withValues(alpha: 0.08),
             spreadRadius: 1,
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: LayoutBuilder(
         builder: (context, constraints) {
           return Column(
@@ -552,7 +542,7 @@ class _ArtworkCard extends StatelessWidget {
                 width: double.infinity,
                 child: _ArtworkImage(image: image),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
               // Texto em tamanho normal e completo. Fica numa área rolável
               // apenas como segurança: com descrições de até 255 caracteres e o
               // espaço disponível, ele aparece inteiro sem precisar rolar.
@@ -567,9 +557,9 @@ class _ArtworkCard extends StatelessWidget {
                           nome,
                           textAlign: TextAlign.center,
                           style: GoogleFonts.poppins(
-                            fontSize: 21,
+                            fontSize: AppFontSize.xxl,
                             fontWeight: FontWeight.bold,
-                            color: Color(titleColor),
+                            color: AppColors.brand,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -577,9 +567,9 @@ class _ArtworkCard extends StatelessWidget {
                           autor,
                           textAlign: TextAlign.center,
                           style: GoogleFonts.poppins(
-                            fontSize: 15,
+                            fontSize: AppFontSize.base,
                             fontStyle: FontStyle.italic,
-                            color: Color(greySubtitleColor),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         if (descricao.isNotEmpty) ...[
@@ -588,9 +578,9 @@ class _ArtworkCard extends StatelessWidget {
                             descricao,
                             textAlign: TextAlign.center,
                             style: GoogleFonts.poppins(
-                              fontSize: 15,
+                              fontSize: AppFontSize.base,
                               height: 1.45,
-                              color: Colors.black87,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                         ],
@@ -610,8 +600,8 @@ class _ArtworkCard extends StatelessWidget {
                               link,
                               textAlign: TextAlign.center,
                               style: const TextStyle(
-                                fontSize: 13,
-                                color: Colors.blue,
+                                fontSize: AppFontSize.sm,
+                                color: AppColors.link,
                                 decoration: TextDecoration.underline,
                               ),
                             ),
@@ -637,49 +627,14 @@ class _ArtworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget child;
-    if (image.isEmpty) {
-      child = Center(
-        child: Icon(
-          Icons.image_outlined,
-          size: 64,
-          color: Color(greySubtitleColor),
-        ),
-      );
-    } else {
-      try {
-        final bytes = base64Decode(image);
-        child = Image.memory(
-          bytes,
-          fit: BoxFit.contain,
-          errorBuilder:
-              (context, error, stackTrace) => Center(
-                child: Icon(
-                  Icons.broken_image,
-                  size: 64,
-                  color: Color(greySubtitleColor),
-                ),
-              ),
-        );
-      } catch (_) {
-        child = Center(
-          child: Icon(
-            Icons.broken_image,
-            size: 64,
-            color: Color(greySubtitleColor),
-          ),
-        );
-      }
-    }
-
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFF2F2F2),
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       clipBehavior: Clip.antiAlias,
-      child: child,
+      child: Base64Image(image, fit: BoxFit.contain),
     );
   }
 }

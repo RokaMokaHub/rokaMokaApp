@@ -195,14 +195,11 @@ class LocationService {
     final response = await _authorizedDelete(uri);
 
     if (response.statusCode != 200 && response.statusCode != 204) {
-      final data =
-      response.body.isEmpty ? null : jsonDecode(response.body);
+      final data = response.body.isEmpty ? null : jsonDecode(response.body);
 
       if (data is Map<String, dynamic>) {
         throw Exception(
-          data['error'] ??
-              data['exceptionMessage'] ??
-              'Erro ao excluir local.',
+          data['error'] ?? data['exceptionMessage'] ?? 'Erro ao excluir local.',
         );
       }
 

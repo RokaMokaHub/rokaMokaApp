@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/constants/routes.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
 import 'package:roka_moka_app/domain/services/exposure_service.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
+import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
 
 class CollectionsScreen extends StatefulWidget {
-  const CollectionsScreen({Key? key}) : super(key: key);
+  const CollectionsScreen({super.key});
 
   @override
-  _CollectionsScreenState createState() => _CollectionsScreenState();
+  State<CollectionsScreen> createState() => _CollectionsScreenState();
 }
 
 class _CollectionsScreenState extends State<CollectionsScreen> {
@@ -85,30 +90,8 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
     return Scaffold(
       body: Column(
         children: [
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFFB23F1A), Color(0xFFE94C19)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(32),
-                bottomRight: Radius.circular(32),
-              ),
-            ),
-            padding: const EdgeInsets.only(top: 60, bottom: 20),
-            alignment: Alignment.center,
-            child: const Text(
-              'Coleções',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
-          ),
-          const SizedBox(height: 32),
+          const AppTabHeader(title: 'Coleções'),
+          const SizedBox(height: AppSpacing.xl),
           Expanded(child: _buildBody()),
         ],
       ),
@@ -117,43 +100,29 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const AppStateView.loading();
     }
 
     if (_errorMessage != null) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.error_outline, size: 48, color: Colors.grey),
-            const SizedBox(height: 12),
-            Text(
-              'Erro ao carregar coleções',
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: _loadExhibitions,
-              child: const Text('Tentar novamente'),
-            ),
-          ],
-        ),
+      return AppStateView.error(
+        title: 'Erro ao carregar coleções',
+        message: 'Verifique sua conexão e tente novamente.',
+        onRetry: _loadExhibitions,
       );
     }
 
     if (_colecoes.isEmpty) {
-      return const Center(
-        child: Text(
-          'Nenhuma exposição disponível.',
-          style: TextStyle(color: Colors.grey),
-        ),
+      return const AppStateView(
+        icon: Icons.collections_outlined,
+        title: 'Nenhuma exposição disponível',
+        message: 'Quando houver exposições, elas aparecerão aqui.',
       );
     }
 
     return RefreshIndicator(
       onRefresh: _loadExhibitions,
       child: ListView.builder(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         itemCount: _colecoes.length,
         itemBuilder: (context, index) {
           final colecao = _colecoes[index];
@@ -163,32 +132,32 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
               total > 0 ? progresso / total : 0.0;
 
           return Card(
-            margin: const EdgeInsets.only(bottom: 16),
+            margin: const EdgeInsets.only(bottom: AppSpacing.md),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-              side: const BorderSide(color: Color(0xFFB9B9B9)),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              side: const BorderSide(color: AppColors.border),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     colecao['titulo'] as String,
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: AppFontSize.lg,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFE94C19),
+                      color: AppColors.brandText,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Stack(
                     children: [
                       Container(
                         height: 6,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFB9B9B9),
-                          borderRadius: BorderRadius.circular(4),
+                          color: AppColors.border,
+                          borderRadius: BorderRadius.circular(AppRadius.xs),
                         ),
                       ),
                       FractionallySizedBox(
@@ -196,92 +165,106 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                         child: Container(
                           height: 6,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE94C19),
-                            borderRadius: BorderRadius.circular(4),
+                            color: AppColors.brand,
+                            borderRadius: BorderRadius.circular(AppRadius.xs),
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     '$progresso/$total',
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                    style: const TextStyle(
+                      fontSize: AppFontSize.xs,
+                      color: AppColors.textMuted,
+                    ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: const [
+                      const Row(
+                        children: [
                           Icon(
                             Icons.location_on_outlined,
                             size: 32,
-                            color: Colors.grey,
+                            color: AppColors.neutral500,
                           ),
-                          SizedBox(width: 4),
+                          SizedBox(width: AppSpacing.xxs),
                         ],
                       ),
                       Expanded(
                         child: Text(
                           colecao['museu'] as String,
                           style: const TextStyle(
-                            fontSize: 16,
-                            color: Colors.black54,
+                            fontSize: AppFontSize.lg,
+                            color: AppColors.textMuted,
                           ),
                           softWrap: true,
                           maxLines: null,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      GestureDetector(
-                        onTap: () async {
-                          final novoProgresso = await Navigator.pushNamed(
-                            context,
-                            collectionInfoRoute,
-                            arguments: colecao['id'],
-                          );
+                      const SizedBox(width: AppSpacing.xs),
+                      Semantics(
+                        button: true,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
+                          onTap: () async {
+                            final novoProgresso = await Navigator.pushNamed(
+                              context,
+                              collectionInfoRoute,
+                              arguments: colecao['id'],
+                            );
 
-                          if (novoProgresso != null && mounted) {
-                            setState(() {
-                              _colecoes[index]['progresso'] = novoProgresso;
-                              final t = _colecoes[index]['total'] as int;
-                              final completo = (novoProgresso as int) >= t;
-                              _colecoes[index]['completo'] = completo;
-                              if (completo) {
-                                final completada = _colecoes.removeAt(index);
-                                _colecoes.add(completada);
-                              }
-                            });
-                          }
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colecao['completo'] as bool
-                                ? Colors.grey
-                                : null,
-                            gradient: colecao['completo'] as bool
-                                ? null
-                                : const LinearGradient(
-                                    colors: [
-                                      Color(0xFFB23F1A),
-                                      Color(0xFFE94C19),
-                                    ],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
+                            if (novoProgresso != null && mounted) {
+                              setState(() {
+                                _colecoes[index]['progresso'] = novoProgresso;
+                                final t = _colecoes[index]['total'] as int;
+                                final completo = (novoProgresso as int) >= t;
+                                _colecoes[index]['completo'] = completo;
+                                if (completo) {
+                                  final completada = _colecoes.removeAt(index);
+                                  _colecoes.add(completada);
+                                }
+                              });
+                            }
+                          },
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minHeight: AppSizes.touchTarget,
+                            ),
+                            child: Center(
+                              widthFactor: 1,
+                              child: Ink(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.md,
+                                  vertical: AppSpacing.xs,
+                                ),
+                                decoration: BoxDecoration(
+                                  color:
+                                      colecao['completo'] as bool
+                                          ? AppColors.neutral500
+                                          : null,
+                                  gradient:
+                                      colecao['completo'] as bool
+                                          ? null
+                                          : AppColors.brandGradient,
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.lg,
                                   ),
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          child: Text(
-                            progresso >= total ? 'Completa' : 'Visualizar',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                                ),
+                                child: Text(
+                                  progresso >= total
+                                      ? 'Completa'
+                                      : 'Visualizar',
+                                  style: const TextStyle(
+                                    fontSize: AppFontSize.xs,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.textOnBrand,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),

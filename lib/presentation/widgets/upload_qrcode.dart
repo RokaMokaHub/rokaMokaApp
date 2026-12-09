@@ -1,6 +1,11 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
+
 import 'snack_bar_rejeitada.dart';
 
 class QrCodeUploadField extends StatefulWidget {
@@ -8,13 +13,13 @@ class QrCodeUploadField extends StatefulWidget {
   final Function(XFile? qrCodeFile) onQrCodeSelected;
 
   const QrCodeUploadField({
-    Key? key,
+    super.key,
     required this.label,
     required this.onQrCodeSelected,
-  }) : super(key: key);
+  });
 
   @override
-  _QrCodeUploadFieldState createState() => _QrCodeUploadFieldState();
+  State<QrCodeUploadField> createState() => _QrCodeUploadFieldState();
 }
 
 class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
@@ -49,16 +54,17 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                GestureDetector(
-                  child: const Text("Galeria"),
+                ListTile(
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: const Text("Galeria"),
                   onTap: () {
                     _pickQrCodeImage(ImageSource.gallery);
                     Navigator.of(dialogContext).pop();
                   },
                 ),
-                const Padding(padding: EdgeInsets.all(8.0)),
-                GestureDetector(
-                  child: const Text("Câmera"),
+                ListTile(
+                  leading: const Icon(Icons.photo_camera_outlined),
+                  title: const Text("Câmera"),
                   onTap: () {
                     _pickQrCodeImage(ImageSource.camera);
                     Navigator.of(dialogContext).pop();
@@ -78,9 +84,9 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
       onTap: _showImageSourceDialog,
       child: Container(
         height: 120,
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey.shade400),
+          border: Border.all(color: AppColors.neutral400),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
@@ -95,12 +101,16 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
                     return const Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.error_outline, color: Colors.red, size: 32),
-                        SizedBox(height: 4),
+                        Icon(
+                          Icons.error_outline,
+                          color: AppColors.danger,
+                          size: 32,
+                        ),
+                        SizedBox(height: AppSpacing.xxs),
                         Text(
                           'Erro ao carregar',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: AppFontSize.xs),
                         ),
                       ],
                     );
@@ -108,12 +118,16 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
                 ),
               )
             else
-              const Icon(Icons.qr_code_sharp, size: 32, color: Colors.grey),
-            const SizedBox(height: 8),
+              const Icon(
+                Icons.qr_code_sharp,
+                size: 32,
+                color: AppColors.neutral500,
+              ),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               _qrCodeImageFile != null ? 'Alterar QR Code' : widget.label,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade700),
+              style: const TextStyle(color: AppColors.neutral700),
             ),
           ],
         ),

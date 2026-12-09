@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
@@ -62,7 +64,9 @@ class ArtworkService {
         final errorData = jsonDecode(responseBody);
         final exceptionMessage =
             errorData['exceptionMessage']?.toString() ?? '';
-        if (exceptionMessage.contains('value too long for type character varying')) {
+        if (exceptionMessage.contains(
+          'value too long for type character varying',
+        )) {
           throw Exception(
             'Um ou mais campos da obra excedem o limite de 255 caracteres.',
           );
@@ -72,7 +76,7 @@ class ArtworkService {
         );
       }
     } catch (e) {
-      print('Erro ao salvar obra: $e');
+      debugPrint('Erro ao salvar obra: $e');
       rethrow;
     }
   }
@@ -288,7 +292,7 @@ class ArtworkService {
         );
       }
     } catch (e) {
-      print('Erro ao buscar obra: $e');
+      debugPrint('Erro ao buscar obra: $e');
       rethrow; // Relança a exceção para ser tratada pela UI
     }
   }

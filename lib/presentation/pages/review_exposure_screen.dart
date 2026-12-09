@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:roka_moka_app/constants/auth_messages.dart';
-import 'package:roka_moka_app/constants/colors.dart';
-import 'package:roka_moka_app/domain/services/exposure_service.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
+import 'package:roka_moka_app/domain/services/exposure_service.dart';
 import 'package:roka_moka_app/domain/validators/link_validator.dart';
 import 'package:roka_moka_app/presentation/pages/create_exposure_screen.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/presentation/widgets/relogin_prompt.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_aceita.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
@@ -41,7 +45,9 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
 
   String _mensagemErro(Object e) {
     final msg = e.toString();
-    if (msg.startsWith('Exception: ')) return msg.substring('Exception: '.length);
+    if (msg.startsWith('Exception: ')) {
+      return msg.substring('Exception: '.length);
+    }
     return msg;
   }
 
@@ -84,7 +90,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
     if (exhibitionId == null) {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarRejeitada(
+        const SnackBarRejeitada(
           titulo: 'Erro ao criar exposição',
           subtitulo: 'ID da exposição não foi retornado pelo servidor.',
         ).buildSnackBar(context),
@@ -115,7 +121,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
         if (!mounted) return;
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBarRejeitada(
+          const SnackBarRejeitada(
             titulo: 'Erro ao salvar obra',
             subtitulo: 'Erro desconhecido ao salvar uma das obras.',
           ).buildSnackBar(context),
@@ -126,7 +132,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
 
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBarAceita(
+      const SnackBarAceita(
         titulo: 'Exposição salva!',
         subtitulo: 'A exposição foi cadastrada com sucesso.',
       ).buildSnackBar(context),
@@ -140,85 +146,52 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
     return Scaffold(
       appBar: _buildAppBar(),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               'Confirme todas as informações da exposição antes de salvar:',
               style: GoogleFonts.poppins(
-                fontSize: 18,
+                fontSize: AppFontSize.xl,
                 fontWeight: FontWeight.bold,
-                color: Colors.black45,
+                color: AppColors.textFaint,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.lg),
             _buildInfoRow('Nome', widget.exhibitionName),
             _buildInfoRow('Local', widget.locationName),
             _buildInfoRow(
               'Quantidade de obras adicionadas',
               widget.artworksCount.toString(),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xl),
             _buildConfirmarButton(),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xl),
           ],
         ),
       ),
     );
   }
 
-  AppBar _buildAppBar() {
-    return AppBar(
-      toolbarHeight: 90,
-      title: const Text(
-        'Revisão',
-        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-      ),
-      centerTitle: true,
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: Colors.white),
-        onPressed: () => Navigator.of(context).pop(),
-      ),
-      flexibleSpace: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(primaryColorGradient),
-              Color(secondaryColorGradient),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(32),
-            bottomRight: Radius.circular(32),
-          ),
-        ),
-      ),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(36),
-          bottomRight: Radius.circular(36),
-        ),
-      ),
-    );
+  PreferredSizeWidget _buildAppBar() {
+    return const AppGradientAppBar(title: 'Revisão');
   }
 
   Widget _buildInfoRow(String label, String value) {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Text(
                   label,
-                  style: TextStyle(
-                    color: Color(greySubtitleColor),
-                    fontSize: 18,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: AppFontSize.xl,
                   ),
                 ),
               ),
@@ -227,8 +200,8 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
                   value,
                   textAlign: TextAlign.right,
                   style: const TextStyle(
-                    color: Colors.black54,
-                    fontSize: 16,
+                    color: AppColors.textMuted,
+                    fontSize: AppFontSize.lg,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -241,44 +214,11 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
   }
 
   Widget _buildConfirmarButton() {
-    return GestureDetector(
-      onTap: _isLoading ? null : _confirmar,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 12),
-        decoration: BoxDecoration(
-          gradient: _isLoading
-              ? null
-              : LinearGradient(
-                  colors: [
-                    Color(primaryColorGradient),
-                    Color(secondaryColorGradient),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-          color: _isLoading ? Color(greyButton) : null,
-          borderRadius: BorderRadius.circular(32),
-        ),
-        child: Center(
-          child: _isLoading
-              ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    color: Colors.white,
-                    strokeWidth: 2,
-                  ),
-                )
-              : Text(
-                  'Confirmar',
-                  style: GoogleFonts.poppins(
-                    fontSize: 15,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-        ),
-      ),
+    return AppGradientButton(
+      label: 'Confirmar',
+      fontSize: AppFontSize.base,
+      isLoading: _isLoading,
+      onPressed: _confirmar,
     );
   }
 }

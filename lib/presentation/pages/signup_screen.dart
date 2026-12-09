@@ -2,16 +2,22 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:roka_moka_app/constants/routes.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
+
 import '../../domain/services/user_service.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/snack_bar_aceita.dart';
 
 class SignupScreen extends StatefulWidget {
+  const SignupScreen({super.key});
+
   @override
-  _SignupPageState createState() => _SignupPageState();
+  State<SignupScreen> createState() => _SignupPageState();
 }
 
 class _SignupPageState extends State<SignupScreen> {
@@ -36,8 +42,8 @@ class _SignupPageState extends State<SignupScreen> {
   String? _passwordError;
   String? _confirmPasswordError;
 
-  final Color _errorBorderColor = const Color(0xFF960000);
-  final Color _focusedBorderColor = const Color(0xFFE94C19);
+  final Color _errorBorderColor = AppColors.error;
+  final Color _focusedBorderColor = AppColors.brand;
   bool _submitted = false;
 
   @override
@@ -119,10 +125,12 @@ class _SignupPageState extends State<SignupScreen> {
     if (_submitted) {
       if (password.isEmpty) return 'A senha é obrigatória.';
       if (password.length < 8) return 'Deve ter no mínimo 8 caracteres.';
-      if (!password.contains(RegExp(r'[0-9]')))
+      if (!password.contains(RegExp(r'[0-9]'))) {
         return 'Deve conter pelo menos um número.';
-      if (!password.contains(RegExp(r'[A-Z]')))
+      }
+      if (!password.contains(RegExp(r'[A-Z]'))) {
         return 'Deve conter uma letra maiúscula.';
+      }
       if (!password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
         return 'Deve conter um caractere especial.';
       }
@@ -161,8 +169,9 @@ class _SignupPageState extends State<SignupScreen> {
       _emailError,
       _passwordError,
       _confirmPasswordError,
-    ].any((e) => e != null))
+    ].any((e) => e != null)) {
       return;
+    }
 
     try {
       await _userService.createUser(
@@ -172,10 +181,11 @@ class _SignupPageState extends State<SignupScreen> {
         _firstNameController.text.trim(),
         _lastNameController.text.trim(),
       );
+      if (!mounted) return;
 
       context.read<UserProvider>().setRole(UserRole.comum);
 
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: "Seja bem vindo!",
         subtitulo: "Usuário criado com sucesso.",
       ).buildSnackBar(context);
@@ -186,6 +196,7 @@ class _SignupPageState extends State<SignupScreen> {
         MaterialPageRoute(builder: (_) => const HomeController()),
       );
     } catch (e) {
+      if (!mounted) return;
       if (kDebugMode) {
         final snackBar = SnackBarRejeitada(
           titulo: e.toString(),
@@ -225,11 +236,14 @@ class _SignupPageState extends State<SignupScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 16.0),
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.md,
+                            ),
                             child: IconButton(
+                              tooltip: 'Voltar',
                               icon: const Icon(
                                 Icons.arrow_back,
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                                 size: 30,
                               ),
                               onPressed: () => Navigator.pop(context),
@@ -246,12 +260,14 @@ class _SignupPageState extends State<SignupScreen> {
                                 Expanded(
                                   child: Container(
                                     width: double.infinity,
-                                    padding: const EdgeInsets.all(24),
+                                    padding: const EdgeInsets.all(
+                                      AppSpacing.lg,
+                                    ),
                                     decoration: const BoxDecoration(
-                                      color: Colors.white,
+                                      color: AppColors.surface,
                                       borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(16),
-                                        topRight: Radius.circular(16),
+                                        topLeft: Radius.circular(AppRadius.md),
+                                        topRight: Radius.circular(AppRadius.md),
                                       ),
                                     ),
                                     child: Column(
@@ -262,17 +278,17 @@ class _SignupPageState extends State<SignupScreen> {
                                         Text(
                                           'Cadastre-se',
                                           style: GoogleFonts.poppins(
-                                            fontSize: 32,
+                                            fontSize: AppFontSize.display,
                                             fontWeight: FontWeight.w600,
-                                            color: Color(0xFFE94C19),
+                                            color: AppColors.brand,
                                           ),
                                         ),
                                         Text(
                                           'Crie sua conta.',
                                           style: GoogleFonts.poppins(
-                                            color: Color(0xFF555555),
+                                            color: AppColors.textSecondary,
                                             fontWeight: FontWeight.w500,
-                                            fontSize: 20,
+                                            fontSize: AppFontSize.xxl,
                                           ),
                                         ),
                                         const SizedBox(height: 30),
@@ -281,54 +297,83 @@ class _SignupPageState extends State<SignupScreen> {
                                         _buildTextField(
                                           controller: _firstNameController,
                                           label: 'Nome',
+                                          keyboardType: TextInputType.name,
+                                          textCapitalization:
+                                              TextCapitalization.words,
+                                          autofillHints: const [
+                                            AutofillHints.givenName,
+                                          ],
                                           icon: Icons.badge_outlined,
                                           error: _firstNameError,
                                           validator: _validateFirstName,
-                                          onErrorChanged: (e) => _firstNameError = e,
+                                          onErrorChanged:
+                                              (e) => _firstNameError = e,
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Sobrenome
                                         _buildTextField(
                                           controller: _lastNameController,
                                           label: 'Sobrenome',
+                                          keyboardType: TextInputType.name,
+                                          textCapitalization:
+                                              TextCapitalization.words,
+                                          autofillHints: const [
+                                            AutofillHints.familyName,
+                                          ],
                                           icon: Icons.person_outline,
                                           error: _lastNameError,
                                           validator: _validateLastName,
-                                          onErrorChanged: (e) => _lastNameError = e,
+                                          onErrorChanged:
+                                              (e) => _lastNameError = e,
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Usuário
                                         _buildTextField(
                                           controller: _nameController,
                                           label: 'Usuário',
+                                          autofillHints: const [
+                                            AutofillHints.newUsername,
+                                          ],
                                           icon: Icons.account_circle_outlined,
                                           error: _nameError,
                                           validator: _validateName,
                                           onErrorChanged: (e) => _nameError = e,
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Email
                                         _buildTextField(
                                           controller: _emailController,
                                           label: 'Email',
+                                          keyboardType:
+                                              TextInputType.emailAddress,
+                                          autofillHints: const [
+                                            AutofillHints.email,
+                                          ],
                                           icon: Icons.alternate_email,
                                           error: _emailError,
                                           validator: _validateEmail,
-                                          onErrorChanged: (e) => _emailError = e,
+                                          onErrorChanged:
+                                              (e) => _emailError = e,
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Senha
                                         _buildTextField(
                                           controller: _passwordController,
                                           label: 'Senha',
+                                          keyboardType:
+                                              TextInputType.visiblePassword,
+                                          autofillHints: const [
+                                            AutofillHints.newPassword,
+                                          ],
                                           icon: Icons.lock_outline,
                                           error: _passwordError,
                                           validator: _validatePassword,
-                                          onErrorChanged: (e) => _passwordError = e,
+                                          onErrorChanged:
+                                              (e) => _passwordError = e,
                                           obscureText: _obscureTextPassword,
                                           onSuffixTap: () {
                                             setState(
@@ -338,17 +383,24 @@ class _SignupPageState extends State<SignupScreen> {
                                             );
                                           },
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Confirmar senha
                                         _buildTextField(
                                           controller:
                                               _confirmPasswordController,
                                           label: 'Confirmar Senha',
+                                          keyboardType:
+                                              TextInputType.visiblePassword,
+                                          textInputAction: TextInputAction.done,
+                                          autofillHints: const [
+                                            AutofillHints.newPassword,
+                                          ],
                                           icon: Icons.lock_outline,
                                           error: _confirmPasswordError,
                                           validator: _validateConfirmPassword,
-                                          onErrorChanged: (e) => _confirmPasswordError = e,
+                                          onErrorChanged:
+                                              (e) => _confirmPasswordError = e,
                                           obscureText:
                                               _obscureTextConfirmPassword,
                                           onSuffixTap: () {
@@ -361,36 +413,10 @@ class _SignupPageState extends State<SignupScreen> {
                                         ),
                                         const SizedBox(height: 30),
 
-                                        GestureDetector(
-                                          onTap: _validateAndCreateAccount,
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 120,
-                                              vertical: 14,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                colors: [
-                                                  Color(0xFFB23F1A),
-                                                  Color(0xFFE94C19),
-                                                ],
-                                                begin: Alignment.centerLeft,
-                                                end: Alignment.centerRight,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(32),
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                'Criar conta',
-                                                style: GoogleFonts.poppins(
-                                                  fontSize: 15,
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
+                                        AppGradientButton(
+                                          label: 'Criar conta',
+                                          fontSize: AppFontSize.base,
+                                          onPressed: _validateAndCreateAccount,
                                         ),
                                       ],
                                     ),
@@ -422,6 +448,10 @@ class _SignupPageState extends State<SignupScreen> {
     required void Function(String?) onErrorChanged,
     bool obscureText = false,
     VoidCallback? onSuffixTap,
+    TextInputType? keyboardType,
+    TextInputAction textInputAction = TextInputAction.next,
+    Iterable<String>? autofillHints,
+    TextCapitalization textCapitalization = TextCapitalization.none,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -429,6 +459,14 @@ class _SignupPageState extends State<SignupScreen> {
         TextField(
           controller: controller,
           obscureText: obscureText,
+          keyboardType: keyboardType,
+          textInputAction: textInputAction,
+          autofillHints: autofillHints,
+          textCapitalization: textCapitalization,
+          onSubmitted:
+              textInputAction == TextInputAction.done
+                  ? (_) => _validateAndCreateAccount()
+                  : null,
           onChanged: (value) {
             setState(() {
               onErrorChanged(validator(value));
@@ -436,7 +474,7 @@ class _SignupPageState extends State<SignupScreen> {
           },
           decoration: InputDecoration(
             labelText: label,
-            labelStyle: const TextStyle(color: Color(0xFFABABAB)),
+            labelStyle: const TextStyle(color: AppColors.textHint),
             prefixIcon: Padding(
               padding: const EdgeInsets.only(
                 left: 20.0,
@@ -451,18 +489,19 @@ class _SignupPageState extends State<SignupScreen> {
             suffixIcon:
                 onSuffixTap != null
                     ? IconButton(
+                      tooltip: obscureText ? 'Mostrar senha' : 'Ocultar senha',
                       icon: Icon(
                         obscureText
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
-                        color: const Color(0xFFABABAB),
+                        color: AppColors.textHint,
                       ),
                       onPressed: onSuffixTap,
                     )
                     : null,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 26.0,
-              vertical: 12.0,
+              vertical: AppSpacing.sm,
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30.0),
@@ -484,12 +523,12 @@ class _SignupPageState extends State<SignupScreen> {
         ),
         if (_submitted && error != null)
           Padding(
-            padding: const EdgeInsets.only(left: 16.0, top: 6.0),
+            padding: const EdgeInsets.only(left: AppSpacing.md, top: 6.0),
             child: Text(
-              error!,
+              error,
               style: TextStyle(
                 color: _errorBorderColor,
-                fontSize: 12,
+                fontSize: AppFontSize.xs,
                 height: 1.3,
               ),
             ),

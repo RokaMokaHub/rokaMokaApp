@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/login_service.dart';
 import 'package:roka_moka_app/presentation/controllers/home_controller.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 
 import '../../constants/routes.dart';
 import '../../domain/services/user_service.dart';
@@ -13,8 +16,10 @@ import '../widgets/snack_bar_rejeitada.dart';
 import '../widgets/urgent_alert_dialog.dart';
 
 class ConnectScreen extends StatefulWidget {
+  const ConnectScreen({super.key});
+
   @override
-  _ConnectPageState createState() => _ConnectPageState();
+  State<ConnectScreen> createState() => _ConnectPageState();
 }
 
 class _ConnectPageState extends State<ConnectScreen> {
@@ -35,6 +40,7 @@ class _ConnectPageState extends State<ConnectScreen> {
 
   // Variável para indicar se o formulário foi submetido (Para começar a exibir os erros)
   bool _submitted = false;
+  bool _isLoggingIn = false;
 
   // Instância do LoginService
   final LoginService _loginService = LoginService();
@@ -89,7 +95,9 @@ class _ConnectPageState extends State<ConnectScreen> {
 
   // Função de Login utilizando o LoginService
   Future<void> _login() async {
+    if (_isLoggingIn) return;
     if (_isUsernameValid && _isPasswordValid) {
+      setState(() => _isLoggingIn = true);
       try {
         await _loginService.login(
           _usernameController.text.trim(),
@@ -98,13 +106,14 @@ class _ConnectPageState extends State<ConnectScreen> {
 
         // Buscar a role real do usuário após login
         final userInfo = await _userService.getUserInfo();
+        if (!mounted) return;
         final roleFromAPI = userInfo['body']['role'];
         final roleEnum = _convertRoleStringToEnum(roleFromAPI);
 
         // Atualizar no provider
         context.read<UserProvider>().setRole(roleEnum);
 
-        final snackBar = SnackBarAceita(
+        final snackBar = const SnackBarAceita(
           titulo: "Login realizado com sucesso!",
           subtitulo: "Bem-vindo(a) ao Roka Moka!",
         ).buildSnackBar(context);
@@ -116,11 +125,14 @@ class _ConnectPageState extends State<ConnectScreen> {
           (route) => false,
         );
       } catch (error) {
+        if (!mounted) return;
         final snackBar = SnackBarRejeitada(
           titulo: _verificaRetornoLoginInvalido(error.toString()),
           subtitulo: "Tente novamente!",
         ).buildSnackBar(context);
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      } finally {
+        if (mounted) setState(() => _isLoggingIn = false);
       }
     }
   }
@@ -128,7 +140,7 @@ class _ConnectPageState extends State<ConnectScreen> {
   //Metodo para login anonimo
   Future<void> _loginAnonimo() async {
     if (_usernameController.text.trim().isEmpty) {
-      final snackBar = SnackBarRejeitada(
+      final snackBar = const SnackBarRejeitada(
         titulo: "Login Recusado",
         subtitulo: "O nome de usuário deve estar preenchido.",
       ).buildSnackBar(context);
@@ -150,9 +162,12 @@ class _ConnectPageState extends State<ConnectScreen> {
 
     if (shouldProceed != true) return; // Se não confirmou, cancela o login
 
+    if (_isLoggingIn) return;
+    setState(() => _isLoggingIn = true);
     try {
       await _userService.createAnonymousUser(_usernameController.text.trim());
-      final snackBar = SnackBarAceita(
+      if (!mounted) return;
+      final snackBar = const SnackBarAceita(
         titulo: "Login realizado com sucesso!",
         subtitulo: "Bem-vindo(a) ao Roka Moka!",
       ).buildSnackBar(context);
@@ -165,11 +180,14 @@ class _ConnectPageState extends State<ConnectScreen> {
         (route) => false,
       );
     } catch (error) {
+      if (!mounted) return;
       final snackBar = SnackBarRejeitada(
         titulo: _verificaRetornoLoginInvalido(error.toString()),
         subtitulo: "Tente novamente!",
       ).buildSnackBar(context);
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    } finally {
+      if (mounted) setState(() => _isLoggingIn = false);
     }
   }
 
@@ -243,11 +261,12 @@ class _ConnectPageState extends State<ConnectScreen> {
                         children: [
                           // Botão de voltar
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: const EdgeInsets.all(AppSpacing.xs),
                             child: IconButton(
-                              icon: Icon(
+                              tooltip: 'Voltar',
+                              icon: const Icon(
                                 Icons.arrow_back,
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                                 size: 30,
                               ),
                               onPressed: () {
@@ -269,41 +288,47 @@ class _ConnectPageState extends State<ConnectScreen> {
                                 Expanded(
                                   child: Container(
                                     width: double.infinity,
-                                    padding: EdgeInsets.all(24),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
+                                    padding: const EdgeInsets.all(
+                                      AppSpacing.lg,
+                                    ),
+                                    decoration: const BoxDecoration(
+                                      color: AppColors.surface,
                                       borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(16),
-                                        topRight: Radius.circular(16),
+                                        topLeft: Radius.circular(AppRadius.md),
+                                        topRight: Radius.circular(AppRadius.md),
                                       ),
                                     ),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        SizedBox(height: 10),
+                                        const SizedBox(height: 10),
                                         // Título "Login"
                                         Text(
                                           'Login',
                                           style: GoogleFonts.poppins(
-                                            fontSize: 32,
+                                            fontSize: AppFontSize.display,
                                             fontWeight: FontWeight.w600,
-                                            color: Color(titleColor),
+                                            color: AppColors.brand,
                                           ),
                                         ),
                                         // Subtítulo "Conecte-se na sua conta"
                                         Text(
                                           'Conecte-se na sua conta',
                                           style: GoogleFonts.poppins(
-                                            color: Color(greySubtitleColor),
+                                            color: AppColors.textSecondary,
                                             fontWeight: FontWeight.w500,
-                                            fontSize: 20,
+                                            fontSize: AppFontSize.xxl,
                                           ),
                                         ),
-                                        SizedBox(height: 30),
+                                        const SizedBox(height: 30),
                                         // Campo de texto para o username
                                         TextField(
                                           controller: _usernameController,
+                                          textInputAction: TextInputAction.next,
+                                          autofillHints: const [
+                                            AutofillHints.username,
+                                          ],
                                           onChanged: (value) {
                                             if (_submitted) {
                                               _validateUsername();
@@ -316,12 +341,12 @@ class _ConnectPageState extends State<ConnectScreen> {
                                           decoration: InputDecoration(
                                             labelText: 'Usuário',
                                             labelStyle: GoogleFonts.poppins(
-                                              fontSize: 15,
+                                              fontSize: AppFontSize.base,
                                               fontWeight: FontWeight.w500,
-                                              color: Color(borderColor),
+                                              color: AppColors.textHint,
                                             ),
                                             prefixIcon: Padding(
-                                              padding: EdgeInsets.only(
+                                              padding: const EdgeInsets.only(
                                                 left: 20.0,
                                                 top: 11.5,
                                                 bottom: 11.5,
@@ -330,21 +355,47 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                 Icons.person_outline,
                                                 color:
                                                     _usernameErrorText == null
-                                                        ? Color(0xFFE94C19)
-                                                        : Color(0xFF960000),
+                                                        ? AppColors.brand
+                                                        : AppColors.error,
                                               ),
                                             ),
+                                            contentPadding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 26.0,
+                                                  vertical: AppSpacing.sm,
+                                                ),
+                                            enabledBorder: _loginFieldBorder(
+                                              AppColors.brand,
+                                            ),
+                                            focusedBorder: _loginFieldBorder(
+                                              AppColors.brand,
+                                            ),
+                                            errorBorder: _loginFieldBorder(
+                                              AppColors.error,
+                                            ),
+                                            focusedErrorBorder:
+                                                _loginFieldBorder(
+                                                  AppColors.error,
+                                                ),
+                                            errorMaxLines: 2,
                                             errorText:
                                                 _submitted
                                                     ? _usernameErrorText
                                                     : null,
                                           ),
                                         ),
-                                        SizedBox(height: 20),
+                                        const SizedBox(height: 20),
                                         // Campo de texto para a senha
                                         TextField(
                                           controller: _passwordController,
                                           obscureText: _obscureText,
+                                          keyboardType:
+                                              TextInputType.visiblePassword,
+                                          textInputAction: TextInputAction.done,
+                                          autofillHints: const [
+                                            AutofillHints.password,
+                                          ],
+                                          onSubmitted: (_) => _validateFields(),
                                           onChanged: (value) {
                                             if (_submitted) {
                                               _validatePassword();
@@ -357,12 +408,12 @@ class _ConnectPageState extends State<ConnectScreen> {
                                           decoration: InputDecoration(
                                             labelText: 'Senha',
                                             labelStyle: GoogleFonts.poppins(
-                                              fontSize: 15,
+                                              fontSize: AppFontSize.base,
                                               fontWeight: FontWeight.w500,
-                                              color: Color(borderColor),
+                                              color: AppColors.textHint,
                                             ),
                                             prefixIcon: Padding(
-                                              padding: EdgeInsets.only(
+                                              padding: const EdgeInsets.only(
                                                 left: 20.0,
                                                 top: 11.5,
                                                 bottom: 11.5,
@@ -371,70 +422,87 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                 Icons.lock_rounded,
                                                 color:
                                                     _passwordErrorText == null
-                                                        ? Color(0xFFE94C19)
-                                                        : Color(0xFF960000),
+                                                        ? AppColors.brand
+                                                        : AppColors.error,
                                               ),
                                             ),
+                                            contentPadding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 26.0,
+                                                  vertical: AppSpacing.sm,
+                                                ),
+                                            enabledBorder: _loginFieldBorder(
+                                              AppColors.brand,
+                                            ),
+                                            focusedBorder: _loginFieldBorder(
+                                              AppColors.brand,
+                                            ),
+                                            errorBorder: _loginFieldBorder(
+                                              AppColors.error,
+                                            ),
+                                            focusedErrorBorder:
+                                                _loginFieldBorder(
+                                                  AppColors.error,
+                                                ),
+                                            suffixIcon: IconButton(
+                                              tooltip:
+                                                  _obscureText
+                                                      ? 'Mostrar senha'
+                                                      : 'Ocultar senha',
+                                              icon: Icon(
+                                                _obscureText
+                                                    ? Icons.visibility_outlined
+                                                    : Icons
+                                                        .visibility_off_outlined,
+                                                color: AppColors.textHint,
+                                              ),
+                                              onPressed:
+                                                  () => setState(
+                                                    () =>
+                                                        _obscureText =
+                                                            !_obscureText,
+                                                  ),
+                                            ),
+                                            errorMaxLines: 2,
                                             errorText:
                                                 _submitted
                                                     ? _passwordErrorText
                                                     : null,
                                           ),
                                         ),
-                                        SizedBox(height: 15),
-                                        GestureDetector(
-                                          onTap:
-                                              () => Navigator.pushNamed(
-                                                context,
-                                                sendEmailForgotPasswordRoute,
-                                              ),
-                                          child: Container(
-                                            child: Align(
-                                              alignment:
-                                                  AlignmentGeometry.topRight,
-                                              child: Text(
-                                                'Esqueceu a senha?',
-                                                style: GoogleFonts.poppins(
-                                                  fontSize: 16,
-                                                  color: Colors.black54,
-                                                  fontWeight: FontWeight.w600,
+                                        const SizedBox(height: AppSpacing.xxs),
+                                        Align(
+                                          alignment: Alignment.centerRight,
+                                          child: TextButton(
+                                            onPressed:
+                                                () => Navigator.pushNamed(
+                                                  context,
+                                                  sendEmailForgotPasswordRoute,
                                                 ),
+                                            style: TextButton.styleFrom(
+                                              foregroundColor:
+                                                  AppColors.textMuted,
+                                              padding: EdgeInsets.zero,
+                                            ),
+                                            child: Text(
+                                              'Esqueceu a senha?',
+                                              style: GoogleFonts.poppins(
+                                                fontSize: AppFontSize.lg,
+                                                color: AppColors.textMuted,
+                                                fontWeight: FontWeight.w600,
                                               ),
                                             ),
                                           ),
                                         ),
-                                        SizedBox(height: 24),
+                                        const SizedBox(height: AppSpacing.lg),
                                         // Botão "Entrar"
-                                        GestureDetector(
-                                          onTap: _validateFields,
-                                          child: Container(
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: 120,
-                                              vertical: 14,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              gradient: LinearGradient(
-                                                colors: [
-                                                  Color(primaryColorGradient),
-                                                  Color(secondaryColorGradient),
-                                                ],
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(32),
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                'Entrar',
-                                                style: GoogleFonts.poppins(
-                                                  fontSize: 15,
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
+                                        AppGradientButton(
+                                          label: 'Entrar',
+                                          fontSize: AppFontSize.base,
+                                          isLoading: _isLoggingIn,
+                                          onPressed: _validateFields,
                                         ),
-                                        SizedBox(height: 24),
+                                        const SizedBox(height: AppSpacing.lg),
                                         Align(
                                           alignment: Alignment.bottomCenter,
                                           child: SafeArea(
@@ -442,9 +510,11 @@ class _ConnectPageState extends State<ConnectScreen> {
                                               child: Container(
                                                 width: double.infinity,
                                                 decoration: BoxDecoration(
-                                                  color: Colors.white,
+                                                  color: AppColors.surface,
                                                   borderRadius:
-                                                      BorderRadius.circular(16),
+                                                      BorderRadius.circular(
+                                                        AppRadius.md,
+                                                      ),
                                                 ),
                                                 child: Column(
                                                   mainAxisSize:
@@ -452,50 +522,35 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                   children: [
                                                     Text(
                                                       'Ou',
-                                                      style:
-                                                          GoogleFonts.poppins(
-                                                            fontSize: 20,
-                                                            fontWeight:
-                                                                FontWeight.w400,
-                                                            color: Color(
-                                                              greySubtitleColor,
-                                                            ),
-                                                          ),
-                                                    ),
-                                                    SizedBox(height: 20),
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        _loginAnonimo();
-                                                      },
-                                                      child: Container(
-                                                        padding:
-                                                            EdgeInsets.symmetric(
-                                                              horizontal: 60,
-                                                              vertical: 16,
-                                                            ),
-                                                        decoration: BoxDecoration(
-                                                          color: Colors.grey,
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                32,
-                                                              ),
-                                                        ),
-                                                        child: Center(
-                                                          child: Text(
-                                                            'Entrar de forma anônima',
-                                                            style:
-                                                                GoogleFonts.poppins(
-                                                                  fontSize: 15,
-                                                                  color:
-                                                                      Colors
-                                                                          .white,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                ),
-                                                          ),
-                                                        ),
+                                                      style: GoogleFonts.poppins(
+                                                        fontSize:
+                                                            AppFontSize.xxl,
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        color:
+                                                            AppColors
+                                                                .textSecondary,
                                                       ),
+                                                    ),
+                                                    const SizedBox(height: 20),
+                                                    AppGradientButton(
+                                                      label:
+                                                          'Entrar de forma anônima',
+                                                      fontSize:
+                                                          AppFontSize.base,
+                                                      color:
+                                                          AppColors.neutral500,
+                                                      padding:
+                                                          const EdgeInsets.symmetric(
+                                                            horizontal:
+                                                                AppSpacing.lg,
+                                                            vertical:
+                                                                AppSpacing.md,
+                                                          ),
+                                                      onPressed:
+                                                          _isLoggingIn
+                                                              ? null
+                                                              : _loginAnonimo,
                                                     ),
                                                   ],
                                                 ),
@@ -523,3 +578,9 @@ class _ConnectPageState extends State<ConnectScreen> {
     );
   }
 }
+
+/// Contorno dos campos do login, igual ao do cadastro.
+OutlineInputBorder _loginFieldBorder(Color color) => OutlineInputBorder(
+  borderRadius: BorderRadius.circular(30),
+  borderSide: BorderSide(color: color, width: 2),
+);

@@ -1,10 +1,12 @@
+import 'dart:convert';
 import 'dart:io';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:http/http.dart' as http;
-import 'package:roka_moka_app/domain/services/user_service.dart';
-import 'dart:convert';
-import 'auth_service.dart';
 import 'package:roka_moka_app/constants/webservice.dart';
+import 'package:roka_moka_app/domain/services/user_service.dart';
+
+import 'auth_service.dart';
 
 //Classe responsavel pelo login via banco do usuario
 class LoginService {

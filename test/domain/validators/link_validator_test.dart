@@ -12,12 +12,17 @@ void main() {
       expect(result.errorMessage, LinkValidator.invalidLinkMessage);
     });
 
-    test('rejeita e-mail com subdomínio (nome.sobrenome@mail.empresa.com.br)', () {
-      final result = LinkValidator.validate('nome.sobrenome@mail.empresa.com.br');
+    test(
+      'rejeita e-mail com subdomínio (nome.sobrenome@mail.empresa.com.br)',
+      () {
+        final result = LinkValidator.validate(
+          'nome.sobrenome@mail.empresa.com.br',
+        );
 
-      expect(result.isValid, isFalse);
-      expect(result.errorMessage, LinkValidator.invalidLinkMessage);
-    });
+        expect(result.isValid, isFalse);
+        expect(result.errorMessage, LinkValidator.invalidLinkMessage);
+      },
+    );
 
     test('rejeita endereço com prefixo mailto:', () {
       final result = LinkValidator.validate('mailto:contato@email.com');
@@ -26,12 +31,15 @@ void main() {
       expect(result.errorMessage, LinkValidator.invalidLinkMessage);
     });
 
-    test('NÃO trata como e-mail uma URL com userinfo (https://user@site.com)', () {
-      final result = LinkValidator.validate('https://user@site.com');
+    test(
+      'NÃO trata como e-mail uma URL com userinfo (https://user@site.com)',
+      () {
+        final result = LinkValidator.validate('https://user@site.com');
 
-      expect(result.isValid, isTrue);
-      expect(result.normalizedLink, 'https://user@site.com');
-    });
+        expect(result.isValid, isTrue);
+        expect(result.normalizedLink, 'https://user@site.com');
+      },
+    );
   });
 
   group('LinkValidator - Regra 2: tratamento de protocolos', () {
@@ -65,33 +73,45 @@ void main() {
       expect(result.normalizedLink, 'https://www.site.com');
     });
 
-    test('www.site.com -> https://www.site.com (adiciona https mantendo www)', () {
-      final result = LinkValidator.validate('www.site.com');
+    test(
+      'www.site.com -> https://www.site.com (adiciona https mantendo www)',
+      () {
+        final result = LinkValidator.validate('www.site.com');
 
-      expect(result.isValid, isTrue);
-      expect(result.normalizedLink, 'https://www.site.com');
-    });
+        expect(result.isValid, isTrue);
+        expect(result.normalizedLink, 'https://www.site.com');
+      },
+    );
 
-    test('https://http://site.com -> http://site.com (corrige protocolo empilhado)', () {
-      final result = LinkValidator.validate('https://http://site.com');
+    test(
+      'https://http://site.com -> http://site.com (corrige protocolo empilhado)',
+      () {
+        final result = LinkValidator.validate('https://http://site.com');
 
-      expect(result.isValid, isTrue);
-      expect(result.normalizedLink, 'http://site.com');
-    });
+        expect(result.isValid, isTrue);
+        expect(result.normalizedLink, 'http://site.com');
+      },
+    );
 
-    test('https://https://site.com -> https://site.com (remove duplicidade)', () {
-      final result = LinkValidator.validate('https://https://site.com');
+    test(
+      'https://https://site.com -> https://site.com (remove duplicidade)',
+      () {
+        final result = LinkValidator.validate('https://https://site.com');
 
-      expect(result.isValid, isTrue);
-      expect(result.normalizedLink, 'https://site.com');
-    });
+        expect(result.isValid, isTrue);
+        expect(result.normalizedLink, 'https://site.com');
+      },
+    );
 
-    test('https://www.www.site.com -> https://www.site.com (colapsa www repetido)', () {
-      final result = LinkValidator.validate('https://www.www.site.com');
+    test(
+      'https://www.www.site.com -> https://www.site.com (colapsa www repetido)',
+      () {
+        final result = LinkValidator.validate('https://www.www.site.com');
 
-      expect(result.isValid, isTrue);
-      expect(result.normalizedLink, 'https://www.site.com');
-    });
+        expect(result.isValid, isTrue);
+        expect(result.normalizedLink, 'https://www.site.com');
+      },
+    );
   });
 
   group('LinkValidator - casos de robustez (entrada do usuário)', () {
