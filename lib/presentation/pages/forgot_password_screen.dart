@@ -106,10 +106,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
 
-      appBar: const AppGradientAppBar(
-        title: 'Esqueceu a senha?',
-        showBack: false,
-      ),
+      appBar: const AppGradientAppBar(title: 'Esqueceu a senha?'),
 
       body: Padding(
         padding: const EdgeInsets.all(18),
