@@ -12,7 +12,7 @@ class EmblemsScreen extends StatefulWidget {
   const EmblemsScreen({super.key});
 
   @override
-  _EmblemsScreenState createState() => _EmblemsScreenState();
+  State<EmblemsScreen> createState() => _EmblemsScreenState();
 }
 
 class _EmblemsScreenState extends State<EmblemsScreen> {

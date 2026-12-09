@@ -15,7 +15,7 @@ class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
 
   @override
-  _SignupPageState createState() => _SignupPageState();
+  State<SignupScreen> createState() => _SignupPageState();
 }
 
 class _SignupPageState extends State<SignupScreen> {

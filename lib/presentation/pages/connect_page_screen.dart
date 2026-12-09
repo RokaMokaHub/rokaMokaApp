@@ -18,7 +18,7 @@ class ConnectScreen extends StatefulWidget {
   const ConnectScreen({super.key});
 
   @override
-  _ConnectPageState createState() => _ConnectPageState();
+  State<ConnectScreen> createState() => _ConnectPageState();
 }
 
 class _ConnectPageState extends State<ConnectScreen> {

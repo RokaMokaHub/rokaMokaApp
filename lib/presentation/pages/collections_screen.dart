@@ -11,7 +11,7 @@ class CollectionsScreen extends StatefulWidget {
   const CollectionsScreen({super.key});
 
   @override
-  _CollectionsScreenState createState() => _CollectionsScreenState();
+  State<CollectionsScreen> createState() => _CollectionsScreenState();
 }
 
 class _CollectionsScreenState extends State<CollectionsScreen> {

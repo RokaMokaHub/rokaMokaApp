@@ -15,7 +15,7 @@ class QrCodeUploadField extends StatefulWidget {
   });
 
   @override
-  _QrCodeUploadFieldState createState() => _QrCodeUploadFieldState();
+  State<QrCodeUploadField> createState() => _QrCodeUploadFieldState();
 }
 
 class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
