@@ -146,7 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed:
                             () => Navigator.pushNamed(context, signupRoute),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.brand,
+                          foregroundColor: AppColors.brandText,
                           padding: EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(AppRadius.xl),
@@ -156,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(
                           'Cadastre-se',
                           style: GoogleFonts.poppins(
-                            color: AppColors.brand,
+                            color: AppColors.brandText,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

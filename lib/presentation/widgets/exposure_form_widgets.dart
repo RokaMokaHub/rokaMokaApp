@@ -144,7 +144,7 @@ class FormSectionHeader extends StatelessWidget {
               style: GoogleFonts.poppins(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
-                color: AppColors.brand,
+                color: AppColors.brandText,
               ),
             ),
           ),
@@ -198,11 +198,11 @@ class AddLocationButton extends StatelessWidget {
         onPressed: onPressed,
         icon: const Icon(
           Icons.add_location_alt_outlined,
-          color: AppColors.brand,
+          color: AppColors.brandText,
         ),
         label: const Text(
           'Adicionar local',
-          style: TextStyle(color: AppColors.brand),
+          style: TextStyle(color: AppColors.brandText),
         ),
       ),
     );

@@ -10,6 +10,10 @@ abstract final class AppColors {
   static const Color brandDeep = Color(0xFF9E2700);
   static const Color brandSurface = Color(0xFFFFF3EE);
 
+  /// Laranja para texto pequeno sobre branco: 4.97:1 (WCAG AA).
+  /// [brand] tem 3.81:1 e só passa em texto grande, ícones e bordas.
+  static const Color brandText = Color(0xFFC9400F);
+
   // Texto
   static const Color textPrimary = Color(0xDD000000);
   static const Color textSecondary = Color(0xFF555555);

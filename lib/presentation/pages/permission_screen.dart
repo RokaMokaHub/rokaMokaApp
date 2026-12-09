@@ -333,7 +333,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                               Text(
                                                 req.targetRole,
                                                 style: const TextStyle(
-                                                  color: AppColors.brand,
+                                                  color: AppColors.brandText,
                                                   fontSize: 18,
                                                   fontWeight: FontWeight.bold,
                                                 ),

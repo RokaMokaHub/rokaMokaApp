@@ -130,10 +130,10 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
           alignment: Alignment.centerRight,
           child: TextButton.icon(
             onPressed: () => setState(() => _obras.add(Obra())),
-            icon: Icon(Icons.add, color: AppColors.brand),
+            icon: Icon(Icons.add, color: AppColors.brandText),
             label: Text(
               'Adicionar obra',
-              style: TextStyle(color: AppColors.brand),
+              style: TextStyle(color: AppColors.brandText),
             ),
           ),
         ),

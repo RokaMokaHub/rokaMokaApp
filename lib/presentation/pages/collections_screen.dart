@@ -145,7 +145,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.brand,
+                      color: AppColors.brandText,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xs),

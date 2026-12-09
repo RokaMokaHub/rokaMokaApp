@@ -891,7 +891,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w600,
                           fontSize: 15,
-                          color: AppColors.brand,
+                          color: AppColors.brandText,
                         ),
                       ),
                       if ((emblem['descricao'] as String?)?.isNotEmpty ?? false)

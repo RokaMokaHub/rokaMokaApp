@@ -193,7 +193,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                               style: GoogleFonts.poppins(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.brand,
+                                color: AppColors.brandText,
                               ),
                               textAlign: TextAlign.center,
                             ),

@@ -35,7 +35,7 @@ ThemeData buildAppTheme() {
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.brand,
+        foregroundColor: AppColors.brandText,
         minimumSize: const Size(AppSizes.touchTarget, AppSizes.touchTarget),
       ),
     ),

@@ -40,7 +40,7 @@ Future<bool> showEmblemDetailDialog(
                         style: GoogleFonts.poppins(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.brand,
+                          color: AppColors.brandText,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -280,7 +280,7 @@ class _CreateEmblemSheetState extends State<_CreateEmblemSheet> {
               style: GoogleFonts.poppins(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: AppColors.brand,
+                color: AppColors.brandText,
               ),
             ),
             const SizedBox(height: AppSpacing.xxs),

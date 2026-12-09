@@ -212,7 +212,7 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
               style: GoogleFonts.poppins(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: AppColors.brand,
+                color: AppColors.brandText,
               ),
               textAlign: TextAlign.center,
             ),
@@ -371,7 +371,7 @@ class _ExhibitionHeader extends StatelessWidget {
                   style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.brand,
+                    color: AppColors.brandText,
                   ),
                 ),
               ),
