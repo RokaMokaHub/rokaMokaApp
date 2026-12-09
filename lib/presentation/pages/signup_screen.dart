@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -241,7 +242,7 @@ class _SignupPageState extends State<SignupScreen> {
                               tooltip: 'Voltar',
                               icon: const Icon(
                                 Icons.arrow_back,
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                                 size: 30,
                               ),
                               onPressed: () => Navigator.pop(context),
@@ -262,7 +263,7 @@ class _SignupPageState extends State<SignupScreen> {
                                       AppSpacing.lg,
                                     ),
                                     decoration: const BoxDecoration(
-                                      color: Colors.white,
+                                      color: AppColors.surface,
                                       borderRadius: BorderRadius.only(
                                         topLeft: Radius.circular(AppRadius.md),
                                         topRight: Radius.circular(AppRadius.md),
@@ -276,7 +277,7 @@ class _SignupPageState extends State<SignupScreen> {
                                         Text(
                                           'Cadastre-se',
                                           style: GoogleFonts.poppins(
-                                            fontSize: 32,
+                                            fontSize: AppFontSize.display,
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.brand,
                                           ),
@@ -286,7 +287,7 @@ class _SignupPageState extends State<SignupScreen> {
                                           style: GoogleFonts.poppins(
                                             color: AppColors.textSecondary,
                                             fontWeight: FontWeight.w500,
-                                            fontSize: 20,
+                                            fontSize: AppFontSize.xxl,
                                           ),
                                         ),
                                         const SizedBox(height: 30),
@@ -413,7 +414,7 @@ class _SignupPageState extends State<SignupScreen> {
 
                                         AppGradientButton(
                                           label: 'Criar conta',
-                                          fontSize: 15,
+                                          fontSize: AppFontSize.base,
                                           onPressed: _validateAndCreateAccount,
                                         ),
                                       ],
@@ -526,7 +527,7 @@ class _SignupPageState extends State<SignupScreen> {
               error,
               style: TextStyle(
                 color: _errorBorderColor,
-                fontSize: 12,
+                fontSize: AppFontSize.xs,
                 height: 1.3,
               ),
             ),

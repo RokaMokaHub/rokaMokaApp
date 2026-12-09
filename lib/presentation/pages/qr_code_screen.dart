@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
@@ -63,7 +64,7 @@ class _QRCodeScreenState extends State<QRCodeScreen> {
           ),
         ),
         Scaffold(
-          backgroundColor: Colors.black.withValues(alpha: 0.6),
+          backgroundColor: AppColors.scrim.withValues(alpha: 0.6),
           body: SafeArea(
             child: Column(
               children: [
@@ -75,7 +76,7 @@ class _QRCodeScreenState extends State<QRCodeScreen> {
                       tooltip: 'Voltar',
                       icon: const Icon(
                         Icons.arrow_back,
-                        color: Colors.white,
+                        color: AppColors.textOnBrand,
                         size: 30,
                       ),
                       onPressed: widget.onBack ?? () => Navigator.pop(context),

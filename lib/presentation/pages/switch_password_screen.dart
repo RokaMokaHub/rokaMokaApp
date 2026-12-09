@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -120,7 +121,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
 
       appBar: const AppGradientAppBar(title: 'Alterar senha'),
 
@@ -135,8 +136,8 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
               const Text(
                 'Preencha os seguintes campos para redefinir sua senha.',
                 style: TextStyle(
-                  fontSize: 20,
-                  color: Colors.black87,
+                  fontSize: AppFontSize.xxl,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -212,12 +213,12 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
       obscureText: obscure,
       validator: validator,
       decoration: InputDecoration(
-        prefixIcon: const Icon(Icons.lock_outline, color: Colors.grey),
+        prefixIcon: const Icon(Icons.lock_outline, color: AppColors.neutral500),
         suffixIcon: IconButton(
           tooltip: obscure ? 'Mostrar senha' : 'Ocultar senha',
           icon: Icon(
             obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-            color: Colors.grey,
+            color: AppColors.neutral500,
           ),
           onPressed: onToggle,
         ),
@@ -225,11 +226,11 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
         labelStyle: const TextStyle(
           color: AppColors.textHint,
           fontWeight: FontWeight.w500,
-          fontSize: 18,
+          fontSize: AppFontSize.xl,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.pill),
-          borderSide: const BorderSide(color: Colors.grey, width: 2),
+          borderSide: const BorderSide(color: AppColors.neutral500, width: 2),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.pill),

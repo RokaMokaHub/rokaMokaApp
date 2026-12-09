@@ -41,7 +41,7 @@ class AppGradientAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: Text(
         title,
         style: const TextStyle(
-          color: Colors.white,
+          color: AppColors.textOnBrand,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -49,7 +49,10 @@ class AppGradientAppBar extends StatelessWidget implements PreferredSizeWidget {
           showBack
               ? IconButton(
                 tooltip: 'Voltar',
-                icon: const Icon(Icons.arrow_back, color: Colors.white),
+                icon: const Icon(
+                  Icons.arrow_back,
+                  color: AppColors.textOnBrand,
+                ),
                 onPressed:
                     backEnabled
                         ? (onBack ?? () => Navigator.maybePop(context))

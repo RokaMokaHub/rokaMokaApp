@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 // show_tela_rejeicao.dart
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -24,7 +25,7 @@ void showTelaRejeicao({
               children: [
                 const Text(
                   "Explique o motivo da rejeição:",
-                  style: TextStyle(fontSize: 18),
+                  style: TextStyle(fontSize: AppFontSize.xl),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -38,7 +39,7 @@ void showTelaRejeicao({
                     decoration: const InputDecoration(
                       hintText: 'Você foi rejeitado pelo motivo tal.',
                       hintStyle: TextStyle(
-                        fontSize: 12,
+                        fontSize: AppFontSize.xs,
                         color: AppColors.textHint,
                       ),
                       border: OutlineInputBorder(
@@ -69,7 +70,7 @@ void showTelaRejeicao({
                         ),
                         child: Ink(
                           decoration: BoxDecoration(
-                            color: Colors.grey,
+                            color: AppColors.neutral500,
                             borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Container(
@@ -78,7 +79,7 @@ void showTelaRejeicao({
                             child: const Text(
                               "Cancelar",
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -112,7 +113,7 @@ void showTelaRejeicao({
                             child: const Text(
                               "Salvar",
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),

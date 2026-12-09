@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -38,7 +39,7 @@ Future<bool> showEmblemDetailDialog(
                       Text(
                         nome,
                         style: GoogleFonts.poppins(
-                          fontSize: 18,
+                          fontSize: AppFontSize.xl,
                           fontWeight: FontWeight.bold,
                           color: AppColors.brandText,
                         ),
@@ -59,7 +60,7 @@ Future<bool> showEmblemDetailDialog(
                               child: Text(
                                 exposicaoNome,
                                 style: GoogleFonts.poppins(
-                                  fontSize: 13,
+                                  fontSize: AppFontSize.sm,
                                   color: AppColors.textSecondary,
                                 ),
                                 textAlign: TextAlign.center,
@@ -75,8 +76,8 @@ Future<bool> showEmblemDetailDialog(
                         Text(
                           descricao,
                           style: GoogleFonts.poppins(
-                            fontSize: 14,
-                            color: Colors.black54,
+                            fontSize: AppFontSize.md,
+                            color: AppColors.textMuted,
                             height: 1.5,
                           ),
                           textAlign: TextAlign.center,
@@ -99,19 +100,19 @@ Future<bool> showEmblemDetailDialog(
                       onPressed: () => Navigator.pop(ctx, true),
                       icon: const Icon(
                         Icons.delete_outline,
-                        color: Colors.red,
+                        color: AppColors.danger,
                         size: 18,
                       ),
                       label: Text(
                         'Excluir emblema',
                         style: GoogleFonts.poppins(
-                          fontSize: 14,
-                          color: Colors.red,
+                          fontSize: AppFontSize.md,
+                          color: AppColors.danger,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Colors.red),
+                        side: const BorderSide(color: AppColors.danger),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(AppRadius.xl),
                         ),
@@ -133,7 +134,7 @@ Future<bool> showEmblemDetailDialog(
                     width: double.infinity,
                     child: AppGradientButton(
                       label: 'Fechar',
-                      fontSize: 15,
+                      fontSize: AppFontSize.base,
                       onPressed: () => Navigator.pop(ctx, false),
                     ),
                   ),
@@ -165,21 +166,21 @@ class _EmblemDialogHeader extends StatelessWidget {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: Colors.white.withAlpha(51),
+              color: AppColors.surface.withAlpha(51),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.emoji_events,
               size: 40,
-              color: Colors.white,
+              color: AppColors.textOnBrand,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             'Emblema',
             style: GoogleFonts.poppins(
-              fontSize: 13,
-              color: Colors.white70,
+              fontSize: AppFontSize.sm,
+              color: AppColors.textOnBrandMuted,
               fontWeight: FontWeight.w500,
               letterSpacing: 1.2,
             ),
@@ -279,7 +280,7 @@ class _CreateEmblemSheetState extends State<_CreateEmblemSheet> {
               Text(
                 'Adicionar Emblema',
                 style: GoogleFonts.poppins(
-                  fontSize: 18,
+                  fontSize: AppFontSize.xl,
                   fontWeight: FontWeight.bold,
                   color: AppColors.brandText,
                 ),
@@ -288,7 +289,7 @@ class _CreateEmblemSheetState extends State<_CreateEmblemSheet> {
               Text(
                 widget.exhibitionName,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: AppFontSize.sm,
                   color: AppColors.textSecondary,
                 ),
               ),
@@ -311,7 +312,7 @@ class _CreateEmblemSheetState extends State<_CreateEmblemSheet> {
                 width: double.infinity,
                 child: AppGradientButton(
                   label: 'Criar Emblema',
-                  fontSize: 15,
+                  fontSize: AppFontSize.base,
                   isLoading: _isCreating,
                   onPressed: _isCreating ? null : _create,
                 ),

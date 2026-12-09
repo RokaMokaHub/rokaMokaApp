@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
@@ -122,21 +123,21 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                             width: 72,
                             height: 72,
                             decoration: BoxDecoration(
-                              color: Colors.white.withAlpha(51),
+                              color: AppColors.surface.withAlpha(51),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
                               Icons.star,
                               size: 40,
-                              color: Colors.white,
+                              color: AppColors.textOnBrand,
                             ),
                           ),
                           const SizedBox(height: 10),
                           Text(
                             'Estrela coletada!',
                             style: GoogleFonts.poppins(
-                              fontSize: 18,
-                              color: Colors.white,
+                              fontSize: AppFontSize.xl,
+                              color: AppColors.textOnBrand,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -165,7 +166,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                                 Text(
                                   exhibitionName,
                                   style: GoogleFonts.poppins(
-                                    fontSize: 14,
+                                    fontSize: AppFontSize.md,
                                     color: AppColors.textSecondary,
                                   ),
                                 ),
@@ -178,20 +179,20 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                               width: 52,
                               height: 52,
                               decoration: BoxDecoration(
-                                color: Colors.amber.withAlpha(30),
+                                color: AppColors.star.withAlpha(30),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
                                 Icons.emoji_events,
                                 size: 28,
-                                color: Colors.amber,
+                                color: AppColors.star,
                               ),
                             ),
                             const SizedBox(height: AppSpacing.xs),
                             Text(
                               'Emblema desbloqueado!',
                               style: GoogleFonts.poppins(
-                                fontSize: 15,
+                                fontSize: AppFontSize.base,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.brandText,
                               ),
@@ -201,7 +202,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                             Text(
                               unlockedEmblem['nome'] ?? '',
                               style: GoogleFonts.poppins(
-                                fontSize: 13,
+                                fontSize: AppFontSize.sm,
                                 color: AppColors.textSecondary,
                               ),
                               textAlign: TextAlign.center,
@@ -265,7 +266,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       body:
           isLoading
               ? const AppStateView.loading()
@@ -301,7 +302,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                                 artworkData!['description'],
                                 textAlign: TextAlign.justify,
                                 style: const TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppFontSize.md,
                                   height: 1.5,
                                 ),
                               ),
@@ -349,7 +350,11 @@ class _OrangeHeader extends StatelessWidget {
           alignment: Alignment.topLeft,
           child: IconButton(
             tooltip: 'Voltar',
-            icon: const Icon(Icons.arrow_back, color: Colors.white, size: 30),
+            icon: const Icon(
+              Icons.arrow_back,
+              color: AppColors.textOnBrand,
+              size: 30,
+            ),
             onPressed: onBackButtonPressed,
           ),
         ),
@@ -377,11 +382,11 @@ class _ArtworkDetailsCard extends StatelessWidget {
           height: 300,
           width: 220,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.surface,
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.1),
+                color: AppColors.scrim.withValues(alpha: 0.1),
                 spreadRadius: 2,
                 blurRadius: 8,
                 offset: const Offset(0, 4),
@@ -405,7 +410,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
           title,
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontSize: 24,
+            fontSize: AppFontSize.title,
             fontWeight: FontWeight.bold,
             color: AppColors.brand,
           ),
@@ -415,7 +420,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
           author,
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontSize: 16,
+            fontSize: AppFontSize.lg,
             fontStyle: FontStyle.italic,
             color: AppColors.textSecondary,
           ),
@@ -440,7 +445,7 @@ class _LinkSection extends StatelessWidget {
         const Text(
           'Mais informações:',
           style: TextStyle(
-            fontSize: 16,
+            fontSize: AppFontSize.lg,
             fontWeight: FontWeight.bold,
             color: AppColors.brandMuted,
           ),
@@ -456,8 +461,8 @@ class _LinkSection extends StatelessWidget {
           child: Text(
             link,
             style: const TextStyle(
-              fontSize: 14,
-              color: Colors.blue,
+              fontSize: AppFontSize.md,
+              color: AppColors.link,
               decoration: TextDecoration.underline,
             ),
           ),
@@ -483,7 +488,8 @@ class _CollectStarButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: (isCollecting || collected) ? null : onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: collected ? Colors.grey : AppColors.brandMuted,
+        backgroundColor:
+            collected ? AppColors.neutral500 : AppColors.brandMuted,
         padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
@@ -493,15 +499,15 @@ class _CollectStarButton extends StatelessWidget {
                 width: 20,
                 height: 20,
                 child: CircularProgressIndicator(
-                  color: Colors.white,
+                  color: AppColors.textOnBrand,
                   strokeWidth: 2,
                 ),
               )
               : Text(
                 collected ? 'Coletada!' : 'Coletar Estrela',
                 style: const TextStyle(
-                  fontSize: 18,
-                  color: Colors.white,
+                  fontSize: AppFontSize.xl,
+                  color: AppColors.textOnBrand,
                   fontWeight: FontWeight.bold,
                 ),
               ),

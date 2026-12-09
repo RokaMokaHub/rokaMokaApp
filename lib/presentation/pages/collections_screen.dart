@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
@@ -144,7 +145,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                   Text(
                     colecao['titulo'] as String,
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: AppFontSize.lg,
                       fontWeight: FontWeight.bold,
                       color: AppColors.brandText,
                     ),
@@ -174,7 +175,10 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     '$progresso/$total',
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                    style: const TextStyle(
+                      fontSize: AppFontSize.xs,
+                      color: AppColors.textMuted,
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Row(
@@ -185,7 +189,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                           Icon(
                             Icons.location_on_outlined,
                             size: 32,
-                            color: Colors.grey,
+                            color: AppColors.neutral500,
                           ),
                           SizedBox(width: AppSpacing.xxs),
                         ],
@@ -194,8 +198,8 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                         child: Text(
                           colecao['museu'] as String,
                           style: const TextStyle(
-                            fontSize: 16,
-                            color: Colors.black54,
+                            fontSize: AppFontSize.lg,
+                            color: AppColors.textMuted,
                           ),
                           softWrap: true,
                           maxLines: null,
@@ -240,7 +244,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                                 decoration: BoxDecoration(
                                   color:
                                       colecao['completo'] as bool
-                                          ? Colors.grey
+                                          ? AppColors.neutral500
                                           : null,
                                   gradient:
                                       colecao['completo'] as bool
@@ -255,9 +259,9 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                                       ? 'Completa'
                                       : 'Visualizar',
                                   style: const TextStyle(
-                                    fontSize: 12,
+                                    fontSize: AppFontSize.xs,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.white,
+                                    color: AppColors.textOnBrand,
                                   ),
                                 ),
                               ),

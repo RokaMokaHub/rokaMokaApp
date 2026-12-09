@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/form_validation.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
@@ -152,7 +153,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton.icon(
-                style: TextButton.styleFrom(foregroundColor: Colors.red),
+                style: TextButton.styleFrom(foregroundColor: AppColors.danger),
                 onPressed: () => setState(() => obras.removeAt(index)),
                 icon: const Icon(Icons.delete),
                 label: const Text('Excluir obra'),
@@ -200,7 +201,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
   Widget _buildSalvarButton() {
     return AppGradientButton(
       label: 'Salvar exposição',
-      fontSize: 15,
+      fontSize: AppFontSize.base,
       onPressed: _salvarExposicao,
     );
   }

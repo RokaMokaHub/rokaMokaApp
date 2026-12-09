@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -152,9 +153,9 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
             Text(
               'Confirme todas as informações da exposição antes de salvar:',
               style: GoogleFonts.poppins(
-                fontSize: 18,
+                fontSize: AppFontSize.xl,
                 fontWeight: FontWeight.bold,
-                color: Colors.black45,
+                color: AppColors.textFaint,
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -190,7 +191,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
                   label,
                   style: const TextStyle(
                     color: AppColors.textSecondary,
-                    fontSize: 18,
+                    fontSize: AppFontSize.xl,
                   ),
                 ),
               ),
@@ -199,8 +200,8 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
                   value,
                   textAlign: TextAlign.right,
                   style: const TextStyle(
-                    color: Colors.black54,
-                    fontSize: 16,
+                    color: AppColors.textMuted,
+                    fontSize: AppFontSize.lg,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -215,7 +216,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
   Widget _buildConfirmarButton() {
     return AppGradientButton(
       label: 'Confirmar',
-      fontSize: 15,
+      fontSize: AppFontSize.base,
       isLoading: _isLoading,
       onPressed: _confirmar,
     );

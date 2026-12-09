@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
@@ -265,7 +266,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                               tooltip: 'Voltar',
                               icon: const Icon(
                                 Icons.arrow_back,
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                                 size: 30,
                               ),
                               onPressed: () {
@@ -291,7 +292,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                       AppSpacing.lg,
                                     ),
                                     decoration: const BoxDecoration(
-                                      color: Colors.white,
+                                      color: AppColors.surface,
                                       borderRadius: BorderRadius.only(
                                         topLeft: Radius.circular(AppRadius.md),
                                         topRight: Radius.circular(AppRadius.md),
@@ -306,7 +307,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                         Text(
                                           'Login',
                                           style: GoogleFonts.poppins(
-                                            fontSize: 32,
+                                            fontSize: AppFontSize.display,
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.brand,
                                           ),
@@ -317,7 +318,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                           style: GoogleFonts.poppins(
                                             color: AppColors.textSecondary,
                                             fontWeight: FontWeight.w500,
-                                            fontSize: 20,
+                                            fontSize: AppFontSize.xxl,
                                           ),
                                         ),
                                         const SizedBox(height: 30),
@@ -340,7 +341,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                           decoration: InputDecoration(
                                             labelText: 'Usuário',
                                             labelStyle: GoogleFonts.poppins(
-                                              fontSize: 15,
+                                              fontSize: AppFontSize.base,
                                               fontWeight: FontWeight.w500,
                                               color: AppColors.textHint,
                                             ),
@@ -407,7 +408,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                           decoration: InputDecoration(
                                             labelText: 'Senha',
                                             labelStyle: GoogleFonts.poppins(
-                                              fontSize: 15,
+                                              fontSize: AppFontSize.base,
                                               fontWeight: FontWeight.w500,
                                               color: AppColors.textHint,
                                             ),
@@ -479,14 +480,15 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                   sendEmailForgotPasswordRoute,
                                                 ),
                                             style: TextButton.styleFrom(
-                                              foregroundColor: Colors.black54,
+                                              foregroundColor:
+                                                  AppColors.textMuted,
                                               padding: EdgeInsets.zero,
                                             ),
                                             child: Text(
                                               'Esqueceu a senha?',
                                               style: GoogleFonts.poppins(
-                                                fontSize: 16,
-                                                color: Colors.black54,
+                                                fontSize: AppFontSize.lg,
+                                                color: AppColors.textMuted,
                                                 fontWeight: FontWeight.w600,
                                               ),
                                             ),
@@ -496,7 +498,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                         // Botão "Entrar"
                                         AppGradientButton(
                                           label: 'Entrar',
-                                          fontSize: 15,
+                                          fontSize: AppFontSize.base,
                                           isLoading: _isLoggingIn,
                                           onPressed: _validateFields,
                                         ),
@@ -508,7 +510,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                               child: Container(
                                                 width: double.infinity,
                                                 decoration: BoxDecoration(
-                                                  color: Colors.white,
+                                                  color: AppColors.surface,
                                                   borderRadius:
                                                       BorderRadius.circular(
                                                         AppRadius.md,
@@ -521,7 +523,8 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                     Text(
                                                       'Ou',
                                                       style: GoogleFonts.poppins(
-                                                        fontSize: 20,
+                                                        fontSize:
+                                                            AppFontSize.xxl,
                                                         fontWeight:
                                                             FontWeight.w400,
                                                         color:
@@ -533,8 +536,10 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                     AppGradientButton(
                                                       label:
                                                           'Entrar de forma anônima',
-                                                      fontSize: 15,
-                                                      color: Colors.grey,
+                                                      fontSize:
+                                                          AppFontSize.base,
+                                                      color:
+                                                          AppColors.neutral500,
                                                       padding:
                                                           const EdgeInsets.symmetric(
                                                             horizontal:

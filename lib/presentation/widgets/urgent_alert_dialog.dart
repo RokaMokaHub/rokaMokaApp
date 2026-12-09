@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
@@ -17,7 +18,7 @@ class UrgentAlertDialog extends StatelessWidget {
     required this.content,
     this.confirmText = 'OK',
     this.cancelText = 'Cancelar',
-    this.confirmTextColor = Colors.red,
+    this.confirmTextColor = AppColors.danger,
   });
 
   @override
@@ -34,7 +35,7 @@ class UrgentAlertDialog extends StatelessWidget {
             Text(
               title,
               style: GoogleFonts.poppins(
-                fontSize: 24,
+                fontSize: AppFontSize.title,
                 fontWeight: FontWeight.bold,
                 color: AppColors.brand,
               ),
@@ -44,7 +45,7 @@ class UrgentAlertDialog extends StatelessWidget {
             Text(
               content,
               style: GoogleFonts.poppins(
-                fontSize: 15,
+                fontSize: AppFontSize.base,
                 color: AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,

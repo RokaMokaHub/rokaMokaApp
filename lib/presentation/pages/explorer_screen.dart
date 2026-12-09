@@ -1,3 +1,5 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class ExplorerScreen extends StatelessWidget {
@@ -13,13 +15,13 @@ class ExplorerScreen extends StatelessWidget {
             'lib/presentation/assets/images/explore_image.png',
             fit: BoxFit.cover,
           ),
-          Container(color: Colors.black.withValues(alpha: 0.9)),
+          Container(color: AppColors.scrim.withValues(alpha: 0.9)),
           const Center(
             child: Text(
               'Em breve!',
               style: TextStyle(
-                fontSize: 32,
-                color: Colors.white,
+                fontSize: AppFontSize.display,
+                color: AppColors.textOnBrand,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.2,
               ),

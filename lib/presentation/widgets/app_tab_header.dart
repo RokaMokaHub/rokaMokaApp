@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ class AppTabHeader extends StatelessWidget {
         child: Text(
           title,
           style: const TextStyle(
-            fontSize: 24,
+            fontSize: AppFontSize.title,
             fontWeight: FontWeight.bold,
             color: AppColors.textOnBrand,
           ),

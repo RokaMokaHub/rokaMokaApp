@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
@@ -164,7 +165,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
             bottom: 0,
             child: Container(
               decoration: const BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
               ),
               child: SingleChildScrollView(
@@ -177,13 +178,16 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                   children: [
                     const Text(
                       'Exposição',
-                      style: TextStyle(fontSize: 16, color: Colors.grey),
+                      style: TextStyle(
+                        fontSize: AppFontSize.lg,
+                        color: AppColors.neutral500,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                     Text(
                       title,
                       style: const TextStyle(
-                        fontSize: 24,
+                        fontSize: AppFontSize.title,
                         fontWeight: FontWeight.bold,
                         color: AppColors.brandMuted,
                       ),
@@ -195,15 +199,15 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                         const Icon(
                           Icons.location_on,
                           size: 16,
-                          color: Colors.grey,
+                          color: AppColors.neutral500,
                         ),
                         const SizedBox(width: AppSpacing.xxs),
                         Flexible(
                           child: Text(
                             museum,
                             style: const TextStyle(
-                              color: Colors.grey,
-                              fontSize: 14,
+                              color: AppColors.neutral500,
+                              fontSize: AppFontSize.md,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -213,7 +217,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                     const SizedBox(height: 10),
                     Text(
                       description,
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: AppFontSize.md),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: AppSpacing.lg),
@@ -223,7 +227,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                         'Estrelas coletadas',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 16,
+                          fontSize: AppFontSize.lg,
                         ),
                       ),
                     ),
@@ -240,7 +244,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                                     )
                                     : 0,
                             minHeight: 6,
-                            backgroundColor: Colors.grey[300],
+                            backgroundColor: AppColors.neutral300,
                             color: AppColors.brandMuted,
                             borderRadius: BorderRadius.circular(AppRadius.xs),
                           ),
@@ -259,7 +263,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                         'Emblema',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 16,
+                          fontSize: AppFontSize.lg,
                         ),
                       ),
                     ),
@@ -273,7 +277,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                           'Obras da exposição',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            fontSize: 16,
+                            fontSize: AppFontSize.lg,
                           ),
                         ),
                       ),
@@ -290,20 +294,23 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                             contentPadding: EdgeInsets.zero,
                             leading: Icon(
                               collected ? Icons.star : Icons.star_border,
-                              color: collected ? AppColors.brand : Colors.grey,
+                              color:
+                                  collected
+                                      ? AppColors.brand
+                                      : AppColors.neutral500,
                             ),
                             title: Text(
                               artwork['nome'] ?? '',
                               style: const TextStyle(
                                 fontWeight: FontWeight.w600,
-                                fontSize: 14,
+                                fontSize: AppFontSize.md,
                               ),
                             ),
                             subtitle: Text(
                               artwork['nomeArtista'] ?? '',
                               style: const TextStyle(
-                                color: Colors.grey,
-                                fontSize: 12,
+                                color: AppColors.neutral500,
+                                fontSize: AppFontSize.xs,
                               ),
                             ),
                           );
@@ -316,7 +323,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                       decoration: BoxDecoration(
                         gradient:
                             _emblemUnlocked ? null : AppColors.brandGradient,
-                        color: _emblemUnlocked ? Colors.grey : null,
+                        color: _emblemUnlocked ? AppColors.neutral500 : null,
                         borderRadius: BorderRadius.circular(30),
                       ),
                       child: ElevatedButton(
@@ -342,10 +349,12 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                         child: Text(
                           'Coletar via QR Code',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: AppFontSize.lg,
                             fontWeight: FontWeight.bold,
                             color:
-                                _emblemUnlocked ? Colors.white70 : Colors.white,
+                                _emblemUnlocked
+                                    ? AppColors.textOnBrandMuted
+                                    : AppColors.textOnBrand,
                           ),
                         ),
                       ),
@@ -369,8 +378,8 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
           Container(
             width: 120,
             height: 120,
-            decoration: BoxDecoration(
-              color: Colors.orange[100],
+            decoration: const BoxDecoration(
+              color: AppColors.emblemSurface,
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -384,7 +393,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
             Text(
               nome,
               style: const TextStyle(
-                fontSize: 16,
+                fontSize: AppFontSize.lg,
                 fontWeight: FontWeight.bold,
                 color: AppColors.brandMuted,
               ),
@@ -395,7 +404,10 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
             const SizedBox(height: AppSpacing.xxs),
             Text(
               descricao,
-              style: const TextStyle(fontSize: 13, color: Colors.black54),
+              style: const TextStyle(
+                fontSize: AppFontSize.sm,
+                color: AppColors.textMuted,
+              ),
               textAlign: TextAlign.center,
             ),
           ],
@@ -409,26 +421,29 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
           Container(
             width: 120,
             height: 120,
-            decoration: BoxDecoration(
-              color: Colors.orange[50],
+            decoration: const BoxDecoration(
+              color: AppColors.noticeSurface,
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.hourglass_top,
               size: 60,
-              color: Colors.orange,
+              color: AppColors.notice,
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
           const Text(
             'Emblema em processamento...',
-            style: TextStyle(fontSize: 13, color: Colors.orange),
+            style: TextStyle(fontSize: AppFontSize.sm, color: AppColors.notice),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.xxs),
           const Text(
             'Atualize a tela de emblemas em alguns instantes.',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
+            style: TextStyle(
+              fontSize: AppFontSize.xs,
+              color: AppColors.neutral500,
+            ),
             textAlign: TextAlign.center,
           ),
         ],
@@ -438,11 +453,11 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
     return Container(
       width: 120,
       height: 120,
-      decoration: BoxDecoration(
-        color: Colors.grey[200],
+      decoration: const BoxDecoration(
+        color: AppColors.neutral200,
         shape: BoxShape.circle,
       ),
-      child: const Icon(Icons.lock, size: 60, color: Colors.grey),
+      child: const Icon(Icons.lock, size: 60, color: AppColors.neutral500),
     );
   }
 
@@ -471,7 +486,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
         SizedBox(height: AppSpacing.xs),
         Text(
           'Imagem indisponível',
-          style: TextStyle(color: AppColors.textHint, fontSize: 14),
+          style: TextStyle(color: AppColors.textHint, fontSize: AppFontSize.md),
         ),
       ],
     ),
@@ -492,7 +507,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
             padding: const EdgeInsets.only(top: 20.0, left: AppSpacing.xs),
             child: IconButton(
               tooltip: 'Voltar',
-              icon: const Icon(Icons.arrow_back, color: Colors.white),
+              icon: const Icon(Icons.arrow_back, color: AppColors.textOnBrand),
               onPressed: () => Navigator.pop(context, _collectedStars),
             ),
           ),

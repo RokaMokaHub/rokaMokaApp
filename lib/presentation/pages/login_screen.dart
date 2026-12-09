@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
@@ -36,7 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     'Seu perfil foi atualizado. Faça login novamente para aplicar suas novas permissões.',
                 confirmText: 'Fazer login',
                 cancelText: 'Fechar',
-                confirmTextColor: Colors.white,
+                confirmTextColor: AppColors.surface,
               ),
         );
       });
@@ -52,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     'Sua sessão expirou. Por favor, faça login novamente para continuar.',
                 confirmText: 'Fazer login',
                 cancelText: 'Fechar',
-                confirmTextColor: Colors.white,
+                confirmTextColor: AppColors.surface,
               ),
         );
       });
@@ -89,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   horizontal: AppSpacing.sm,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.surface,
                   borderRadius: BorderRadius.circular(36),
                 ),
                 child: Column(
@@ -99,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Text(
                       'Olá!',
                       style: GoogleFonts.poppins(
-                        fontSize: 32,
+                        fontSize: AppFontSize.display,
                         fontWeight: FontWeight.w600,
                         color: AppColors.brand,
                       ),
@@ -110,14 +111,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: GoogleFonts.poppins(
                         color: AppColors.brandDeep,
                         fontWeight: FontWeight.w500,
-                        fontSize: 20,
+                        fontSize: AppFontSize.xxl,
                       ),
                     ),
                     const SizedBox(height: 30),
                     Text(
                       'Já tem uma conta?',
                       style: GoogleFonts.poppins(
-                        fontSize: 16,
+                        fontSize: AppFontSize.lg,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -126,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: double.infinity,
                       child: AppGradientButton(
                         label: 'Acessar',
-                        fontSize: 14,
+                        fontSize: AppFontSize.md,
                         onPressed:
                             () => Navigator.pushNamed(context, connectRoute),
                       ),
@@ -135,7 +136,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Text(
                       'Usuário novo?',
                       style: GoogleFonts.poppins(
-                        fontSize: 16,
+                        fontSize: AppFontSize.lg,
                         fontWeight: FontWeight.w400,
                       ),
                     ),

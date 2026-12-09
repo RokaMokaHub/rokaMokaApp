@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
@@ -76,9 +77,9 @@ class _EditProfileState extends State<EditProfileScreen> {
         child: const Text(
           'Salvar',
           style: TextStyle(
-            fontSize: 15,
+            fontSize: AppFontSize.base,
             fontWeight: FontWeight.w600,
-            color: Colors.white,
+            color: AppColors.textOnBrand,
           ),
         ),
       ),
@@ -109,7 +110,10 @@ class _EditProfileState extends State<EditProfileScreen> {
                 children: [
                   const Text(
                     'Editar perfil',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+                    style: TextStyle(
+                      fontSize: AppFontSize.xxl,
+                      fontWeight: FontWeight.w500,
+                    ),
                     textAlign: TextAlign.left,
                   ),
                   _textField('Nome Completo', _userNameController),
@@ -179,7 +183,7 @@ Widget _buildStack() {
               ),
             ),
           ),
-          Container(color: Colors.white),
+          Container(color: AppColors.surface),
         ],
       ),
       Center(
@@ -189,7 +193,7 @@ Widget _buildStack() {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColors.divider,
-            border: Border.all(color: Colors.white, width: 2),
+            border: Border.all(color: AppColors.surface, width: 2),
             image: const DecorationImage(
               image: AssetImage('lib/presentation/assets/images/user_icon.png'),
               fit: BoxFit.none,
@@ -214,7 +218,7 @@ Widget _appBar(BuildContext context) {
         IconButton(
           tooltip: 'Voltar',
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back, color: AppColors.textOnBrand),
           splashColor: Colors.transparent,
           iconSize: 30,
         ),

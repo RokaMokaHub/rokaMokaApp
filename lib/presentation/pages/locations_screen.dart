@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -40,7 +41,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       appBar: AppGradientAppBar(title: 'Locais', onBack: widget.onBack),
       body: SafeArea(
         child: Padding(
@@ -65,7 +66,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
   Widget _buildAddButton(BuildContext context) {
     return AppGradientButton(
       label: 'Adicionar novo local',
-      fontSize: 15,
+      fontSize: AppFontSize.base,
       onPressed: () => _openForm(context),
     );
   }
@@ -228,7 +229,7 @@ class _LocationCard extends StatelessWidget {
             child: Text(
               location.name,
               style: const TextStyle(
-                fontSize: 16,
+                fontSize: AppFontSize.lg,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textSecondary,
               ),
@@ -240,7 +241,7 @@ class _LocationCard extends StatelessWidget {
             onPressed: onEdit,
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline, color: Colors.red),
+            icon: const Icon(Icons.delete_outline, color: AppColors.danger),
             tooltip: 'Excluir local',
             onPressed: onDelete,
           ),

@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -70,7 +71,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       body: SafeArea(
         top: false,
         bottom: false,
@@ -97,7 +98,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: AppColors.divider,
-                              border: Border.all(color: Colors.white, width: 2),
+                              border: Border.all(
+                                color: AppColors.surface,
+                                width: 2,
+                              ),
                               image: const DecorationImage(
                                 image: AssetImage(
                                   'lib/presentation/assets/images/user_icon.png',
@@ -120,9 +124,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 32,
+                                fontSize: AppFontSize.display,
                                 fontWeight: FontWeight.w600,
-                                color: Colors.white,
+                                color: AppColors.textOnBrand,
                               ),
                             ),
                           ),
@@ -148,8 +152,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Text(
                       _appVersion,
                       style: const TextStyle(
-                        fontSize: 12,
-                        color: Colors.black45,
+                        fontSize: AppFontSize.xs,
+                        color: AppColors.textFaint,
                       ),
                     ),
                   ),
@@ -178,7 +182,7 @@ Widget _buildStack(int emblemCount, int starCount) {
               ),
             ),
           ),
-          Container(color: Colors.white, height: 100),
+          Container(color: AppColors.surface, height: 100),
         ],
       ),
       Row(
@@ -209,7 +213,7 @@ Widget _buildCards(int quantity, List<String> texts) {
           Text(
             quantity.toString(),
             style: const TextStyle(
-              fontSize: 18,
+              fontSize: AppFontSize.xl,
               fontWeight: FontWeight.w600,
               color: AppColors.textSecondary,
             ),
@@ -217,7 +221,7 @@ Widget _buildCards(int quantity, List<String> texts) {
           Text(
             texts.first,
             style: const TextStyle(
-              fontSize: 16,
+              fontSize: AppFontSize.lg,
               fontWeight: FontWeight.w500,
               color: AppColors.textSecondary,
             ),
@@ -225,7 +229,7 @@ Widget _buildCards(int quantity, List<String> texts) {
           Text(
             texts.last,
             style: const TextStyle(
-              fontSize: 16,
+              fontSize: AppFontSize.lg,
               fontWeight: FontWeight.w500,
               color: AppColors.textSecondary,
             ),
@@ -303,9 +307,9 @@ Widget _buildButton(String descrButton, BuildContext context) {
       child: Text(
         descrButton,
         style: const TextStyle(
-          fontSize: 15,
+          fontSize: AppFontSize.base,
           fontWeight: FontWeight.w600,
-          color: Colors.white,
+          color: AppColors.textOnBrand,
         ),
       ),
     ),

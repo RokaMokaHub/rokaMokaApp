@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -107,7 +108,7 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
                     child: Text(
                       'Insira o nome do local e toque em "próximo" para adicionar um novo local.',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: AppFontSize.lg,
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
@@ -204,10 +205,16 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
       textInputAction: textInputAction,
       inputFormatters: inputFormatters,
       autofillHints: autofillHints,
-      style: const TextStyle(fontSize: 15, color: AppColors.disabled),
+      style: const TextStyle(
+        fontSize: AppFontSize.base,
+        color: AppColors.disabled,
+      ),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(color: AppColors.textHint, fontSize: 15),
+        hintStyle: const TextStyle(
+          color: AppColors.textHint,
+          fontSize: AppFontSize.base,
+        ),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
@@ -239,7 +246,7 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
   }) {
     return AppGradientButton(
       label: label,
-      fontSize: 15,
+      fontSize: AppFontSize.base,
       isLoading: isLoading,
       onPressed: onTap,
     );

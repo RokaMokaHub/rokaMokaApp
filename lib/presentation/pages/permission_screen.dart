@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -220,15 +221,15 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                             children: [
                               FaIcon(
                                 FontAwesomeIcons.filter,
-                                color: Colors.grey,
+                                color: AppColors.neutral500,
                                 size: 16,
                               ),
                               SizedBox(width: AppSpacing.xxs),
                               Text(
                                 "Filtrar",
                                 style: TextStyle(
-                                  color: Colors.black54,
-                                  fontSize: 16,
+                                  color: AppColors.textMuted,
+                                  fontSize: AppFontSize.lg,
                                 ),
                               ),
                             ],
@@ -279,8 +280,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                     vertical: AppSpacing.xs,
                                   ),
                                   shape: RoundedRectangleBorder(
-                                    side: BorderSide(
-                                      color: Colors.grey[400]!,
+                                    side: const BorderSide(
+                                      color: AppColors.neutral400,
                                       width: 1,
                                     ),
                                     borderRadius: BorderRadius.circular(
@@ -298,7 +299,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                           backgroundColor: AppColors.divider,
                                           child: Icon(
                                             Icons.person,
-                                            color: Colors.black45,
+                                            color: AppColors.textFaint,
                                           ),
                                         ),
                                         const SizedBox(width: AppSpacing.sm),
@@ -311,7 +312,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                 req.targetRole,
                                                 style: const TextStyle(
                                                   color: AppColors.brandText,
-                                                  fontSize: 18,
+                                                  fontSize: AppFontSize.xl,
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
@@ -321,7 +322,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                               Text(
                                                 req.userName,
                                                 style: const TextStyle(
-                                                  fontSize: 18,
+                                                  fontSize: AppFontSize.xl,
                                                   fontWeight: FontWeight.w600,
                                                 ),
                                               ),
@@ -331,8 +332,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                               Text(
                                                 req.email,
                                                 style: const TextStyle(
-                                                  color: Colors.black54,
-                                                  fontSize: 14,
+                                                  color: AppColors.textMuted,
+                                                  fontSize: AppFontSize.md,
                                                 ),
                                               ),
                                               if (req.rejectionReason != null)
@@ -344,7 +345,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                   child: Text(
                                                     "Motivo: ${req.rejectionReason}",
                                                     style: const TextStyle(
-                                                      color: Colors.red,
+                                                      color: AppColors.danger,
                                                     ),
                                                   ),
                                                 ),
@@ -393,8 +394,11 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                     child: const Text(
                                                       "Aceitar",
                                                       style: TextStyle(
-                                                        color: Colors.white,
-                                                        fontSize: 15,
+                                                        color:
+                                                            AppColors
+                                                                .textOnBrand,
+                                                        fontSize:
+                                                            AppFontSize.base,
                                                       ),
                                                     ),
                                                   ),
@@ -448,8 +452,11 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                     child: const Text(
                                                       "Rejeitar",
                                                       style: TextStyle(
-                                                        color: Colors.white,
-                                                        fontSize: 15,
+                                                        color:
+                                                            AppColors
+                                                                .textOnBrand,
+                                                        fontSize:
+                                                            AppFontSize.base,
                                                       ),
                                                     ),
                                                   ),
@@ -463,7 +470,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                       vertical: 7,
                                                     ),
                                                 decoration: BoxDecoration(
-                                                  color: Colors.grey,
+                                                  color: AppColors.neutral500,
                                                   borderRadius:
                                                       BorderRadius.circular(20),
                                                 ),
@@ -473,8 +480,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                       : "Rejeitada",
                                                   textAlign: TextAlign.center,
                                                   style: const TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 15,
+                                                    color:
+                                                        AppColors.textOnBrand,
+                                                    fontSize: AppFontSize.base,
                                                   ),
                                                 ),
                                               ),

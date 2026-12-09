@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
@@ -84,7 +85,7 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
         _errorMessage == null &&
         _obras.isNotEmpty;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       body: Column(
         children: [
           _Header(
@@ -236,18 +237,22 @@ class _Header extends StatelessWidget {
         children: [
           IconButton(
             tooltip: 'Voltar',
-            icon: const Icon(Icons.arrow_back, color: Colors.white, size: 26),
+            icon: const Icon(
+              Icons.arrow_back,
+              color: AppColors.textOnBrand,
+              size: 26,
+            ),
             onPressed: onBack,
           ),
-          const Icon(Icons.museum, color: Colors.white, size: 26),
+          const Icon(Icons.museum, color: AppColors.textOnBrand, size: 26),
           const SizedBox(width: AppSpacing.xs),
           Expanded(
             child: Text(
               titulo,
               style: GoogleFonts.poppins(
-                fontSize: 18,
+                fontSize: AppFontSize.xl,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: AppColors.textOnBrand,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -257,7 +262,7 @@ class _Header extends StatelessWidget {
             IconButton(
               icon: const Icon(
                 Icons.info_outline,
-                color: Colors.white,
+                color: AppColors.textOnBrand,
                 size: 24,
               ),
               tooltip: 'Informações da exposição',
@@ -337,7 +342,7 @@ class _ExhibitionHeader extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.poppins(
-                    fontSize: 16,
+                    fontSize: AppFontSize.lg,
                     fontWeight: FontWeight.bold,
                     color: AppColors.brandText,
                   ),
@@ -350,8 +355,8 @@ class _ExhibitionHeader extends StatelessWidget {
             Text(
               descricao,
               style: GoogleFonts.poppins(
-                fontSize: 13,
-                color: Colors.black87,
+                fontSize: AppFontSize.sm,
+                color: AppColors.textPrimary,
                 height: 1.4,
               ),
             ),
@@ -399,7 +404,7 @@ class _InfoLine extends StatelessWidget {
           child: Text(
             texto,
             style: GoogleFonts.poppins(
-              fontSize: 13,
+              fontSize: AppFontSize.sm,
               color: AppColors.textSecondary,
               height: 1.4,
             ),
@@ -465,7 +470,7 @@ class _ArtworkCarouselState extends State<_ArtworkCarousel> {
           Text(
             '${_realIndex + 1} de $_total',
             style: GoogleFonts.poppins(
-              fontSize: 13,
+              fontSize: AppFontSize.sm,
               fontWeight: FontWeight.w600,
               color: AppColors.textSecondary,
             ),
@@ -512,11 +517,11 @@ class _ArtworkCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
+            color: AppColors.scrim.withValues(alpha: 0.08),
             spreadRadius: 1,
             blurRadius: 8,
             offset: const Offset(0, 4),
@@ -552,7 +557,7 @@ class _ArtworkCard extends StatelessWidget {
                           nome,
                           textAlign: TextAlign.center,
                           style: GoogleFonts.poppins(
-                            fontSize: 20,
+                            fontSize: AppFontSize.xxl,
                             fontWeight: FontWeight.bold,
                             color: AppColors.brand,
                           ),
@@ -562,7 +567,7 @@ class _ArtworkCard extends StatelessWidget {
                           autor,
                           textAlign: TextAlign.center,
                           style: GoogleFonts.poppins(
-                            fontSize: 15,
+                            fontSize: AppFontSize.base,
                             fontStyle: FontStyle.italic,
                             color: AppColors.textSecondary,
                           ),
@@ -573,9 +578,9 @@ class _ArtworkCard extends StatelessWidget {
                             descricao,
                             textAlign: TextAlign.center,
                             style: GoogleFonts.poppins(
-                              fontSize: 15,
+                              fontSize: AppFontSize.base,
                               height: 1.45,
-                              color: Colors.black87,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                         ],
@@ -595,8 +600,8 @@ class _ArtworkCard extends StatelessWidget {
                               link,
                               textAlign: TextAlign.center,
                               style: const TextStyle(
-                                fontSize: 13,
-                                color: Colors.blue,
+                                fontSize: AppFontSize.sm,
+                                color: AppColors.link,
                                 decoration: TextDecoration.underline,
                               ),
                             ),

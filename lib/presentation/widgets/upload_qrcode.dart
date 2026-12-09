@@ -1,3 +1,5 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -82,7 +84,7 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
         height: 120,
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey.shade400),
+          border: Border.all(color: AppColors.neutral400),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
@@ -97,12 +99,16 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
                     return const Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.error_outline, color: Colors.red, size: 32),
+                        Icon(
+                          Icons.error_outline,
+                          color: AppColors.danger,
+                          size: 32,
+                        ),
                         SizedBox(height: AppSpacing.xxs),
                         Text(
                           'Erro ao carregar',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: AppFontSize.xs),
                         ),
                       ],
                     );
@@ -110,12 +116,16 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
                 ),
               )
             else
-              const Icon(Icons.qr_code_sharp, size: 32, color: Colors.grey),
+              const Icon(
+                Icons.qr_code_sharp,
+                size: 32,
+                color: AppColors.neutral500,
+              ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               _qrCodeImageFile != null ? 'Alterar QR Code' : widget.label,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade700),
+              style: const TextStyle(color: AppColors.neutral700),
             ),
           ],
         ),

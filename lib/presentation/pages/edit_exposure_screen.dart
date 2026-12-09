@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/form_validation.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
@@ -587,7 +588,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                 'Selecione a exposição\nque deseja editar',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.poppins(
-                  fontSize: 20,
+                  fontSize: AppFontSize.xxl,
                   fontWeight: FontWeight.bold,
                   color: AppColors.brand,
                 ),
@@ -607,10 +608,10 @@ class EditExposureScreenState extends State<EditExposureScreen> {
               final ex = _exhibitions[index];
               final exId = ex['id'] as int;
               return Material(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 elevation: 2,
-                shadowColor: Colors.black12,
+                shadowColor: AppColors.shadow,
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () => _selectExhibition(ex),
@@ -630,7 +631,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                           ),
                           child: const Icon(
                             Icons.image_outlined,
-                            color: Colors.white,
+                            color: AppColors.textOnBrand,
                             size: 22,
                           ),
                         ),
@@ -647,7 +648,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                                 overflow: TextOverflow.ellipsis,
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w600,
-                                  fontSize: 15,
+                                  fontSize: AppFontSize.base,
                                 ),
                               ),
                               if (ex['description'] != null &&
@@ -658,7 +659,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     color: AppColors.textSecondary,
-                                    fontSize: 13,
+                                    fontSize: AppFontSize.sm,
                                   ),
                                 ),
                             ],
@@ -678,7 +679,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                         IconButton(
                           icon: const Icon(
                             Icons.delete_outline,
-                            color: Colors.red,
+                            color: AppColors.danger,
                           ),
                           tooltip: 'Excluir exposição',
                           onPressed:
@@ -785,7 +786,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
           ObraCounterBadge(index: index, total: _obras.length),
           const Spacer(),
           IconButton(
-            icon: const Icon(Icons.delete_outline, color: Colors.red),
+            icon: const Icon(Icons.delete_outline, color: AppColors.danger),
             tooltip: 'Excluir obra',
             onPressed: () => _excluirObra(index),
           ),
@@ -850,16 +851,16 @@ class EditExposureScreenState extends State<EditExposureScreen> {
           Container(
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: Colors.orange[50],
+              color: AppColors.noticeSurface,
               borderRadius: BorderRadius.circular(AppRadius.md),
-              border: Border.all(color: Colors.orange.shade200),
+              border: Border.all(color: AppColors.noticeBorder),
             ),
             child: Row(
               children: [
-                CircleAvatar(
+                const CircleAvatar(
                   radius: 28,
-                  backgroundColor: Colors.orange[100],
-                  child: const Icon(
+                  backgroundColor: AppColors.emblemSurface,
+                  child: Icon(
                     Icons.emoji_events,
                     size: 28,
                     color: AppColors.brand,
@@ -874,7 +875,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                         emblem['nome'] as String? ?? '',
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w600,
-                          fontSize: 15,
+                          fontSize: AppFontSize.base,
                           color: AppColors.brandText,
                         ),
                       ),
@@ -882,7 +883,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                         Text(
                           emblem['descricao'] as String,
                           style: const TextStyle(
-                            fontSize: 12,
+                            fontSize: AppFontSize.xs,
                             color: AppColors.textSecondary,
                           ),
                           maxLines: 2,
@@ -906,7 +907,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                 child: Text(
                   'Nenhum emblema cadastrado. Adicione um pelo ícone de emblema na lista de exposições.',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.sm,
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -920,7 +921,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
   Widget _buildSalvarButton() {
     return AppGradientButton(
       label: 'Salvar alterações',
-      fontSize: 15,
+      fontSize: AppFontSize.base,
       isLoading: _isSaving,
       onPressed: _isSaving ? null : _salvarEdicao,
     );

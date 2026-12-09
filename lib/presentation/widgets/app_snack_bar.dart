@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -24,20 +25,20 @@ SnackBar buildAppSnackBar(
     AppSnackBarType.success => (
       AppColors.successSurface,
       Icons.check_circle_outline,
-      Colors.black87,
-      Colors.black54,
+      AppColors.textPrimary,
+      AppColors.textMuted,
     ),
     AppSnackBarType.error => (
       AppColors.errorSurface,
       Icons.cancel_outlined,
-      Colors.black87,
-      Colors.black54,
+      AppColors.textPrimary,
+      AppColors.textMuted,
     ),
     AppSnackBarType.info => (
       AppColors.infoSurface,
       Icons.info_outline,
-      Colors.black54,
-      Colors.black38,
+      AppColors.textMuted,
+      AppColors.textDisabled,
     ),
   };
 
@@ -73,14 +74,14 @@ SnackBar buildAppSnackBar(
                   Text(
                     titulo,
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: AppFontSize.xl,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   Text(
                     subtitulo,
-                    style: TextStyle(color: fgColor, fontSize: 14),
+                    style: TextStyle(color: fgColor, fontSize: AppFontSize.md),
                   ),
                 ],
               ),

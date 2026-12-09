@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/constants/auth_messages.dart';
 import 'package:roka_moka_app/constants/routes.dart';
@@ -21,7 +22,7 @@ Future<void> promptPermissionChangedReLogin(BuildContext context) async {
           content: permissionChangedMessage,
           confirmText: 'Fazer login',
           cancelText: 'Fechar',
-          confirmTextColor: Colors.white,
+          confirmTextColor: AppColors.surface,
         ),
   );
 

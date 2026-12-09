@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -98,7 +99,7 @@ class LocationDropdownField extends StatelessWidget {
     final hasSelected = locais.any((l) => l.id == selectedId);
     return DropdownButtonFormField<String>(
       isExpanded: true,
-      dropdownColor: Colors.white,
+      dropdownColor: AppColors.surface,
       decoration: _fieldDecoration('Selecione o local'),
       initialValue: hasSelected ? selectedId : null,
       items:
@@ -143,7 +144,7 @@ class FormSectionHeader extends StatelessWidget {
             child: Text(
               title,
               style: GoogleFonts.poppins(
-                fontSize: 18,
+                fontSize: AppFontSize.xl,
                 fontWeight: FontWeight.bold,
                 color: AppColors.brandText,
               ),
@@ -176,9 +177,9 @@ class ObraCounterBadge extends StatelessWidget {
       child: Text(
         'Obra ${index + 1} de $total',
         style: GoogleFonts.poppins(
-          fontSize: 13,
+          fontSize: AppFontSize.sm,
           fontWeight: FontWeight.w600,
-          color: Colors.white,
+          color: AppColors.textOnBrand,
         ),
       ),
     );
@@ -232,7 +233,10 @@ class QrCodeField extends StatelessWidget {
       children: [
         const Text(
           'QR Code Vinculado',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
+          style: TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: AppFontSize.lg,
+          ),
         ),
         const SizedBox(height: AppSpacing.xs),
         Semantics(
@@ -246,7 +250,7 @@ class QrCodeField extends StatelessWidget {
                 color: AppColors.brand,
                 width: _fieldBorderWidth,
               ),
-              color: Colors.white,
+              color: AppColors.surface,
             ),
             child: InkWell(
               onTap: onScan,
@@ -267,7 +271,10 @@ class QrCodeField extends StatelessWidget {
                     Expanded(
                       child: Text(
                         value ?? 'Toque para escanear o QR Code',
-                        style: TextStyle(color: color, fontSize: 14),
+                        style: TextStyle(
+                          color: color,
+                          fontSize: AppFontSize.md,
+                        ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -326,7 +333,10 @@ class ArtworkImagePicker extends StatelessWidget {
       children: [
         const Text(
           'Imagem da obra',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
+          style: TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: AppFontSize.lg,
+          ),
         ),
         const SizedBox(height: AppSpacing.xs),
         Semantics(
@@ -342,7 +352,7 @@ class ArtworkImagePicker extends StatelessWidget {
                 color: AppColors.brand,
                 width: _fieldBorderWidth,
               ),
-              color: Colors.white,
+              color: AppColors.surface,
             ),
             child: InkWell(
               onTap: _onTap,

@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
@@ -159,10 +160,10 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Column(
                   children: [
-                    CircleAvatar(
+                    const CircleAvatar(
                       radius: 40,
-                      backgroundColor: Colors.orange[100],
-                      child: const Icon(
+                      backgroundColor: AppColors.emblemSurface,
+                      child: Icon(
                         Icons.emoji_events,
                         size: 40,
                         color: AppColors.brand,
@@ -172,9 +173,9 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
                     Text(
                       nome,
                       style: GoogleFonts.poppins(
-                        fontSize: 13,
+                        fontSize: AppFontSize.sm,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black87,
+                        color: AppColors.textPrimary,
                       ),
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
@@ -184,8 +185,8 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
                       Text(
                         exposicao,
                         style: GoogleFonts.poppins(
-                          fontSize: 12,
-                          color: Colors.black54,
+                          fontSize: AppFontSize.xs,
+                          color: AppColors.textMuted,
                         ),
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,

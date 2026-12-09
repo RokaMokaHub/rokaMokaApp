@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -122,9 +123,9 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Ink(
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: AppColors.neutral300,
                 border: Border.all(
-                  color: isSelected ? AppColors.brand : Colors.grey.shade500,
+                  color: isSelected ? AppColors.brand : AppColors.neutral500,
                   width: isSelected ? 3 : 2,
                 ),
                 borderRadius: BorderRadius.circular(20),
@@ -139,7 +140,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                   padding: const EdgeInsets.all(AppSpacing.md),
                   child: Row(
                     children: [
-                      Icon(icon, color: Colors.black54, size: 48),
+                      Icon(icon, color: AppColors.textMuted, size: 48),
                       const SizedBox(width: AppSpacing.lg),
                       Expanded(
                         child: Column(
@@ -147,18 +148,18 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                           children: [
                             Text(
                               cargo,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                                color: Colors.grey.shade600,
+                                fontSize: AppFontSize.xl,
+                                color: AppColors.neutral600,
                               ),
                             ),
                             const SizedBox(height: AppSpacing.xxs),
                             Text(
                               descricao,
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.grey.shade600,
+                              style: const TextStyle(
+                                fontSize: AppFontSize.lg,
+                                color: AppColors.neutral600,
                               ),
                             ),
                           ],
@@ -178,7 +179,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       appBar: AppGradientAppBar(
         title: 'Solicitar Permissão',
         onBack: widget.onBack,
@@ -188,12 +189,12 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               'Escolha o cargo que deseja solicitar a permissão:',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: AppFontSize.xl,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey.shade600,
+                color: AppColors.neutral600,
               ),
               textAlign: TextAlign.center,
             ),
@@ -218,7 +219,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                 borderRadius: BorderRadius.circular(AppRadius.xl),
                 color:
                     (solicitacaoFeita || carregandoPermissao)
-                        ? Colors.grey[400]
+                        ? AppColors.neutral400
                         : null,
               ),
               child: ElevatedButton(
@@ -237,7 +238,10 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                 ),
                 child: const Text(
                   'Solicitar cargo',
-                  style: TextStyle(color: Colors.white, fontSize: 16),
+                  style: TextStyle(
+                    color: AppColors.textOnBrand,
+                    fontSize: AppFontSize.lg,
+                  ),
                 ),
               ),
             ),
@@ -249,12 +253,12 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(
+                    const Text(
                       'Status da solicitação:',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: AppFontSize.xl,
                         fontWeight: FontWeight.w500,
-                        color: Colors.grey[600],
+                        color: AppColors.neutral600,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -266,11 +270,11 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                         horizontal: AppSpacing.xxl,
                       ),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade600),
+                        border: Border.all(color: AppColors.neutral600),
                         color:
                             statusPermissao == 'DENY'
-                                ? Colors.red[500]
-                                : Colors.grey[200],
+                                ? AppColors.danger
+                                : AppColors.neutral200,
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: Text.rich(
@@ -280,8 +284,8 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                               text: '$selectedCargo',
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.black54,
-                                fontSize: 16,
+                                color: AppColors.textMuted,
+                                fontSize: AppFontSize.lg,
                               ),
                             ),
                             TextSpan(
@@ -291,8 +295,8 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                                       : ' – Aguardando análise.',
                               style: const TextStyle(
                                 fontWeight: FontWeight.normal,
-                                color: Colors.black87,
-                                fontSize: 16,
+                                color: AppColors.textPrimary,
+                                fontSize: AppFontSize.lg,
                               ),
                             ),
                           ],

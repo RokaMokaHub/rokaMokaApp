@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -108,13 +109,13 @@ class AppStateView extends StatelessWidget {
   }
 
   static const TextStyle _defaultTitleStyle = TextStyle(
-    fontSize: 18,
+    fontSize: AppFontSize.xl,
     fontWeight: FontWeight.bold,
     color: AppColors.brandText,
   );
 
   static const TextStyle _defaultMessageStyle = TextStyle(
-    fontSize: 14,
+    fontSize: AppFontSize.md,
     height: 1.5,
     color: AppColors.textSecondary,
   );

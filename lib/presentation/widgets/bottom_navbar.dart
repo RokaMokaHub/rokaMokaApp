@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
@@ -183,7 +184,7 @@ class BottomNavBar extends StatelessWidget {
                   Text(
                     'Exposição',
                     style: GoogleFonts.poppins(
-                      fontSize: 24,
+                      fontSize: AppFontSize.title,
                       fontWeight: FontWeight.bold,
                       color: AppColors.brand,
                     ),
@@ -192,7 +193,7 @@ class BottomNavBar extends StatelessWidget {
                   Text(
                     'O que você deseja fazer?',
                     style: GoogleFonts.poppins(
-                      fontSize: 15,
+                      fontSize: AppFontSize.base,
                       color: AppColors.textSecondary,
                     ),
                     textAlign: TextAlign.center,
@@ -241,11 +242,11 @@ class BottomNavBar extends StatelessWidget {
       selectedItemColor: AppColors.brand,
       unselectedItemColor: AppColors.textSecondary,
       selectedLabelStyle: const TextStyle(
-        fontSize: 12,
+        fontSize: AppFontSize.xs,
         fontWeight: FontWeight.w500,
       ),
       unselectedLabelStyle: const TextStyle(
-        fontSize: 12,
+        fontSize: AppFontSize.xs,
         fontWeight: FontWeight.w500,
       ),
       type: BottomNavigationBarType.fixed,
@@ -255,7 +256,10 @@ class BottomNavBar extends StatelessWidget {
             final isDisabled = isAnon && item.isRequestRole;
 
             return BottomNavigationBarItem(
-              icon: _buildIcon(item.icon, isDisabled ? Colors.grey : null),
+              icon: _buildIcon(
+                item.icon,
+                isDisabled ? AppColors.neutral500 : null,
+              ),
               label: item.label,
               tooltip: item.tooltip,
             );

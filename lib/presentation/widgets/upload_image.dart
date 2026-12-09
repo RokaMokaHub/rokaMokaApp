@@ -1,3 +1,5 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 // image_upload_field.dart (novo arquivo)
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -83,7 +85,7 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
         height: 120,
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey.shade400),
+          border: Border.all(color: AppColors.neutral400),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
@@ -98,12 +100,16 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
                     return const Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.error_outline, color: Colors.red, size: 32),
+                        Icon(
+                          Icons.error_outline,
+                          color: AppColors.danger,
+                          size: 32,
+                        ),
                         SizedBox(height: AppSpacing.xxs),
                         Text(
                           'Erro ao carregar',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: AppFontSize.xs),
                         ),
                       ],
                     );
@@ -114,13 +120,13 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
               const Icon(
                 Icons.attach_file_outlined,
                 size: 32,
-                color: Colors.grey,
+                color: AppColors.neutral500,
               ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               _displayedImageFile != null ? 'Alterar Imagem' : widget.label,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade700),
+              style: const TextStyle(color: AppColors.neutral700),
             ),
           ],
         ),

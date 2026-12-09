@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
@@ -57,7 +58,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
     );
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.scrim,
       body: Stack(
         children: [
           MobileScanner(
@@ -75,7 +76,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                     tooltip: 'Fechar',
                     icon: const Icon(
                       Icons.close,
-                      color: Colors.white,
+                      color: AppColors.textOnBrand,
                       size: 30,
                     ),
                     onPressed: () => Navigator.of(context).pop(),
@@ -84,7 +85,10 @@ class _QrScannerPageState extends State<QrScannerPage> {
                 const Spacer(),
                 const Text(
                   'Aponte a câmera para o QR Code da obra',
-                  style: TextStyle(color: Colors.white, fontSize: 16),
+                  style: TextStyle(
+                    color: AppColors.textOnBrand,
+                    fontSize: AppFontSize.lg,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 Row(
@@ -103,7 +107,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                             torch == TorchState.on
                                 ? Icons.flash_on
                                 : Icons.flash_off,
-                            color: Colors.white,
+                            color: AppColors.textOnBrand,
                             size: 30,
                           ),
                           onPressed: _controller.toggleTorch,
@@ -114,7 +118,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                       tooltip: 'Trocar câmera',
                       icon: const Icon(
                         Icons.cameraswitch,
-                        color: Colors.white,
+                        color: AppColors.textOnBrand,
                         size: 30,
                       ),
                       onPressed: _controller.switchCamera,
@@ -163,7 +167,7 @@ class _ScanOverlayPainter extends CustomPainter {
     final cutout = Path()..addRRect(window);
     canvas.drawPath(
       Path.combine(PathOperation.difference, background, cutout),
-      Paint()..color = Colors.black.withValues(alpha: 0.55),
+      Paint()..color = AppColors.scrim.withValues(alpha: 0.55),
     );
 
     canvas.drawRRect(
@@ -192,14 +196,17 @@ class _ScannerError extends StatelessWidget {
             ? 'Permissão da câmera negada. Habilite nas configurações do aparelho.'
             : 'Não foi possível iniciar a câmera.';
     return ColoredBox(
-      color: Colors.black,
+      color: AppColors.scrim,
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.xl),
           child: Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 16),
+            style: const TextStyle(
+              color: AppColors.textOnBrand,
+              fontSize: AppFontSize.lg,
+            ),
           ),
         ),
       ),

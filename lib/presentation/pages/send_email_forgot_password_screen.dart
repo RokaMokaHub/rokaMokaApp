@@ -1,3 +1,4 @@
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -74,7 +75,7 @@ class _SendEmailForgotPasswordScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
 
       appBar: const AppGradientAppBar(title: 'Esqueceu a senha?'),
 
@@ -89,8 +90,8 @@ class _SendEmailForgotPasswordScreenState
               const Text(
                 'Insira seu email:',
                 style: TextStyle(
-                  fontSize: 20,
-                  color: Colors.black87,
+                  fontSize: AppFontSize.xxl,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -130,7 +131,7 @@ class _SendEmailForgotPasswordScreenState
         labelStyle: const TextStyle(
           color: AppColors.textHint,
           fontWeight: FontWeight.w500,
-          fontSize: 18,
+          fontSize: AppFontSize.xl,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.pill),
