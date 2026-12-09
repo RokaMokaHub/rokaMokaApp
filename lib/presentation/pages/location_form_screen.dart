@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:flutter/services.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/domain/services/via_cep_service.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_aceita.dart';
@@ -69,8 +70,10 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarRejeitada(titulo: 'CEP não encontrado', subtitulo: e.toString())
-            .buildSnackBar(context),
+        SnackBarRejeitada(
+          titulo: 'CEP não encontrado',
+          subtitulo: e.toString(),
+        ).buildSnackBar(context),
       );
     } finally {
       if (mounted) setState(() => _isFetchingCep = false);
@@ -82,7 +85,7 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
     final title = widget.isEditing ? 'Editar local' : 'Adicionar novo local';
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F2F2),
+      backgroundColor: AppColors.surfaceMuted,
       appBar: AppBar(
         toolbarHeight: 90,
         title: Text(
@@ -94,19 +97,13 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
         ),
         centerTitle: true,
         leading: IconButton(
+          tooltip: 'Voltar',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: _isSaving ? null : _handleBack,
         ),
         flexibleSpace: Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(primaryColorGradient),
-                Color(secondaryColorGradient),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(32),
               bottomRight: Radius.circular(32),
@@ -135,7 +132,7 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
                       'Insira o nome do local e toque em "próximo" para adicionar um novo local.',
                       style: TextStyle(
                         fontSize: 16,
-                        color: Color(greySubtitleColor),
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -163,6 +160,8 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
                     fieldKey: const Key('location_zip_code_field'),
                     controller: _zipCodeController,
                     hintText: 'CEP',
+                    keyboardType: TextInputType.number,
+                    autofillHints: const [AutofillHints.postalCode],
                     suffixIcon:
                         _isFetchingCep
                             ? const Padding(
@@ -182,12 +181,15 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
                     fieldKey: const Key('location_street_field'),
                     controller: _streetController,
                     hintText: 'Endereço (Ex: Rua Afonso Pena)',
+                    autofillHints: const [AutofillHints.streetAddressLine1],
                   ),
                   const SizedBox(height: 14),
                   _buildTextField(
                     fieldKey: const Key('location_number_field'),
                     controller: _numberController,
                     hintText: 'Número',
+                    keyboardType: TextInputType.streetAddress,
+                    textInputAction: TextInputAction.done,
                   ),
                   const SizedBox(height: 20),
                   _buildPrimaryButton(
@@ -209,22 +211,27 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
     required TextEditingController controller,
     required String hintText,
     Widget? suffixIcon,
+    TextInputType? keyboardType,
+    TextInputAction textInputAction = TextInputAction.next,
+    List<TextInputFormatter>? inputFormatters,
+    Iterable<String>? autofillHints,
   }) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(28),
-      borderSide: const BorderSide(
-        color: Color(focusedBorderColor),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: AppColors.brand, width: 1.5),
     );
 
     return TextFormField(
       key: fieldKey,
       controller: controller,
-      style: const TextStyle(fontSize: 15, color: Color(darkerGreyButton)),
+      keyboardType: keyboardType,
+      textInputAction: textInputAction,
+      inputFormatters: inputFormatters,
+      autofillHints: autofillHints,
+      style: const TextStyle(fontSize: 15, color: AppColors.disabled),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(color: Color(0xFF8A8A8A), fontSize: 15),
+        hintStyle: const TextStyle(color: AppColors.textHint, fontSize: 15),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -233,28 +240,16 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
         suffixIcon: suffixIcon,
         border: border,
         enabledBorder: border.copyWith(
-          borderSide: const BorderSide(
-            color: Color(focusedBorderColor),
-            width: 1.5,
-          ),
+          borderSide: const BorderSide(color: AppColors.brand, width: 1.5),
         ),
         focusedBorder: border.copyWith(
-          borderSide: const BorderSide(
-            color: Color(focusedBorderColor),
-            width: 2,
-          ),
+          borderSide: const BorderSide(color: AppColors.brand, width: 2),
         ),
         errorBorder: border.copyWith(
-          borderSide: const BorderSide(
-            color: Color(errorBorderColor),
-            width: 1.5,
-          ),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
         focusedErrorBorder: border.copyWith(
-          borderSide: const BorderSide(
-            color: Color(errorBorderColor),
-            width: 2,
-          ),
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
         ),
       ),
       validator: (_) => _validateField(controller, hintText),
@@ -266,45 +261,11 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
     required VoidCallback? onTap,
     bool isLoading = false,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 15),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors:
-                onTap == null
-                    ? const [Color(greyButton), Color(greyButton)]
-                    : const [
-                      Color(primaryColorGradient),
-                      Color(secondaryColorGradient),
-                    ],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
-          borderRadius: BorderRadius.circular(28),
-        ),
-        child: Center(
-          child:
-              isLoading
-                  ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
-                  : Text(
-                    label,
-                    style: GoogleFonts.poppins(
-                      fontSize: 15,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-        ),
-      ),
+    return AppGradientButton(
+      label: label,
+      fontSize: 15,
+      isLoading: isLoading,
+      onPressed: onTap,
     );
   }
 

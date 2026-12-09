@@ -1,8 +1,8 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:roka_moka_app/constants/colors.dart';
 import 'package:roka_moka_app/domain/services/emblem_service.dart';
 
 /// Tela somente-leitura que lista todas as obras de uma exposição cujo emblema
@@ -77,7 +77,10 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
   @override
   Widget build(BuildContext context) {
     final canShowInfo =
-        !_isLoading && !_isForbidden && _errorMessage == null && _obras.isNotEmpty;
+        !_isLoading &&
+        !_isForbidden &&
+        _errorMessage == null &&
+        _obras.isNotEmpty;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
@@ -127,20 +130,21 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (_) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const _BottomSheetHandle(),
-          SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-            child: _ExhibitionHeader(
-              exposicao: _exposicao,
-              quantidadeObras: _obras.length,
-              emblemDescricao: _emblemDescricao,
-            ),
+      builder:
+          (_) => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const _BottomSheetHandle(),
+              SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                child: _ExhibitionHeader(
+                  exposicao: _exposicao,
+                  quantidadeObras: _obras.length,
+                  emblemDescricao: _emblemDescricao,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
     );
   }
 
@@ -194,14 +198,14 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 64, color: Color(greySubtitleColor)),
+            Icon(icon, size: 64, color: AppColors.textSecondary),
             const SizedBox(height: 16),
             Text(
               titulo,
               style: GoogleFonts.poppins(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Color(titleColor),
+                color: AppColors.brand,
               ),
               textAlign: TextAlign.center,
             ),
@@ -210,7 +214,7 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
               mensagem,
               style: GoogleFonts.poppins(
                 fontSize: 14,
-                color: Color(greySubtitleColor),
+                color: AppColors.textSecondary,
                 height: 1.5,
               ),
               textAlign: TextAlign.center,
@@ -242,11 +246,7 @@ class _Header extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(primaryColorGradient), Color(secondaryColorGradient)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(32),
           bottomRight: Radius.circular(32),
@@ -256,6 +256,7 @@ class _Header extends StatelessWidget {
       child: Row(
         children: [
           IconButton(
+            tooltip: 'Voltar',
             icon: const Icon(Icons.arrow_back, color: Colors.white, size: 26),
             onPressed: onBack,
           ),
@@ -275,7 +276,11 @@ class _Header extends StatelessWidget {
           ),
           if (onInfo != null)
             IconButton(
-              icon: const Icon(Icons.info_outline, color: Colors.white, size: 24),
+              icon: const Icon(
+                Icons.info_outline,
+                color: Colors.white,
+                size: 24,
+              ),
               tooltip: 'Informações da exposição',
               onPressed: onInfo,
             ),
@@ -296,7 +301,7 @@ class _BottomSheetHandle extends StatelessWidget {
         width: 32,
         height: 4,
         decoration: BoxDecoration(
-          color: const Color(0xFFD9D9D9),
+          color: AppColors.divider,
           borderRadius: BorderRadius.circular(2),
         ),
       ),
@@ -328,9 +333,9 @@ class _ExhibitionHeader extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF3EE),
+        color: AppColors.brandSurface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0x33E94C19)),
+        border: Border.all(color: AppColors.brand.withValues(alpha: 0.2)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Column(
@@ -341,7 +346,7 @@ class _ExhibitionHeader extends StatelessWidget {
               const Icon(
                 Icons.museum_outlined,
                 size: 18,
-                color: Color(primaryColor),
+                color: AppColors.brandMuted,
               ),
               const SizedBox(width: 6),
               Expanded(
@@ -352,7 +357,7 @@ class _ExhibitionHeader extends StatelessWidget {
                   style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: Color(titleColor),
+                    color: AppColors.brand,
                   ),
                 ),
               ),
@@ -406,14 +411,14 @@ class _InfoLine extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 16, color: Color(greySubtitleColor)),
+        Icon(icon, size: 16, color: AppColors.textSecondary),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
             texto,
             style: GoogleFonts.poppins(
               fontSize: 13,
-              color: Color(greySubtitleColor),
+              color: AppColors.textSecondary,
               height: 1.4,
             ),
           ),
@@ -480,7 +485,7 @@ class _ArtworkCarouselState extends State<_ArtworkCarousel> {
             style: GoogleFonts.poppins(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Color(greySubtitleColor),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 8),
@@ -495,9 +500,7 @@ class _ArtworkCarouselState extends State<_ArtworkCarousel> {
                 width: active ? 20 : 8,
                 height: 8,
                 decoration: BoxDecoration(
-                  color: active
-                      ? Color(secondaryColorGradient)
-                      : const Color(0xFFD9D9D9),
+                  color: active ? AppColors.brand : AppColors.divider,
                   borderRadius: BorderRadius.circular(4),
                 ),
               );
@@ -569,7 +572,7 @@ class _ArtworkCard extends StatelessWidget {
                           style: GoogleFonts.poppins(
                             fontSize: 21,
                             fontWeight: FontWeight.bold,
-                            color: Color(titleColor),
+                            color: AppColors.brand,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -579,7 +582,7 @@ class _ArtworkCard extends StatelessWidget {
                           style: GoogleFonts.poppins(
                             fontSize: 15,
                             fontStyle: FontStyle.italic,
-                            color: Color(greySubtitleColor),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         if (descricao.isNotEmpty) ...[
@@ -637,49 +640,14 @@ class _ArtworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget child;
-    if (image.isEmpty) {
-      child = Center(
-        child: Icon(
-          Icons.image_outlined,
-          size: 64,
-          color: Color(greySubtitleColor),
-        ),
-      );
-    } else {
-      try {
-        final bytes = base64Decode(image);
-        child = Image.memory(
-          bytes,
-          fit: BoxFit.contain,
-          errorBuilder:
-              (context, error, stackTrace) => Center(
-                child: Icon(
-                  Icons.broken_image,
-                  size: 64,
-                  color: Color(greySubtitleColor),
-                ),
-              ),
-        );
-      } catch (_) {
-        child = Center(
-          child: Icon(
-            Icons.broken_image,
-            size: 64,
-            color: Color(greySubtitleColor),
-          ),
-        );
-      }
-    }
-
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFF2F2F2),
+        color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(16),
       ),
       clipBehavior: Clip.antiAlias,
-      child: child,
+      child: Base64Image(image, fit: BoxFit.contain),
     );
   }
 }

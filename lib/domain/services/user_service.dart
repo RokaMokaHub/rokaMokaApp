@@ -196,8 +196,7 @@ class UserService {
     if (response.statusCode == 200) {
       return data;
     } else {
-      final errorMessage =
-          data['error'] ?? 'Erro ao obter resumo do Mokadex.';
+      final errorMessage = data['error'] ?? 'Erro ao obter resumo do Mokadex.';
       throw errorMessage;
     }
   }

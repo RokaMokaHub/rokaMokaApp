@@ -8,10 +8,10 @@ class QrCodeUploadField extends StatefulWidget {
   final Function(XFile? qrCodeFile) onQrCodeSelected;
 
   const QrCodeUploadField({
-    Key? key,
+    super.key,
     required this.label,
     required this.onQrCodeSelected,
-  }) : super(key: key);
+  });
 
   @override
   _QrCodeUploadFieldState createState() => _QrCodeUploadFieldState();
@@ -49,16 +49,17 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                GestureDetector(
-                  child: const Text("Galeria"),
+                ListTile(
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: Text("Galeria"),
                   onTap: () {
                     _pickQrCodeImage(ImageSource.gallery);
                     Navigator.of(dialogContext).pop();
                   },
                 ),
-                const Padding(padding: EdgeInsets.all(8.0)),
-                GestureDetector(
-                  child: const Text("Câmera"),
+                ListTile(
+                  leading: const Icon(Icons.photo_camera_outlined),
+                  title: Text("Câmera"),
                   onTap: () {
                     _pickQrCodeImage(ImageSource.camera);
                     Navigator.of(dialogContext).pop();

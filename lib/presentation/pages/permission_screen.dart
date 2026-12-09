@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:roka_moka_app/constants/colors.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_aceita.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
 import '../../domain/services/manage_role_request_service.dart';
@@ -82,6 +82,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });
@@ -127,6 +128,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
     try {
       final service = ManageRoleRequestService();
       await service.acceptPermissions(request.requestId);
+      if (!mounted) return;
 
       final snackBar = SnackBarAceita(
         nome: request.userName,
@@ -136,6 +138,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         request.accepted = false;
         _applyFilter(_selectedFilter);
@@ -158,6 +161,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         motivo,
         request.userName,
       );
+      if (!mounted) return;
 
       final snackBar = SnackBarRejeitada(
         nome: request.userName,
@@ -171,6 +175,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         request.rejectionReason = motivo;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         request.rejectionReason = null;
         _applyFilter(_selectedFilter);
@@ -197,19 +202,13 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         ),
         centerTitle: true,
         leading: IconButton(
+          tooltip: 'Voltar',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: widget.onBack,
         ),
         flexibleSpace: Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(primaryColorGradient),
-                Color(secondaryColorGradient),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(32),
               bottomRight: Radius.circular(32),
@@ -333,7 +332,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                       children: [
                                         const CircleAvatar(
                                           radius: 32,
-                                          backgroundColor: Color(0xFFE0E0E0),
+                                          backgroundColor: AppColors.divider,
                                           child: Icon(
                                             Icons.person,
                                             color: Colors.black45,
@@ -348,7 +347,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                               Text(
                                                 req.targetRole,
                                                 style: const TextStyle(
-                                                  color: Colors.deepOrange,
+                                                  color: AppColors.brand,
                                                   fontSize: 18,
                                                   fontWeight: FontWeight.bold,
                                                 ),
@@ -410,17 +409,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                 child: Ink(
                                                   decoration: BoxDecoration(
                                                     gradient:
-                                                        const LinearGradient(
-                                                          colors: [
-                                                            Color(0xFF34A34C),
-                                                            Color(0xFF55C26C),
-                                                          ],
-                                                          begin:
-                                                              Alignment.topLeft,
-                                                          end:
-                                                              Alignment
-                                                                  .bottomRight,
-                                                        ),
+                                                        AppColors
+                                                            .successGradient,
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                           20,
@@ -472,17 +462,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                 child: Ink(
                                                   decoration: BoxDecoration(
                                                     gradient:
-                                                        const LinearGradient(
-                                                          colors: [
-                                                            Color(0xFFB21A1A),
-                                                            Color(0xFFE91919),
-                                                          ],
-                                                          begin:
-                                                              Alignment.topLeft,
-                                                          end:
-                                                              Alignment
-                                                                  .bottomRight,
-                                                        ),
+                                                        AppColors
+                                                            .dangerGradient,
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                           20,

@@ -109,17 +109,34 @@ class _HomeControllerState extends State<HomeController> {
       currentPage = _contentPages[_currentIndex];
     }
 
-    return Scaffold(
-      body: currentPage,
-      bottomNavigationBar: BottomNavBar(
-        currentIndex: _currentIndex,
-        onTap: _onTapNavItem,
-        onShowCreateExposure:
-            () => _showPageFromModal(_createExposureScreenInstance),
-        onShowEditExposure:
-            () => _showPageFromModal(_editExposureScreenInstance),
-        onShowPermissions: () => _showPageFromModal(_permissionsScreenInstance),
-        onShowLocations: () => _showPageFromModal(_locationsScreenInstance),
+    final isOnModalPage = _currentIndex == 4 && _modalPageContent != null;
+    final isOnRootTab = !isOnModalPage && _currentIndex == 0;
+
+    // Botão voltar do sistema (Android): fecha a página "modal" aberta pelo
+    // menu Mais ou volta para a aba Perfil, em vez de fechar o app.
+    return PopScope(
+      canPop: isOnRootTab,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (isOnModalPage) {
+          _goBackFromModalPage();
+        } else {
+          _onTapNavItem(0);
+        }
+      },
+      child: Scaffold(
+        body: currentPage,
+        bottomNavigationBar: BottomNavBar(
+          currentIndex: _currentIndex,
+          onTap: _onTapNavItem,
+          onShowCreateExposure:
+              () => _showPageFromModal(_createExposureScreenInstance),
+          onShowEditExposure:
+              () => _showPageFromModal(_editExposureScreenInstance),
+          onShowPermissions:
+              () => _showPageFromModal(_permissionsScreenInstance),
+          onShowLocations: () => _showPageFromModal(_locationsScreenInstance),
+        ),
       ),
     );
   }

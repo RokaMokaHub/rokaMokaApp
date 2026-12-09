@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/presentation/pages/location_form_screen.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
@@ -46,19 +46,13 @@ class _LocationsScreenState extends State<LocationsScreen> {
         ),
         centerTitle: true,
         leading: IconButton(
+          tooltip: 'Voltar',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: widget.onBack,
         ),
         flexibleSpace: Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(primaryColorGradient),
-                Color(secondaryColorGradient),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(32),
               bottomRight: Radius.circular(32),
@@ -88,33 +82,10 @@ class _LocationsScreenState extends State<LocationsScreen> {
   }
 
   Widget _buildAddButton(BuildContext context) {
-    return GestureDetector(
-      onTap: () => _openForm(context),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [
-              Color(primaryColorGradient),
-              Color(secondaryColorGradient),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(28),
-        ),
-        child: Center(
-          child: Text(
-            'Adicionar novo local',
-            style: GoogleFonts.poppins(
-              fontSize: 15,
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ),
+    return AppGradientButton(
+      label: 'Adicionar novo local',
+      fontSize: 15,
+      onPressed: () => _openForm(context),
     );
   }
 
@@ -132,7 +103,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
             Center(
               child: Text(
                 'Nenhum local cadastrado.',
-                style: TextStyle(fontSize: 16, color: Color(greySubtitleColor)),
+                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
               ),
             ),
           ],
@@ -264,9 +235,9 @@ class _LocationCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       decoration: BoxDecoration(
-        color: const Color(0xFFD9D9D9),
+        color: AppColors.divider,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(borderColor), width: 2.5),
+        border: Border.all(color: AppColors.border, width: 2.5),
       ),
       child: Row(
         children: [
@@ -276,12 +247,12 @@ class _LocationCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: Color(greySubtitleColor),
+                color: AppColors.textSecondary,
               ),
             ),
           ),
           IconButton(
-            icon: Icon(Icons.edit_outlined, color: Color(titleColor)),
+            icon: Icon(Icons.edit_outlined, color: AppColors.brand),
             tooltip: 'Editar local',
             onPressed: onEdit,
           ),

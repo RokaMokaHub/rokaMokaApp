@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:flutter/services.dart';
 import '../widgets/qr_scanner_page.dart';
 import '../widgets/snack_bar_rejeitada.dart';
@@ -7,7 +9,7 @@ import 'post_qr_code_screen.dart';
 class QRCodeScreen extends StatefulWidget {
   final VoidCallback? onBack;
 
-  const QRCodeScreen({Key? key, this.onBack}) : super(key: key);
+  const QRCodeScreen({super.key, this.onBack});
 
   @override
   State<QRCodeScreen> createState() => _QRCodeScreenState();
@@ -61,49 +63,41 @@ class _QRCodeScreenState extends State<QRCodeScreen> {
           ),
         ),
         Scaffold(
-          backgroundColor: Colors.black.withOpacity(0.6),
-          body: Column(
-            children: [
-              const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: IconButton(
-                    icon: const Icon(
-                      Icons.arrow_back,
-                      color: Colors.white,
-                      size: 30,
+          backgroundColor: Colors.black.withValues(alpha: 0.6),
+          body: SafeArea(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: IconButton(
+                      tooltip: 'Voltar',
+                      icon: const Icon(
+                        Icons.arrow_back,
+                        color: Colors.white,
+                        size: 30,
+                      ),
+                      onPressed: widget.onBack ?? () => Navigator.pop(context),
                     ),
-                    onPressed: widget.onBack ?? () => Navigator.pop(context),
                   ),
                 ),
-              ),
-              const Spacer(),
-              if (_isScanning)
-                const CircularProgressIndicator(color: Colors.orange),
-              const Spacer(),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 32.0),
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.deepOrange,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 120,
-                      vertical: 10,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
+                const Spacer(),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    0,
+                    AppSpacing.lg,
+                    AppSpacing.xl,
                   ),
-                  onPressed: _isScanning ? null : _scan,
-                  child: const Text(
-                    'Capturar Obra',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  child: AppGradientButton(
+                    label: 'Capturar Obra',
+                    isLoading: _isScanning,
+                    onPressed: _scan,
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],

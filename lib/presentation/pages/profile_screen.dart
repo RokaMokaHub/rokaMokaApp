@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/constants/routes.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../widgets/urgent_alert_dialog.dart';
 
@@ -42,6 +44,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _loadAppVersion() async {
     final info = await PackageInfo.fromPlatform();
+    if (!mounted) return;
     setState(() {
       _appVersion = 'Versão ${info.version}';
     });
@@ -51,6 +54,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       final data = await userService.getMokadexSummary();
       final body = data['body'];
+      if (!mounted) return;
       setState(() {
         _emblemCount = body['emblemCount'] ?? 0;
         _starCount = body['starCount'] ?? 0;
@@ -63,6 +67,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final fetchedLastName = await authService.getLastName();
     final fetchedUsername = await authService.getUserName();
 
+    if (!mounted) return;
     setState(() {
       _firstName = fetchedFirstName;
       _lastName = fetchedLastName;
@@ -86,8 +91,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Column(
                       children: [
                         Container(
-                          padding: EdgeInsets.only(top: 80, bottom: 20),
-                          decoration: BoxDecoration(color: Color(0xFFB23F1A)),
+                          padding: EdgeInsets.only(
+                            top: AppTabHeader.topPadding(
+                              context,
+                              designTop: 80,
+                            ),
+                            bottom: 20,
+                          ),
+                          decoration: BoxDecoration(color: AppColors.brandDark),
                           child: Center(
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
@@ -97,7 +108,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   height: 148,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: Color(0xFFD9D9D9),
+                                    color: AppColors.divider,
                                     border: Border.all(
                                       color: Colors.white,
                                       width: 2,
@@ -111,27 +122,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   ),
                                 ),
                                 SizedBox(height: 10),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      (_firstName ?? _userName ?? 'Usuário'),
-                                      style: TextStyle(
-                                        fontSize: 32,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
-                                      ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.md,
+                                  ),
+                                  child: Text(
+                                    [
+                                      _firstName ?? _userName ?? 'Usuário',
+                                      _lastName ?? '',
+                                    ].where((p) => p.isNotEmpty).join(' '),
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 32,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.white,
                                     ),
-                                    SizedBox(width: 6),
-                                    Text(
-                                      _lastName ?? "",
-                                      style: TextStyle(
-                                        fontSize: 32,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               ],
                             ),
@@ -172,7 +180,7 @@ Widget _buildStack(int emblemCount, int starCount) {
           Container(
             height: 40,
             decoration: BoxDecoration(
-              color: Color(0xFFB23F1A),
+              color: AppColors.brandDark,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(80),
                 bottomRight: Radius.circular(80),
@@ -199,7 +207,7 @@ Widget _buildCards(int quantity, List<String> texts) {
     width: 158,
     height: 90,
     decoration: BoxDecoration(
-      color: Color(0xFFD9D9D9),
+      color: AppColors.divider,
       borderRadius: BorderRadius.all(Radius.circular(15)),
     ),
     child: Padding(
@@ -212,7 +220,7 @@ Widget _buildCards(int quantity, List<String> texts) {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF555555),
+              color: AppColors.textSecondary,
             ),
           ),
           Text(
@@ -220,7 +228,7 @@ Widget _buildCards(int quantity, List<String> texts) {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF555555),
+              color: AppColors.textSecondary,
             ),
           ),
           Text(
@@ -228,7 +236,7 @@ Widget _buildCards(int quantity, List<String> texts) {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF555555),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -257,7 +265,7 @@ Widget _buildButton(String descrButton, BuildContext context) {
     height: 48,
     decoration: BoxDecoration(
       gradient: LinearGradient(
-        colors: [Color(0xFFB23F1A), Color(0xFFE94C19)], // Cores do degradê
+        colors: [AppColors.brandDark, AppColors.brand], // Cores do degradê
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),
@@ -279,6 +287,7 @@ Widget _buildButton(String descrButton, BuildContext context) {
                       'Se esta for uma conta anonima, você perderá o acesso permanentemente.',
                 ),
           );
+          if (!context.mounted) return;
 
           if (shouldLogout == true) {
             final authService = AuthService();

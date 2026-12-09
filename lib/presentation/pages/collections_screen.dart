@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/constants/routes.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
 import 'package:roka_moka_app/domain/services/exposure_service.dart';
 
 class CollectionsScreen extends StatefulWidget {
-  const CollectionsScreen({Key? key}) : super(key: key);
+  const CollectionsScreen({super.key});
 
   @override
   _CollectionsScreenState createState() => _CollectionsScreenState();
@@ -85,29 +88,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
     return Scaffold(
       body: Column(
         children: [
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFFB23F1A), Color(0xFFE94C19)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(32),
-                bottomRight: Radius.circular(32),
-              ),
-            ),
-            padding: const EdgeInsets.only(top: 60, bottom: 20),
-            alignment: Alignment.center,
-            child: const Text(
-              'Coleções',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
-          ),
+          const AppTabHeader(title: 'Coleções'),
           const SizedBox(height: 32),
           Expanded(child: _buildBody()),
         ],
@@ -166,7 +147,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
             margin: const EdgeInsets.only(bottom: 16),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: const BorderSide(color: Color(0xFFB9B9B9)),
+              side: const BorderSide(color: AppColors.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -178,7 +159,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFE94C19),
+                      color: AppColors.brand,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -187,7 +168,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                       Container(
                         height: 6,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFB9B9B9),
+                          color: AppColors.border,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -196,7 +177,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                         child: Container(
                           height: 6,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE94C19),
+                            color: AppColors.brand,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -234,54 +215,63 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      GestureDetector(
-                        onTap: () async {
-                          final novoProgresso = await Navigator.pushNamed(
-                            context,
-                            collectionInfoRoute,
-                            arguments: colecao['id'],
-                          );
+                      Semantics(
+                        button: true,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () async {
+                            final novoProgresso = await Navigator.pushNamed(
+                              context,
+                              collectionInfoRoute,
+                              arguments: colecao['id'],
+                            );
 
-                          if (novoProgresso != null && mounted) {
-                            setState(() {
-                              _colecoes[index]['progresso'] = novoProgresso;
-                              final t = _colecoes[index]['total'] as int;
-                              final completo = (novoProgresso as int) >= t;
-                              _colecoes[index]['completo'] = completo;
-                              if (completo) {
-                                final completada = _colecoes.removeAt(index);
-                                _colecoes.add(completada);
-                              }
-                            });
-                          }
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colecao['completo'] as bool
-                                ? Colors.grey
-                                : null,
-                            gradient: colecao['completo'] as bool
-                                ? null
-                                : const LinearGradient(
-                                    colors: [
-                                      Color(0xFFB23F1A),
-                                      Color(0xFFE94C19),
-                                    ],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
+                            if (novoProgresso != null && mounted) {
+                              setState(() {
+                                _colecoes[index]['progresso'] = novoProgresso;
+                                final t = _colecoes[index]['total'] as int;
+                                final completo = (novoProgresso as int) >= t;
+                                _colecoes[index]['completo'] = completo;
+                                if (completo) {
+                                  final completada = _colecoes.removeAt(index);
+                                  _colecoes.add(completada);
+                                }
+                              });
+                            }
+                          },
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minHeight: AppSizes.touchTarget,
+                            ),
+                            child: Center(
+                              widthFactor: 1,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color:
+                                      colecao['completo'] as bool
+                                          ? Colors.grey
+                                          : null,
+                                  gradient:
+                                      colecao['completo'] as bool
+                                          ? null
+                                          : AppColors.brandGradient,
+                                  borderRadius: BorderRadius.circular(24),
+                                ),
+                                child: Text(
+                                  progresso >= total
+                                      ? 'Completa'
+                                      : 'Visualizar',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
                                   ),
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          child: Text(
-                            progresso >= total ? 'Completa' : 'Visualizar',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                                ),
+                              ),
                             ),
                           ),
                         ),

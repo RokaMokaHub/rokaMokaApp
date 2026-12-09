@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/domain/services/request_role_service.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
-import '../../constants/colors.dart';
 import '../widgets/snack_bar_aceita.dart';
 
 class SolicitarPermissaoScreen extends StatefulWidget {
@@ -42,7 +42,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
         carregandoPermissao = false;
       });
     } catch (e) {
-      print('Erro ao carregar status da permissão: $e');
+      debugPrint('Erro ao carregar status da permissão: $e');
       setState(() => carregandoPermissao = false);
     }
   }
@@ -58,15 +58,14 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
     }
 
     try {
-      Map<String, dynamic> data;
-
       if (selectedCargo == 'Curador') {
-        data = await _accessService.requestAccessAsCurator();
+        await _accessService.requestAccessAsCurator();
       } else if (selectedCargo == 'Pesquisador') {
-        data = await _accessService.requestAccessAsResearcher();
+        await _accessService.requestAccessAsResearcher();
       } else {
         throw Exception("Cargo inválido.");
       }
+      if (!mounted) return;
 
       setState(() {
         solicitacaoFeita = true;
@@ -78,6 +77,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
       ).buildSnackBar(context);
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
     } catch (e) {
+      if (!mounted) return;
       final snackBar = SnackBarRejeitada(
         titulo: "Erro ao solicitar!",
         subtitulo: e.toString(),
@@ -117,8 +117,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
           decoration: BoxDecoration(
             color: Colors.grey.shade300,
             border: Border.all(
-              color:
-                  isSelected ? const Color(0xFFEF5B25) : Colors.grey.shade500,
+              color: isSelected ? AppColors.brand : Colors.grey.shade500,
               width: isSelected ? 3 : 2,
             ),
             borderRadius: BorderRadius.circular(20),
@@ -169,19 +168,13 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
         ),
         centerTitle: true,
         leading: IconButton(
+          tooltip: 'Voltar',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: widget.onBack,
         ),
         flexibleSpace: Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(primaryColorGradient),
-                Color(secondaryColorGradient),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(32),
               bottomRight: Radius.circular(32),
@@ -226,14 +219,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                 gradient:
                     (solicitacaoFeita || carregandoPermissao)
                         ? null
-                        : const LinearGradient(
-                          colors: [
-                            Color(primaryColorGradient),
-                            Color(secondaryColorGradient),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        : AppColors.brandGradient,
                 borderRadius: BorderRadius.circular(32),
                 color:
                     (solicitacaoFeita || carregandoPermissao)

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 
 class PasswordTextField extends StatefulWidget {
   final TextEditingController controller;
@@ -77,26 +78,24 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
           horizontal: 12,
         ),
         hintText: widget.placeholder,
-        hintStyle: const TextStyle(color: Color(0xFFABABAB)),
+        hintStyle: const TextStyle(color: AppColors.textHint),
         errorText: _errorText,
         suffixIcon: IconButton(
+          tooltip: _obscureText ? 'Mostrar senha' : 'Ocultar senha',
           icon: Icon(
             _obscureText ? Icons.visibility_off : Icons.visibility,
-            color:
-                _obscureText
-                    ? const Color(0xFFABABAB)
-                    : const Color(0xFFE94C19),
+            color: _obscureText ? AppColors.textHint : AppColors.brand,
             size: 18.86,
           ),
           onPressed: _togglePasswordVisibility,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Color(0xFFABABAB), width: 2),
+          borderSide: const BorderSide(color: AppColors.borderStrong, width: 2),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Color(0xFFE94C19), width: 2),
+          borderSide: const BorderSide(color: AppColors.brand, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50),

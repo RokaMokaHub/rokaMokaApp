@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:roka_moka_app/constants/routes.dart';
 import 'package:roka_moka_app/presentation/widgets/urgent_alert_dialog.dart';
@@ -8,10 +10,10 @@ class LoginScreen extends StatefulWidget {
   final bool permissionsChanged;
 
   const LoginScreen({
-    Key? key,
+    super.key,
     this.sessionExpired = false,
     this.permissionsChanged = false,
-  }) : super(key: key);
+  });
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -26,14 +28,15 @@ class _LoginScreenState extends State<LoginScreen> {
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder: (_) => UrgentAlertDialog(
-            title: 'Perfil atualizado',
-            content:
-                'Seu perfil foi atualizado. Faça login novamente para aplicar suas novas permissões.',
-            confirmText: 'Fazer login',
-            cancelText: 'Fechar',
-            confirmTextColor: Colors.white,
-          ),
+          builder:
+              (_) => UrgentAlertDialog(
+                title: 'Perfil atualizado',
+                content:
+                    'Seu perfil foi atualizado. Faça login novamente para aplicar suas novas permissões.',
+                confirmText: 'Fazer login',
+                cancelText: 'Fechar',
+                confirmTextColor: Colors.white,
+              ),
         );
       });
     } else if (widget.sessionExpired) {
@@ -41,14 +44,15 @@ class _LoginScreenState extends State<LoginScreen> {
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder: (_) => UrgentAlertDialog(
-            title: 'Sessão expirada',
-            content:
-                'Sua sessão expirou. Por favor, faça login novamente para continuar.',
-            confirmText: 'Fazer login',
-            cancelText: 'Fechar',
-            confirmTextColor: Colors.white,
-          ),
+          builder:
+              (_) => UrgentAlertDialog(
+                title: 'Sessão expirada',
+                content:
+                    'Sua sessão expirou. Por favor, faça login novamente para continuar.',
+                confirmText: 'Fazer login',
+                cancelText: 'Fechar',
+                confirmTextColor: Colors.white,
+              ),
         );
       });
     }
@@ -74,7 +78,11 @@ class _LoginScreenState extends State<LoginScreen> {
             child: SingleChildScrollView(
               child: Container(
                 width: double.infinity,
-                height: MediaQuery.of(context).size.height * 0.5,
+                // minHeight (e não height fixo) para não estourar com fonte
+                // grande ou telas baixas; o scroll cobre o excedente.
+                constraints: BoxConstraints(
+                  minHeight: MediaQuery.sizeOf(context).height * 0.5,
+                ),
                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 12),
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -89,14 +97,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: GoogleFonts.poppins(
                         fontSize: 32,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFFE94C19),
+                        color: AppColors.brand,
                       ),
                     ),
                     Text(
                       'A cada QR code, uma nova descoberta.',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.poppins(
-                        color: Color(0xFF9E2700),
+                        color: AppColors.brandDeep,
                         fontWeight: FontWeight.w500,
                         fontSize: 20,
                       ),
@@ -112,28 +120,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: 16),
                     SizedBox(
                       width: double.infinity,
-                      child: GestureDetector(
-                        onTap: () => Navigator.pushNamed(context, connectRoute),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(vertical: 14),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [Color(0xFFB23F1A), Color(0xFFE94C19)],
-                              begin: Alignment.centerLeft,
-                              end: Alignment.centerRight,
-                            ),
-                            borderRadius: BorderRadius.circular(32),
-                          ),
-                          child: Center(
-                            child: Text(
-                              'Acessar',
-                              style: GoogleFonts.poppins(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
+                      child: AppGradientButton(
+                        label: 'Acessar',
+                        fontSize: 14,
+                        onPressed:
+                            () => Navigator.pushNamed(context, connectRoute),
                       ),
                     ),
                     SizedBox(height: 24),
@@ -151,17 +142,17 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed:
                             () => Navigator.pushNamed(context, signupRoute),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: Color(0xFFE94C19),
+                          foregroundColor: AppColors.brand,
                           padding: EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(32),
                           ),
-                          side: BorderSide(color: Color(0xFFE94C19)),
+                          side: BorderSide(color: AppColors.brand),
                         ),
                         child: Text(
                           'Cadastre-se',
                           style: GoogleFonts.poppins(
-                            color: Color(0xFFE94C19),
+                            color: AppColors.brand,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

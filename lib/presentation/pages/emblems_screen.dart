@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 import 'package:roka_moka_app/presentation/pages/emblem_artworks_screen.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_neutro.dart';
 
 class EmblemsScreen extends StatefulWidget {
-  const EmblemsScreen({Key? key}) : super(key: key);
+  const EmblemsScreen({super.key});
 
   @override
   _EmblemsScreenState createState() => _EmblemsScreenState();
@@ -83,29 +85,7 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
     return Scaffold(
       body: Column(
         children: [
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFFB23F1A), Color(0xFFE94C19)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(32),
-                bottomRight: Radius.circular(32),
-              ),
-            ),
-            padding: const EdgeInsets.only(top: 60, bottom: 20),
-            alignment: Alignment.center,
-            child: const Text(
-              'Emblemas',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
-          ),
+          const AppTabHeader(title: 'Emblemas'),
           Expanded(child: _buildBody()),
         ],
       ),
@@ -205,7 +185,7 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
                     child: const Icon(
                       Icons.emoji_events,
                       size: 40,
-                      color: Color(0xFFE94C19),
+                      color: AppColors.brand,
                     ),
                   ),
                   const SizedBox(height: 8),

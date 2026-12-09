@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:roka_moka_app/constants/auth_messages.dart';
-import 'package:roka_moka_app/constants/colors.dart';
 import 'package:roka_moka_app/domain/services/exposure_service.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
 import 'package:roka_moka_app/domain/validators/link_validator.dart';
@@ -41,7 +42,9 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
 
   String _mensagemErro(Object e) {
     final msg = e.toString();
-    if (msg.startsWith('Exception: ')) return msg.substring('Exception: '.length);
+    if (msg.startsWith('Exception: ')) {
+      return msg.substring('Exception: '.length);
+    }
     return msg;
   }
 
@@ -177,19 +180,13 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
       ),
       centerTitle: true,
       leading: IconButton(
+        tooltip: 'Voltar',
         icon: const Icon(Icons.arrow_back, color: Colors.white),
         onPressed: () => Navigator.of(context).pop(),
       ),
       flexibleSpace: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(primaryColorGradient),
-              Color(secondaryColorGradient),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          gradient: AppColors.brandGradient,
           borderRadius: const BorderRadius.only(
             bottomLeft: Radius.circular(32),
             bottomRight: Radius.circular(32),
@@ -217,7 +214,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
                 child: Text(
                   label,
                   style: TextStyle(
-                    color: Color(greySubtitleColor),
+                    color: AppColors.textSecondary,
                     fontSize: 18,
                   ),
                 ),
@@ -241,44 +238,11 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
   }
 
   Widget _buildConfirmarButton() {
-    return GestureDetector(
-      onTap: _isLoading ? null : _confirmar,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 12),
-        decoration: BoxDecoration(
-          gradient: _isLoading
-              ? null
-              : LinearGradient(
-                  colors: [
-                    Color(primaryColorGradient),
-                    Color(secondaryColorGradient),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-          color: _isLoading ? Color(greyButton) : null,
-          borderRadius: BorderRadius.circular(32),
-        ),
-        child: Center(
-          child: _isLoading
-              ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    color: Colors.white,
-                    strokeWidth: 2,
-                  ),
-                )
-              : Text(
-                  'Confirmar',
-                  style: GoogleFonts.poppins(
-                    fontSize: 15,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-        ),
-      ),
+    return AppGradientButton(
+      label: 'Confirmar',
+      fontSize: 15,
+      isLoading: _isLoading,
+      onPressed: _confirmar,
     );
   }
 }

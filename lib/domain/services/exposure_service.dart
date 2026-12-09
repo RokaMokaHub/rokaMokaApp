@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
 import 'dart:io'; // Para HttpHeaders
 import 'package:http/http.dart' as http;
@@ -47,7 +48,7 @@ class ExposureService {
         );
       }
     } catch (e) {
-      print('Erro ao criar exposição: $e');
+      debugPrint('Erro ao criar exposição: $e');
       rethrow;
     }
   }

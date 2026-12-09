@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/password_text_field.dart';
 
 import '../../domain/services/auth_service.dart';
@@ -53,11 +54,7 @@ class _EditProfileState extends State<EditProfileScreen> {
       width: double.infinity,
       height: 48,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFFB23F1A), Color(0xFFE94C19)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.circular(25),
       ),
       child: ElevatedButton(
@@ -135,20 +132,20 @@ Widget _textField(String placeholder, TextEditingController textController) {
     decoration: InputDecoration(
       contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 12),
       hintText: placeholder,
-      hintStyle: TextStyle(color: Color(0xFFABABAB)),
-      suffixIcon: Icon(Icons.edit, color: Color(0xFFABABAB), size: 18.86),
+      hintStyle: TextStyle(color: AppColors.textHint),
+      suffixIcon: Icon(Icons.edit, color: AppColors.textHint, size: 18.86),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(50),
-        borderSide: BorderSide(color: Color(0xFFABABAB), width: 2),
+        borderSide: BorderSide(color: AppColors.borderStrong, width: 2),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(50),
-        borderSide: BorderSide(color: Color(0xFFE94C19), width: 2),
+        borderSide: BorderSide(color: AppColors.brand, width: 2),
       ),
       disabledBorder: OutlineInputBorder(
         // 👈 Estilo quando desabilitado
         borderRadius: BorderRadius.circular(50),
-        borderSide: BorderSide(color: Color(0xFFABABAB), width: 2),
+        borderSide: BorderSide(color: AppColors.borderStrong, width: 2),
       ),
     ),
     style: TextStyle(height: 1.2),
@@ -163,7 +160,7 @@ Widget _buildStack() {
           Container(
             height: 100,
             decoration: BoxDecoration(
-              color: Color(0xFFB23F1A),
+              color: AppColors.brandDark,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(80),
                 bottomRight: Radius.circular(80),
@@ -179,7 +176,7 @@ Widget _buildStack() {
           height: 148,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Color(0xFFD9D9D9),
+            color: AppColors.divider,
             border: Border.all(color: Colors.white, width: 2),
             image: DecorationImage(
               image: AssetImage('lib/presentation/assets/images/user_icon.png'),
@@ -195,10 +192,11 @@ Widget _buildStack() {
 Widget _appBar(BuildContext context) {
   return Container(
     padding: EdgeInsets.only(top: 40, left: 16, right: 16),
-    decoration: BoxDecoration(color: Color(0xFFB23F1A)),
+    decoration: BoxDecoration(color: AppColors.brandDark),
     child: Row(
       children: [
         IconButton(
+          tooltip: 'Voltar',
           onPressed: () => Navigator.pop(context),
           icon: Icon(Icons.arrow_back, color: Colors.white),
           splashColor: Colors.transparent,

@@ -1,6 +1,6 @@
 // show_tela_rejeicao.dart
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 
 void showTelaRejeicao({
   required BuildContext context,
@@ -36,7 +36,10 @@ void showTelaRejeicao({
                     expands: true,
                     decoration: const InputDecoration(
                       hintText: 'Você foi rejeitado pelo motivo tal.',
-                      hintStyle: TextStyle(fontSize: 12, color: Colors.black45),
+                      hintStyle: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textHint,
+                      ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(16)),
                       ),
@@ -97,14 +100,7 @@ void showTelaRejeicao({
                         ),
                         child: Ink(
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [
-                                Color(primaryColorGradient),
-                                Color(secondaryColorGradient),
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
+                            gradient: AppColors.brandGradient,
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Container(

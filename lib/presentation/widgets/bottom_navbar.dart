@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:provider/provider.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
 
@@ -80,34 +81,36 @@ class BottomNavBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder:
-          (modalContext) => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.notifications_none),
-                title: const Text('Permissões'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  onShowPermissions();
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.image_outlined),
-                title: const Text('Exposição'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  _showExposureChoiceDialog(context);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.place_outlined),
-                title: const Text('Locais'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  onShowLocations();
-                },
-              ),
-            ],
+          (modalContext) => SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.notifications_none),
+                  title: const Text('Permissões'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    onShowPermissions();
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.image_outlined),
+                  title: const Text('Exposição'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    _showExposureChoiceDialog(context);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.place_outlined),
+                  title: const Text('Locais'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    onShowLocations();
+                  },
+                ),
+              ],
+            ),
           ),
     );
   }
@@ -119,18 +122,20 @@ class BottomNavBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder:
-          (modalContext) => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.notifications_none),
-                title: const Text('Permissões'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  onShowPermissions();
-                },
-              ),
-            ],
+          (modalContext) => SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.notifications_none),
+                  title: const Text('Permissões'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    onShowPermissions();
+                  },
+                ),
+              ],
+            ),
           ),
     );
   }
@@ -142,18 +147,20 @@ class BottomNavBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder:
-          (modalContext) => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.image_outlined),
-                title: const Text('Exposição'),
-                onTap: () {
-                  Navigator.pop(modalContext);
-                  _showExposureChoiceDialog(context);
-                },
-              ),
-            ],
+          (modalContext) => SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.image_outlined),
+                  title: const Text('Exposição'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    _showExposureChoiceDialog(context);
+                  },
+                ),
+              ],
+            ),
           ),
     );
   }
@@ -161,53 +168,54 @@ class BottomNavBar extends StatelessWidget {
   void _showExposureChoiceDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (ctx) => Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Exposição',
-                style: GoogleFonts.poppins(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Color(titleColor),
-                ),
+      builder:
+          (ctx) => Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Exposição',
+                    style: GoogleFonts.poppins(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.brand,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'O que você deseja fazer?',
+                    style: GoogleFonts.poppins(
+                      fontSize: 15,
+                      color: AppColors.textSecondary,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 28),
+                  _buildDialogButton(
+                    label: 'Inserir',
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      onShowCreateExposure();
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                  _buildDialogButton(
+                    label: 'Editar',
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      onShowEditExposure();
+                    },
+                  ),
+                  const SizedBox(height: 4),
+                ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                'O que você deseja fazer?',
-                style: GoogleFonts.poppins(
-                  fontSize: 15,
-                  color: Color(greySubtitleColor),
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 28),
-              _buildDialogButton(
-                label: 'Inserir',
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  onShowCreateExposure();
-                },
-              ),
-              const SizedBox(height: 14),
-              _buildDialogButton(
-                label: 'Editar',
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  onShowEditExposure();
-                },
-              ),
-              const SizedBox(height: 4),
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 
@@ -215,31 +223,7 @@ class BottomNavBar extends StatelessWidget {
     required String label,
     required VoidCallback onPressed,
   }) {
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(primaryColorGradient), Color(secondaryColorGradient)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(32),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: GoogleFonts.poppins(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-            ),
-          ),
-        ),
-      ),
-    );
+    return AppGradientButton(label: label, onPressed: onPressed);
   }
 
   @override
@@ -251,9 +235,9 @@ class BottomNavBar extends StatelessWidget {
     return BottomNavigationBar(
       iconSize: 20,
       currentIndex: currentIndex,
-      backgroundColor: Colors.white,
-      selectedItemColor: const Color(0xFFE94C19),
-      unselectedItemColor: const Color(0xFF555555),
+      backgroundColor: AppColors.surface,
+      selectedItemColor: AppColors.brand,
+      unselectedItemColor: AppColors.textSecondary,
       selectedLabelStyle: const TextStyle(
         fontSize: 10,
         fontWeight: FontWeight.w500,
@@ -263,18 +247,7 @@ class BottomNavBar extends StatelessWidget {
         fontWeight: FontWeight.w500,
       ),
       type: BottomNavigationBarType.fixed,
-      onTap: (index) {
-        if (isAnon && index == 5) {
-          final snackBar = SnackBarRejeitada(
-            titulo: "Usuário anônimo não pode solicitar cargo!",
-            subtitulo: "Crie uma conta para solicitar.",
-          ).buildSnackBar(context);
-          ScaffoldMessenger.of(context).showSnackBar(snackBar);
-          return;
-        }
-
-        _handleNavigation(index, context, role);
-      },
+      onTap: (index) => _handleNavigation(index, context, role),
       items:
           items.map((item) {
             final isSolicitarCargo = item['label'].toString().contains(
@@ -283,10 +256,7 @@ class BottomNavBar extends StatelessWidget {
             final isDisabled = isAnon && isSolicitarCargo;
 
             return BottomNavigationBarItem(
-              icon: _buildIcon(
-                item['icon'],
-                isDisabled ? Colors.grey : null,
-              ),
+              icon: _buildIcon(item['icon'], isDisabled ? Colors.grey : null),
               label: item['label'] as String,
             );
           }).toList(),

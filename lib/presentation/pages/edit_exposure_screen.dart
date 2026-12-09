@@ -1,12 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
+import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import '../widgets/qr_scanner_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:roka_moka_app/constants/auth_messages.dart';
-import 'package:roka_moka_app/constants/colors.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
 import 'package:roka_moka_app/domain/services/exposure_service.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
@@ -190,18 +192,19 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       }
 
       // Converte artworks em ObraEdit
-      final obras = artworks.map((a) {
-        final o = ObraEdit(
-          id: a['id'] as int,
-          imagemBase64Atual: a['image'] as String?,
-        );
-        o.artistaController.text = a['nomeArtista'] as String? ?? '';
-        o.tituloController.text = a['nome'] as String? ?? '';
-        o.descricaoController.text = a['descricao'] as String? ?? '';
-        o.linkController.text = a['link'] as String? ?? '';
-        o.qrCodeValue = a['qrCode'] as String?;
-        return o;
-      }).toList();
+      final obras =
+          artworks.map((a) {
+            final o = ObraEdit(
+              id: a['id'] as int,
+              imagemBase64Atual: a['image'] as String?,
+            );
+            o.artistaController.text = a['nomeArtista'] as String? ?? '';
+            o.tituloController.text = a['nome'] as String? ?? '';
+            o.descricaoController.text = a['descricao'] as String? ?? '';
+            o.linkController.text = a['link'] as String? ?? '';
+            o.qrCodeValue = a['qrCode'] as String?;
+            return o;
+          }).toList();
 
       setState(() {
         _locais = locations;
@@ -325,29 +328,31 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
   Future<void> _avisarEmblemaAtivo() async {
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Emblema ativo'),
-        content: const Text(
-          'Esta exposição possui um emblema ativo. Por isso, apenas a descrição e o '
-          'link das obras foram atualizados — nome, artista, QR Code e imagem não '
-          'podem mais ser alterados.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Entendi'),
+      builder:
+          (ctx) => AlertDialog(
+            title: const Text('Emblema ativo'),
+            content: const Text(
+              'Esta exposição possui um emblema ativo. Por isso, apenas a descrição e o '
+              'link das obras foram atualizados — nome, artista, QR Code e imagem não '
+              'podem mais ser alterados.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: const Text('Entendi'),
+              ),
+            ],
           ),
-        ],
-      ),
     );
   }
 
   /// Exibe o erro de salvamento. Se o servidor recusou por permissões defasadas
   /// (403 → [permissionChangedMessage]), oferece re-login em vez do snackbar.
   Future<void> _tratarErroEdicao(String titulo, Object e) async {
-    final msg = e.toString().startsWith('Exception: ')
-        ? e.toString().substring('Exception: '.length)
-        : e.toString();
+    final msg =
+        e.toString().startsWith('Exception: ')
+            ? e.toString().substring('Exception: '.length)
+            : e.toString();
     if (msg == permissionChangedMessage) {
       await promptPermissionChangedReLogin(context);
       return;
@@ -362,13 +367,14 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
   Future<void> _excluirExposicao(int exhibitionId) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (_) => const UrgentAlertDialog(
-        title: 'Excluir exposição',
-        content:
-            'Tem certeza que deseja excluir esta exposição? Esta ação não pode ser desfeita.',
-        confirmText: 'Excluir',
-        cancelText: 'Cancelar',
-      ),
+      builder:
+          (_) => const UrgentAlertDialog(
+            title: 'Excluir exposição',
+            content:
+                'Tem certeza que deseja excluir esta exposição? Esta ação não pode ser desfeita.',
+            confirmText: 'Excluir',
+            cancelText: 'Cancelar',
+          ),
     );
 
     if (confirmed != true || !mounted) return;
@@ -415,13 +421,14 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (_) => const UrgentAlertDialog(
-        title: 'Excluir obra',
-        content:
-            'Tem certeza que deseja excluir esta obra? Esta ação não pode ser desfeita.',
-        confirmText: 'Excluir',
-        cancelText: 'Cancelar',
-      ),
+      builder:
+          (_) => const UrgentAlertDialog(
+            title: 'Excluir obra',
+            content:
+                'Tem certeza que deseja excluir esta obra? Esta ação não pode ser desfeita.',
+            confirmText: 'Excluir',
+            cancelText: 'Cancelar',
+          ),
     );
 
     if (confirmed != true || !mounted) return;
@@ -464,169 +471,155 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
 
     final shouldDelete = await showDialog<bool>(
       context: context,
-      builder: (ctx) => Dialog(
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Header com gradiente
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 24),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(primaryColorGradient), Color(secondaryColorGradient)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withAlpha(51),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.emoji_events,
-                      size: 40,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'Emblema',
-                    style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      color: Colors.white70,
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                ],
-              ),
+      builder:
+          (ctx) => Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
             ),
-            // Conteúdo
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
-              child: Column(
-                children: [
-                  Text(
-                    nome,
-                    style: GoogleFonts.poppins(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(titleColor),
-                    ),
-                    textAlign: TextAlign.center,
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Header com gradiente
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 28,
+                    horizontal: 24,
                   ),
-                  if (exposicaoNome.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.collections_outlined,
-                            size: 14, color: Color(greySubtitleColor)),
-                        const SizedBox(width: 4),
-                        Flexible(
-                          child: Text(
-                            exposicaoNome,
-                            style: GoogleFonts.poppins(
-                              fontSize: 13,
-                              color: Color(greySubtitleColor),
+                  decoration: const BoxDecoration(
+                    gradient: AppColors.brandGradient,
+                  ),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 72,
+                        height: 72,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withAlpha(51),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.emoji_events,
+                          size: 40,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'Emblema',
+                        style: GoogleFonts.poppins(
+                          fontSize: 13,
+                          color: Colors.white70,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // Conteúdo
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
+                  child: Column(
+                    children: [
+                      Text(
+                        nome,
+                        style: GoogleFonts.poppins(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.brand,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      if (exposicaoNome.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.collections_outlined,
+                              size: 14,
+                              color: AppColors.textSecondary,
                             ),
-                            textAlign: TextAlign.center,
-                          ),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                exposicaoNome,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 13,
+                                  color: AppColors.textSecondary,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
-                    ),
-                  ],
-                  if (descricao.isNotEmpty) ...[
-                    const SizedBox(height: 14),
-                    const Divider(height: 1),
-                    const SizedBox(height: 14),
-                    Text(
-                      descricao,
-                      style: GoogleFonts.poppins(
-                        fontSize: 14,
-                        color: Colors.black54,
-                        height: 1.5,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                ],
-              ),
-            ),
-            // Botão excluir emblema
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
-              child: SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: () => Navigator.pop(ctx, true),
-                  icon: const Icon(Icons.delete_outline, color: Colors.red, size: 18),
-                  label: Text(
-                    'Excluir emblema',
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      color: Colors.red,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Colors.red),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(32),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
+                      if (descricao.isNotEmpty) ...[
+                        const SizedBox(height: 14),
+                        const Divider(height: 1),
+                        const SizedBox(height: 14),
+                        Text(
+                          descricao,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            color: Colors.black54,
+                            height: 1.5,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                      const SizedBox(height: 20),
+                    ],
                   ),
                 ),
-              ),
-            ),
-            // Botão fechar
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-              child: SizedBox(
-                width: double.infinity,
-                child: GestureDetector(
-                  onTap: () => Navigator.pop(ctx, false),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [
-                          Color(primaryColorGradient),
-                          Color(secondaryColorGradient),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                // Botão excluir emblema
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.pop(ctx, true),
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        color: Colors.red,
+                        size: 18,
                       ),
-                      borderRadius: BorderRadius.circular(32),
-                    ),
-                    child: Center(
-                      child: Text(
-                        'Fechar',
+                      label: Text(
+                        'Excluir emblema',
                         style: GoogleFonts.poppins(
-                          fontSize: 15,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: Colors.red,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(color: Colors.red),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(32),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
                     ),
                   ),
                 ),
-              ),
+                // Botão fechar
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: AppGradientButton(
+                      label: 'Fechar',
+                      fontSize: 15,
+                      onPressed: () => Navigator.pop(ctx, false),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
             ),
-            const SizedBox(height: 12),
-          ],
-        ),
-      ),
+          ),
     );
 
     if (shouldDelete != true || emblemId == null || !mounted) return;
@@ -634,12 +627,14 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
     // Confirmação antes de excluir
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (_) => const UrgentAlertDialog(
-        title: 'Excluir emblema',
-        content: 'Tem certeza que deseja excluir este emblema? Esta ação não pode ser desfeita.',
-        confirmText: 'Excluir',
-        cancelText: 'Cancelar',
-      ),
+      builder:
+          (_) => const UrgentAlertDialog(
+            title: 'Excluir emblema',
+            content:
+                'Tem certeza que deseja excluir este emblema? Esta ação não pode ser desfeita.',
+            confirmText: 'Excluir',
+            cancelText: 'Cancelar',
+          ),
     );
 
     if (confirmed != true || !mounted) return;
@@ -688,137 +683,117 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (sheetCtx) => StatefulBuilder(
-        builder: (ctx, setModalState) {
-          return SingleChildScrollView(
-            padding: EdgeInsets.only(
-              left: 24,
-              right: 24,
-              top: 24,
-              bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
-            ),
-            child: Form(
-              key: formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Adicionar Emblema',
-                    style: GoogleFonts.poppins(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(titleColor),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    exhibition['name'] as String? ?? '',
-                    style: TextStyle(
-                        fontSize: 13, color: Color(greySubtitleColor)),
-                  ),
-                  const SizedBox(height: 16),
-                  _buildTextField(
-                    nomeController,
-                    'Nome do emblema',
-                    true,
-                    maxLength: 30,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildTextField(
-                    descricaoController,
-                    'Descrição (opcional)',
-                    false,
-                    maxLines: 3,
-                    maxLength: 255,
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: GestureDetector(
-                      onTap: _isCreatingEmblem
-                          ? null
-                          : () async {
-                              if (!formKey.currentState!.validate()) return;
-                              setModalState(() {});
-                              setState(() => _isCreatingEmblem = true);
-                              final nav = Navigator.of(sheetCtx);
-                              final scaffold = ScaffoldMessenger.of(context);
-                              try {
-                                final emblem =
-                                    await _emblemService.createEmblem(
-                                  exhibitionId: exId,
-                                  nome: nomeController.text,
-                                  descricao: descricaoController.text,
-                                );
-                                if (!mounted) return;
-                                final emblemId = emblem['id'] as int?;
-                                if (emblemId != null) {
-                                  _saveEmblemId(exId, emblemId);
-                                }
-                                setState(() {
-                                  _emblemByExhibitionId[exId] = emblem;
-                                  _isCreatingEmblem = false;
-                                });
-                                nav.pop();
-                                scaffold.showSnackBar(
-                                  SnackBarAceita(
-                                    titulo: 'Emblema criado!',
-                                    subtitulo:
-                                        'O emblema foi cadastrado com sucesso.',
-                                  ).buildSnackBar(context),
-                                );
-                              } catch (e) {
-                                if (!mounted) return;
-                                setState(() => _isCreatingEmblem = false);
-                                nav.pop();
-                                scaffold.showSnackBar(
-                                  SnackBarRejeitada(
-                                    titulo: 'Erro ao criar emblema',
-                                    subtitulo: e.toString(),
-                                  ).buildSnackBar(context),
-                                );
-                              }
-                            },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              Color(primaryColorGradient),
-                              Color(secondaryColorGradient),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(32),
-                        ),
-                        child: Center(
-                          child: _isCreatingEmblem
-                              ? const SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                      color: Colors.white, strokeWidth: 2),
-                                )
-                              : Text(
-                                  'Criar Emblema',
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 15,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
+      builder:
+          (sheetCtx) => StatefulBuilder(
+            builder: (ctx, setModalState) {
+              return SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  left: 24,
+                  right: 24,
+                  top: 24,
+                  bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
+                ),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Adicionar Emblema',
+                        style: GoogleFonts.poppins(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.brand,
                         ),
                       ),
-                    ),
+                      const SizedBox(height: 4),
+                      Text(
+                        exhibition['name'] as String? ?? '',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _buildTextField(
+                        nomeController,
+                        'Nome do emblema',
+                        true,
+                        maxLength: 30,
+                      ),
+                      const SizedBox(height: 12),
+                      _buildTextField(
+                        descricaoController,
+                        'Descrição (opcional)',
+                        false,
+                        maxLines: 3,
+                        maxLength: 255,
+                      ),
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        width: double.infinity,
+                        child: AppGradientButton(
+                          label: 'Criar Emblema',
+                          fontSize: 15,
+                          isLoading: _isCreatingEmblem,
+                          onPressed:
+                              _isCreatingEmblem
+                                  ? null
+                                  : () async {
+                                    if (!formKey.currentState!.validate()) {
+                                      return;
+                                    }
+                                    setModalState(() {});
+                                    setState(() => _isCreatingEmblem = true);
+                                    final nav = Navigator.of(sheetCtx);
+                                    final scaffold = ScaffoldMessenger.of(
+                                      context,
+                                    );
+                                    try {
+                                      final emblem = await _emblemService
+                                          .createEmblem(
+                                            exhibitionId: exId,
+                                            nome: nomeController.text,
+                                            descricao: descricaoController.text,
+                                          );
+                                      if (!mounted) return;
+                                      final emblemId = emblem['id'] as int?;
+                                      if (emblemId != null) {
+                                        _saveEmblemId(exId, emblemId);
+                                      }
+                                      setState(() {
+                                        _emblemByExhibitionId[exId] = emblem;
+                                        _isCreatingEmblem = false;
+                                      });
+                                      nav.pop();
+                                      scaffold.showSnackBar(
+                                        SnackBarAceita(
+                                          titulo: 'Emblema criado!',
+                                          subtitulo:
+                                              'O emblema foi cadastrado com sucesso.',
+                                        ).buildSnackBar(context),
+                                      );
+                                    } catch (e) {
+                                      if (!mounted) return;
+                                      setState(() => _isCreatingEmblem = false);
+                                      nav.pop();
+                                      scaffold.showSnackBar(
+                                        SnackBarRejeitada(
+                                          titulo: 'Erro ao criar emblema',
+                                          subtitulo: e.toString(),
+                                        ).buildSnackBar(context),
+                                      );
+                                    }
+                                  },
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
+                ),
+              );
+            },
+          ),
     );
     // Não chamar dispose() aqui: o sheet ainda pode estar animando o fechamento
     // quando o await retorna, e o Flutter continuaria reconstruindo os TextFormFields
@@ -840,10 +815,14 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       toolbarHeight: 90,
       title: Text(
         _step == 0 ? 'Editar Exposição' : 'Editar Exposição',
-        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        ),
       ),
       centerTitle: true,
       leading: IconButton(
+        tooltip: 'Voltar',
         icon: const Icon(Icons.arrow_back, color: Colors.white),
         onPressed: () {
           if (_step == 1) {
@@ -855,14 +834,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       ),
       flexibleSpace: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(primaryColorGradient),
-              Color(secondaryColorGradient),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          gradient: AppColors.brandGradient,
           borderRadius: const BorderRadius.only(
             bottomLeft: Radius.circular(32),
             bottomRight: Radius.circular(32),
@@ -919,7 +891,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
                 style: GoogleFonts.poppins(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(titleColor),
+                  color: AppColors.brand,
                 ),
               ),
             ],
@@ -929,7 +901,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             itemCount: _exhibitions.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 10),
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
               final ex = _exhibitions[index];
               final exId = ex['id'] as int;
@@ -949,14 +921,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              Color(primaryColorGradient),
-                              Color(secondaryColorGradient),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
+                          gradient: AppColors.brandGradient,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(
@@ -984,7 +949,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  color: Color(greySubtitleColor),
+                                  color: AppColors.textSecondary,
                                   fontSize: 13,
                                 ),
                               ),
@@ -992,19 +957,17 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
                         ),
                       ),
                       IconButton(
-                        icon: Icon(
-                          Icons.edit_outlined,
-                          color: Color(titleColor),
-                        ),
+                        icon: Icon(Icons.edit_outlined, color: AppColors.brand),
                         tooltip: 'Editar exposição',
                         onPressed: () => _selectExhibition(ex),
                       ),
                       IconButton(
                         icon: Icon(
                           Icons.workspace_premium_outlined,
-                          color: _emblemByExhibitionId.containsKey(exId)
-                              ? const Color(0xFFE94C19)
-                              : Color(titleColor),
+                          color:
+                              _emblemByExhibitionId.containsKey(exId)
+                                  ? AppColors.brand
+                                  : AppColors.brand,
                         ),
                         tooltip: 'Gerenciar emblema',
                         onPressed: () => _gerenciarEmblema(ex),
@@ -1015,9 +978,8 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
                           color: Colors.red,
                         ),
                         tooltip: 'Excluir exposição',
-                        onPressed: _isDeleting
-                            ? null
-                            : () => _excluirExposicao(exId),
+                        onPressed:
+                            _isDeleting ? null : () => _excluirExposicao(exId),
                       ),
                     ],
                   ),
@@ -1120,14 +1082,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
             width: 4,
             height: 22,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [
-                  Color(primaryColorGradient),
-                  Color(secondaryColorGradient),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
+              gradient: AppColors.brandGradient,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -1137,7 +1092,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
             style: GoogleFonts.poppins(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: Color(titleColor),
+              color: AppColors.brand,
             ),
           ),
         ],
@@ -1153,14 +1108,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [
-                  Color(primaryColorGradient),
-                  Color(secondaryColorGradient),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              gradient: AppColors.brandGradient,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -1193,7 +1141,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
   }) {
     final OutlineInputBorder border = OutlineInputBorder(
       borderRadius: const BorderRadius.all(Radius.circular(30)),
-      borderSide: const BorderSide(color: Color(focusedBorderColor), width: 2),
+      borderSide: const BorderSide(color: AppColors.brand, width: 2),
     );
     return TextFormField(
       controller: controller,
@@ -1201,7 +1149,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       maxLength: maxLength,
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: Color(darkerGreyButton)),
+        labelStyle: TextStyle(color: AppColors.disabled),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 12,
@@ -1223,7 +1171,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
   Widget _buildDropdownLocais() {
     final OutlineInputBorder border = OutlineInputBorder(
       borderRadius: const BorderRadius.all(Radius.circular(30)),
-      borderSide: const BorderSide(color: Color(focusedBorderColor), width: 2),
+      borderSide: const BorderSide(color: AppColors.brand, width: 2),
     );
     final hasSelected = _locais.any((l) => l.id == _localSelecionadoId);
 
@@ -1232,7 +1180,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       dropdownColor: Colors.white,
       decoration: InputDecoration(
         labelText: 'Selecione o local',
-        labelStyle: TextStyle(color: Color(darkerGreyButton)),
+        labelStyle: TextStyle(color: AppColors.disabled),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 12,
@@ -1241,18 +1189,22 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
         enabledBorder: border,
         focusedBorder: border,
       ),
-      value: hasSelected ? _localSelecionadoId : null,
-      items: _locais
-          .map((l) => DropdownMenuItem(value: l.id, child: Text(l.name)))
-          .toList(),
-      onChanged: _isLoadingLocais
-          ? null
-          : (v) => setState(() => _localSelecionadoId = v),
-      hint: _isLoadingLocais
-          ? const Text('Carregando locais...')
-          : const Text('Escolha um local'),
-      validator: (v) =>
-          v == null || v.isEmpty ? 'Por favor, selecione um local' : null,
+      initialValue: hasSelected ? _localSelecionadoId : null,
+      items:
+          _locais
+              .map((l) => DropdownMenuItem(value: l.id, child: Text(l.name)))
+              .toList(),
+      onChanged:
+          _isLoadingLocais
+              ? null
+              : (v) => setState(() => _localSelecionadoId = v),
+      hint:
+          _isLoadingLocais
+              ? const Text('Carregando locais...')
+              : const Text('Escolha um local'),
+      validator:
+          (v) =>
+              v == null || v.isEmpty ? 'Por favor, selecione um local' : null,
     );
   }
 
@@ -1261,10 +1213,10 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       alignment: Alignment.centerRight,
       child: TextButton.icon(
         onPressed: _openAddLocationForm,
-        icon: Icon(Icons.add_location_alt_outlined, color: Color(titleColor)),
+        icon: Icon(Icons.add_location_alt_outlined, color: AppColors.brand),
         label: Text(
           'Adicionar local',
-          style: TextStyle(color: Color(titleColor)),
+          style: TextStyle(color: AppColors.brand),
         ),
       ),
     );
@@ -1308,7 +1260,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       children: [
         Text(
           'QR Code Vinculado',
-          style: TextStyle(color: Color(greySubtitleColor), fontSize: 16),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
         ),
         const SizedBox(height: 8),
         GestureDetector(
@@ -1318,7 +1270,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: Color(focusedBorderColor), width: 2),
+              border: Border.all(color: AppColors.brand, width: 2),
               color: Colors.white,
             ),
             child: Row(
@@ -1327,29 +1279,30 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
                   obra.qrCodeValue != null
                       ? Icons.qr_code
                       : Icons.qr_code_scanner,
-                  color: Color(
-                    obra.qrCodeValue != null ? titleColor : darkerGreyButton,
-                  ),
+                  color:
+                      obra.qrCodeValue != null
+                          ? AppColors.brand
+                          : AppColors.disabled,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     obra.qrCodeValue ?? 'Toque para escanear o QR Code',
                     style: TextStyle(
-                      color: Color(
-                        obra.qrCodeValue != null
-                            ? titleColor
-                            : darkerGreyButton,
-                      ),
+                      color:
+                          obra.qrCodeValue != null
+                              ? AppColors.brand
+                              : AppColors.disabled,
                       fontSize: 14,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 if (obra.qrCodeValue != null)
-                  GestureDetector(
-                    onTap: () => setState(() => obra.qrCodeValue = null),
-                    child: Icon(Icons.close, color: Color(darkerGreyButton)),
+                  IconButton(
+                    tooltip: 'Remover QR Code',
+                    onPressed: () => setState(() => obra.qrCodeValue = null),
+                    icon: Icon(Icons.close, color: AppColors.disabled),
                   ),
               ],
             ),
@@ -1365,7 +1318,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       children: [
         Text(
           'Imagem da obra',
-          style: TextStyle(color: Color(greySubtitleColor), fontSize: 16),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
         ),
         const SizedBox(height: 8),
         GestureDetector(
@@ -1384,7 +1337,7 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
             height: 120,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Color(focusedBorderColor), width: 2),
+              border: Border.all(color: AppColors.brand, width: 2),
               color: Colors.white,
             ),
             child: ClipRRect(
@@ -1407,14 +1360,13 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
         fit: BoxFit.cover,
       );
     }
-    if (obra.imagemBase64Atual != null && obra.imagemBase64Atual!.isNotEmpty) {
-      try {
-        final bytes = base64Decode(obra.imagemBase64Atual!);
-        return Image.memory(bytes, width: 120, height: 120, fit: BoxFit.cover);
-      } catch (_) {}
-    }
-    return Center(
-      child: Icon(Icons.attachment, color: Color(darkerGreyButton), size: 40),
+    return Base64Image(
+      obra.imagemBase64Atual,
+      width: 120,
+      height: 120,
+      fallback: Center(
+        child: Icon(Icons.attachment, color: AppColors.disabled, size: 40),
+      ),
     );
   }
 
@@ -1438,8 +1390,11 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
                 CircleAvatar(
                   radius: 28,
                   backgroundColor: Colors.orange[100],
-                  child: const Icon(Icons.emoji_events,
-                      size: 28, color: Color(0xFFE94C19)),
+                  child: const Icon(
+                    Icons.emoji_events,
+                    size: 28,
+                    color: AppColors.brand,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -1451,15 +1406,16 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w600,
                           fontSize: 15,
-                          color: Color(titleColor),
+                          color: AppColors.brand,
                         ),
                       ),
-                      if ((emblem['descricao'] as String?)?.isNotEmpty ??
-                          false)
+                      if ((emblem['descricao'] as String?)?.isNotEmpty ?? false)
                         Text(
                           emblem['descricao'] as String,
                           style: TextStyle(
-                              fontSize: 12, color: Color(greySubtitleColor)),
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -1472,14 +1428,18 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
         else
           Row(
             children: [
-              Icon(Icons.workspace_premium_outlined,
-                  color: Color(greySubtitleColor)),
+              Icon(
+                Icons.workspace_premium_outlined,
+                color: AppColors.textSecondary,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   'Nenhum emblema cadastrado. Adicione um usando o ícone  na lista de exposições.',
                   style: TextStyle(
-                      fontSize: 13, color: Color(greySubtitleColor)),
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
             ],
@@ -1494,34 +1454,28 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 12),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(primaryColorGradient),
-              Color(secondaryColorGradient),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          gradient: AppColors.brandGradient,
           borderRadius: BorderRadius.circular(32),
         ),
         child: Center(
-          child: _isSaving
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    color: Colors.white,
-                    strokeWidth: 2,
+          child:
+              _isSaving
+                  ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
+                  : Text(
+                    'Salvar alterações',
+                    style: GoogleFonts.poppins(
+                      fontSize: 15,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                )
-              : Text(
-                  'Salvar alterações',
-                  style: GoogleFonts.poppins(
-                    fontSize: 15,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
         ),
       ),
     );

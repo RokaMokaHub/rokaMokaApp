@@ -1,11 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/constants/colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 
 import '../../constants/routes.dart';
-import '../../main.dart';
 import '../widgets/snack_bar_aceita.dart';
 import '../widgets/snack_bar_rejeitada.dart';
 
@@ -68,6 +67,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         _confirmarSenhaController.text,
         widget.token.toString(),
       );
+      if (!mounted) return;
       final snackBar = SnackBarAceita(
         titulo: "Sucesso!",
         subtitulo: "Sua senha foi redefinida com sucesso!",
@@ -76,6 +76,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
       Navigator.pushNamedAndRemoveUntil(context, loginRoute, (route) => false);
     } catch (e) {
+      if (!mounted) return;
       final snackBar = SnackBarRejeitada(
         titulo: _verificaRetornoLoginInvalido(e.toString()),
         subtitulo: "Tente novamente!",
@@ -111,14 +112,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           elevation: 0,
           flexibleSpace: Container(
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color(primaryColorGradient),
-                  Color(secondaryColorGradient),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              gradient: AppColors.brandGradient,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(40),
                 bottomRight: Radius.circular(40),
@@ -186,36 +180,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               const SizedBox(height: 40),
 
               // Botão trocar senha
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Color(primaryColorGradient),
-                      Color(secondaryColorGradient),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: ElevatedButton(
-                  onPressed: _trocarSenha,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    shadowColor: Colors.transparent,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                  ),
-                  child: const Text(
-                    'Trocar senha',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
+              AppGradientButton(label: 'Trocar senha', onPressed: _trocarSenha),
             ],
           ),
         ),
@@ -238,6 +203,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       decoration: InputDecoration(
         prefixIcon: const Icon(Icons.lock_outline, color: Colors.grey),
         suffixIcon: IconButton(
+          tooltip: obscure ? 'Mostrar senha' : 'Ocultar senha',
           icon: Icon(
             obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
             color: Colors.grey,
@@ -246,7 +212,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         labelText: label,
         labelStyle: const TextStyle(
-          color: Colors.grey,
+          color: AppColors.textHint,
           fontWeight: FontWeight.w500,
           fontSize: 18,
         ),
@@ -256,7 +222,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Color(0xFFFF8734), width: 3),
+          borderSide: const BorderSide(color: AppColors.brand, width: 3),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50),
@@ -264,7 +230,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50),
-          borderSide: const BorderSide(color: Colors.redAccent, width: 3),
+          borderSide: const BorderSide(color: AppColors.error, width: 3),
         ),
       ),
     );

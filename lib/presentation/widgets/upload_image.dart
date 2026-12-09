@@ -9,10 +9,10 @@ class ImageUploadField extends StatefulWidget {
   final Function(XFile? imageFile) onImageSelected;
 
   const ImageUploadField({
-    Key? key,
+    super.key,
     required this.label,
     required this.onImageSelected,
-  }) : super(key: key);
+  });
 
   @override
   _ImageUploadFieldState createState() => _ImageUploadFieldState();
@@ -50,16 +50,17 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                GestureDetector(
-                  child: const Text("Galeria"),
+                ListTile(
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: Text("Galeria"),
                   onTap: () {
                     _pickImage(ImageSource.gallery);
                     Navigator.of(dialogContext).pop();
                   },
                 ),
-                const Padding(padding: EdgeInsets.all(8.0)),
-                GestureDetector(
-                  child: const Text("Câmera"),
+                ListTile(
+                  leading: const Icon(Icons.photo_camera_outlined),
+                  title: Text("Câmera"),
                   onTap: () {
                     _pickImage(ImageSource.camera);
                     Navigator.of(dialogContext).pop();

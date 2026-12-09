@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-import 'dart:convert';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
+import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../widgets/snack_bar_rejeitada.dart';
-import 'package:roka_moka_app/constants/colors.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
 
 /// Tela que exibe os detalhes de uma obra após leitura do QRCode
 class PostQRCodeScreen extends StatefulWidget {
   final String qrCode;
 
-  const PostQRCodeScreen({Key? key, required this.qrCode}) : super(key: key);
+  const PostQRCodeScreen({super.key, required this.qrCode});
 
   @override
   State<PostQRCodeScreen> createState() => _PostQRCodeScreenState();
@@ -42,9 +43,10 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
       );
 
       final rawDescription = (responseBody['descricao'] as String?) ?? '';
-      final description = rawDescription.length > 400
-          ? '${rawDescription.substring(0, 400)}...'
-          : rawDescription;
+      final description =
+          rawDescription.length > 400
+              ? '${rawDescription.substring(0, 400)}...'
+              : rawDescription;
 
       setState(() {
         artworkData = {
@@ -94,145 +96,129 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
 
         await showDialog<void>(
           context: context,
-          builder: (ctx) => Dialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 24),
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Color(primaryColorGradient), Color(secondaryColorGradient)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withAlpha(51),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.star,
-                          size: 40,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'Estrela coletada!',
-                        style: GoogleFonts.poppins(
-                          fontSize: 18,
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
+          builder:
+              (ctx) => Dialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
-                  child: Column(
-                    children: [
-                      if (exhibitionName != null) ...[
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.museum, size: 16, color: Color(greySubtitleColor)),
-                            const SizedBox(width: 6),
-                            Text(
-                              exhibitionName,
-                              style: GoogleFonts.poppins(
-                                fontSize: 14,
-                                color: Color(greySubtitleColor),
-                              ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 28,
+                        horizontal: 24,
+                      ),
+                      decoration: const BoxDecoration(
+                        gradient: AppColors.brandGradient,
+                      ),
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 72,
+                            height: 72,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withAlpha(51),
+                              shape: BoxShape.circle,
                             ),
-                          ],
-                        ),
-                      ],
-                      if (unlockedEmblem != null) ...[
-                        const SizedBox(height: 16),
-                        Container(
-                          width: 52,
-                          height: 52,
-                          decoration: BoxDecoration(
-                            color: Colors.amber.withAlpha(30),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.emoji_events,
-                            size: 28,
-                            color: Colors.amber,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Emblema desbloqueado!',
-                          style: GoogleFonts.poppins(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: Color(titleColor),
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          unlockedEmblem['nome'] ?? '',
-                          style: GoogleFonts.poppins(
-                            fontSize: 13,
-                            color: Color(greySubtitleColor),
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.of(ctx).pop();
-                        Navigator.of(context).pop(true);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(primaryColorGradient), Color(secondaryColorGradient)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(32),
-                        ),
-                        child: Center(
-                          child: Text(
-                            'Continuar',
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                            child: const Icon(
+                              Icons.star,
+                              size: 40,
                               color: Colors.white,
                             ),
                           ),
+                          const SizedBox(height: 10),
+                          Text(
+                            'Estrela coletada!',
+                            style: GoogleFonts.poppins(
+                              fontSize: 18,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
+                      child: Column(
+                        children: [
+                          if (exhibitionName != null) ...[
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const Icon(
+                                  Icons.museum,
+                                  size: 16,
+                                  color: AppColors.textSecondary,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  exhibitionName,
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 14,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                          if (unlockedEmblem != null) ...[
+                            const SizedBox(height: 16),
+                            Container(
+                              width: 52,
+                              height: 52,
+                              decoration: BoxDecoration(
+                                color: Colors.amber.withAlpha(30),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.emoji_events,
+                                size: 28,
+                                color: Colors.amber,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Emblema desbloqueado!',
+                              style: GoogleFonts.poppins(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.brand,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              unlockedEmblem['nome'] ?? '',
+                              style: GoogleFonts.poppins(
+                                fontSize: 13,
+                                color: AppColors.textSecondary,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: AppGradientButton(
+                          label: 'Continuar',
+                          onPressed: () {
+                            Navigator.of(ctx).pop();
+                            Navigator.of(context).pop(true);
+                          },
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
-          ),
+              ),
         );
       }
     } catch (e) {
@@ -251,9 +237,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
   Widget _buildErrorState() {
     return Column(
       children: [
-        _OrangeHeader(
-          onBackButtonPressed: () => Navigator.pop(context, false),
-        ),
+        _OrangeHeader(onBackButtonPressed: () => Navigator.pop(context, false)),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32),
@@ -263,7 +247,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                 const Icon(
                   Icons.error_outline_rounded,
                   size: 64,
-                  color: Color(0xFFE94C19),
+                  color: AppColors.brand,
                 ),
                 const SizedBox(height: 20),
                 const Text(
@@ -271,7 +255,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
-                    color: Color(primaryColorGradient),
+                    color: AppColors.brandDark,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -281,7 +265,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     height: 1.6,
-                    color: Color(greySubtitleColor),
+                    color: AppColors.textSecondary,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -298,59 +282,60 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : errorMessage != null
+      body:
+          isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : errorMessage != null
               ? _buildErrorState()
               : Column(
-                  children: [
-                    _OrangeHeader(
-                      onBackButtonPressed: () => Navigator.pop(context, false),
-                    ),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const SizedBox(height: 16),
-                            _ArtworkDetailsCard(
-                              imageUrl: artworkData!['imageUrl'],
-                              title: artworkData!['title'],
-                              author: artworkData!['author'],
+                children: [
+                  _OrangeHeader(
+                    onBackButtonPressed: () => Navigator.pop(context, false),
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(height: 16),
+                          _ArtworkDetailsCard(
+                            imageUrl: artworkData!['imageUrl'],
+                            title: artworkData!['title'],
+                            author: artworkData!['author'],
+                          ),
+                          const SizedBox(height: 24),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxHeight:
+                                  MediaQuery.of(context).size.height * 0.2,
                             ),
-                            const SizedBox(height: 24),
-                            ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxHeight:
-                                    MediaQuery.of(context).size.height * 0.2,
-                              ),
-                              child: SingleChildScrollView(
-                                child: Text(
-                                  artworkData!['description'],
-                                  textAlign: TextAlign.justify,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    height: 1.5,
-                                  ),
+                            child: SingleChildScrollView(
+                              child: Text(
+                                artworkData!['description'],
+                                textAlign: TextAlign.justify,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  height: 1.5,
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 24),
-                            _LinkSection(link: artworkData!['link'] as String),
-                            const SizedBox(height: 24),
-                            _CollectStarButton(
-                              onPressed: _onCollectStar,
-                              isCollecting: isCollecting,
-                              collected: collected,
-                            ),
-                            const SizedBox(height: 32),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(height: 24),
+                          _LinkSection(link: artworkData!['link'] as String),
+                          const SizedBox(height: 24),
+                          _CollectStarButton(
+                            onPressed: _onCollectStar,
+                            isCollecting: isCollecting,
+                            collected: collected,
+                          ),
+                          const SizedBox(height: 32),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
+              ),
     );
   }
 }
@@ -358,8 +343,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
 class _OrangeHeader extends StatelessWidget {
   final VoidCallback onBackButtonPressed;
 
-  const _OrangeHeader({Key? key, required this.onBackButtonPressed})
-    : super(key: key);
+  const _OrangeHeader({required this.onBackButtonPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -367,11 +351,7 @@ class _OrangeHeader extends StatelessWidget {
     return Container(
       height: 80 + topPadding,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(primaryColorGradient), Color(secondaryColorGradient)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppColors.brandGradient,
         borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(50),
           bottomRight: Radius.circular(50),
@@ -382,6 +362,7 @@ class _OrangeHeader extends StatelessWidget {
         child: Align(
           alignment: Alignment.topLeft,
           child: IconButton(
+            tooltip: 'Voltar',
             icon: const Icon(Icons.arrow_back, color: Colors.white, size: 30),
             onPressed: onBackButtonPressed,
           ),
@@ -397,22 +378,13 @@ class _ArtworkDetailsCard extends StatelessWidget {
   final String author;
 
   const _ArtworkDetailsCard({
-    Key? key,
     required this.imageUrl,
     required this.title,
     required this.author,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    ImageProvider imageProvider;
-    try {
-      final decodedBytes = base64Decode(imageUrl);
-      imageProvider = MemoryImage(decodedBytes);
-    } catch (e) {
-      imageProvider = const AssetImage('assets/placeholder_image.png');
-    }
-
     return Column(
       children: [
         Container(
@@ -423,7 +395,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 spreadRadius: 2,
                 blurRadius: 8,
                 offset: const Offset(0, 4),
@@ -433,18 +405,12 @@ class _ArtworkDetailsCard extends StatelessWidget {
           padding: const EdgeInsets.all(4),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: Image(
-              image: imageProvider,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Center(
-                  child: Icon(
-                    Icons.broken_image,
-                    size: 80,
-                    color: Color(greySubtitleColor),
-                  ),
-                );
-              },
+            child: Base64Image(
+              imageUrl,
+              width: 212,
+              height: 292,
+              placeholderIconSize: 80,
+              semanticLabel: title,
             ),
           ),
         ),
@@ -455,7 +421,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
           style: const TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            color: Color(titleColor),
+            color: AppColors.brand,
           ),
         ),
         const SizedBox(height: 4),
@@ -465,7 +431,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
           style: TextStyle(
             fontSize: 16,
             fontStyle: FontStyle.italic,
-            color: Color(greySubtitleColor),
+            color: AppColors.textSecondary,
           ),
         ),
       ],
@@ -476,7 +442,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
 class _LinkSection extends StatelessWidget {
   final String link;
 
-  const _LinkSection({Key? key, required this.link}) : super(key: key);
+  const _LinkSection({required this.link});
 
   @override
   Widget build(BuildContext context) {
@@ -490,7 +456,7 @@ class _LinkSection extends StatelessWidget {
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: Color(primaryColor),
+            color: AppColors.brandMuted,
           ),
         ),
         const SizedBox(height: 8),
@@ -521,39 +487,38 @@ class _CollectStarButton extends StatelessWidget {
   final bool collected;
 
   const _CollectStarButton({
-    Key? key,
     required this.onPressed,
     required this.isCollecting,
     required this.collected,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: (isCollecting || collected) ? null : onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor:
-            collected ? Colors.grey : Color(primaryColor),
+        backgroundColor: collected ? Colors.grey : AppColors.brandMuted,
         padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
-      child: isCollecting
-          ? const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(
-                color: Colors.white,
-                strokeWidth: 2,
+      child:
+          isCollecting
+              ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
+              : Text(
+                collected ? 'Coletada!' : 'Coletar Estrela',
+                style: const TextStyle(
+                  fontSize: 18,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            )
-          : Text(
-              collected ? 'Coletada!' : 'Coletar Estrela',
-              style: const TextStyle(
-                fontSize: 18,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
     );
   }
 }

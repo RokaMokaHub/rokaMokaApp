@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-
-import '../../constants/colors.dart';
 
 /// Tela de leitura de QR Code em tela cheia.
 ///
@@ -11,9 +10,9 @@ class QrScannerPage extends StatefulWidget {
   const QrScannerPage({super.key});
 
   static Future<String?> scan(BuildContext context) {
-    return Navigator.of(context).push<String>(
-      MaterialPageRoute(builder: (_) => const QrScannerPage()),
-    );
+    return Navigator.of(
+      context,
+    ).push<String>(MaterialPageRoute(builder: (_) => const QrScannerPage()));
   }
 
   @override
@@ -72,7 +71,12 @@ class _QrScannerPageState extends State<QrScannerPage> {
                 Align(
                   alignment: Alignment.topLeft,
                   child: IconButton(
-                    icon: const Icon(Icons.close, color: Colors.white, size: 30),
+                    tooltip: 'Fechar',
+                    icon: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 30,
+                    ),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ),
@@ -93,6 +97,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                           return const SizedBox(width: 48);
                         }
                         return IconButton(
+                          tooltip: 'Lanterna',
                           icon: Icon(
                             torch == TorchState.on
                                 ? Icons.flash_on
@@ -105,6 +110,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                       },
                     ),
                     IconButton(
+                      tooltip: 'Trocar câmera',
                       icon: const Icon(
                         Icons.cameraswitch,
                         color: Colors.white,
@@ -162,7 +168,7 @@ class _ScanOverlayPainter extends CustomPainter {
     canvas.drawRRect(
       window,
       Paint()
-        ..color = const Color(secondaryColorGradient)
+        ..color = AppColors.brand
         ..style = PaintingStyle.stroke
         ..strokeWidth = 4,
     );
@@ -180,9 +186,10 @@ class _ScannerError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final message = error.errorCode == MobileScannerErrorCode.permissionDenied
-        ? 'Permissão da câmera negada. Habilite nas configurações do aparelho.'
-        : 'Não foi possível iniciar a câmera.';
+    final message =
+        error.errorCode == MobileScannerErrorCode.permissionDenied
+            ? 'Permissão da câmera negada. Habilite nas configurações do aparelho.'
+            : 'Não foi possível iniciar a câmera.';
     return ColoredBox(
       color: Colors.black,
       child: Center(

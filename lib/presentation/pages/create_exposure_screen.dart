@@ -1,9 +1,10 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../widgets/qr_scanner_page.dart';
-import 'package:roka_moka_app/constants/colors.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/domain/validators/link_validator.dart';
 import 'package:roka_moka_app/presentation/pages/location_form_screen.dart';
@@ -99,19 +100,13 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
       ),
       centerTitle: true,
       leading: IconButton(
+        tooltip: 'Voltar',
         icon: const Icon(Icons.arrow_back, color: Colors.white),
         onPressed: widget.onBack,
       ),
       flexibleSpace: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(primaryColorGradient),
-              Color(secondaryColorGradient),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          gradient: AppColors.brandGradient,
           borderRadius: const BorderRadius.only(
             bottomLeft: Radius.circular(32),
             bottomRight: Radius.circular(32),
@@ -136,14 +131,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
             width: 4,
             height: 22,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [
-                  Color(primaryColorGradient),
-                  Color(secondaryColorGradient),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
+              gradient: AppColors.brandGradient,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -153,7 +141,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
             style: GoogleFonts.poppins(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: Color(titleColor),
+              color: AppColors.brand,
             ),
           ),
         ],
@@ -167,14 +155,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [
-                Color(primaryColorGradient),
-                Color(secondaryColorGradient),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
@@ -202,10 +183,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
 
     final OutlineInputBorder roundedInputBorder = OutlineInputBorder(
       borderRadius: BorderRadius.all(Radius.circular(borderRadiusValue)),
-      borderSide: const BorderSide(
-        color: Color(focusedBorderColor),
-        width: 2.0,
-      ),
+      borderSide: const BorderSide(color: AppColors.brand, width: 2.0),
     );
 
     return TextFormField(
@@ -214,7 +192,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
       maxLength: maxLength,
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: Color(darkerGreyButton)),
+        labelStyle: TextStyle(color: AppColors.disabled),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 20.0,
           vertical: 12.0,
@@ -237,10 +215,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
     final double borderRadiusValue = 30.0;
     final OutlineInputBorder roundedInputBorder = OutlineInputBorder(
       borderRadius: BorderRadius.all(Radius.circular(borderRadiusValue)),
-      borderSide: const BorderSide(
-        color: Color(focusedBorderColor),
-        width: 2.0,
-      ),
+      borderSide: const BorderSide(color: AppColors.brand, width: 2.0),
     );
 
     final hasSelectedLocation = _locais.any(
@@ -252,7 +227,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
       dropdownColor: Colors.white,
       decoration: InputDecoration(
         labelText: 'Selecione o local',
-        labelStyle: TextStyle(color: Color(darkerGreyButton)),
+        labelStyle: TextStyle(color: AppColors.disabled),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 20.0,
           vertical: 12.0,
@@ -292,10 +267,10 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
       alignment: Alignment.centerRight,
       child: TextButton.icon(
         onPressed: _openAddLocationForm,
-        icon: Icon(Icons.add_location_alt_outlined, color: Color(titleColor)),
+        icon: Icon(Icons.add_location_alt_outlined, color: AppColors.brand),
         label: Text(
           'Adicionar local',
-          style: TextStyle(color: Color(titleColor)),
+          style: TextStyle(color: AppColors.brand),
         ),
       ),
     );
@@ -325,10 +300,10 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
           alignment: Alignment.centerRight,
           child: TextButton.icon(
             onPressed: () => setState(() => _obras.add(Obra())),
-            icon: Icon(Icons.add, color: Color(titleColor)),
+            icon: Icon(Icons.add, color: AppColors.brand),
             label: Text(
               'Adicionar obra',
-              style: TextStyle(color: Color(titleColor)),
+              style: TextStyle(color: AppColors.brand),
             ),
           ),
         ),
@@ -378,10 +353,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
             children: [
               Text(
                 'Imagem da obra',
-                style: TextStyle(
-                  color: Color(greySubtitleColor),
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
               ),
               const SizedBox(height: 8),
               GestureDetector(
@@ -402,10 +374,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
                   height: 120,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16.0),
-                    border: Border.all(
-                      color: Color(focusedBorderColor),
-                      width: 2.0,
-                    ),
+                    border: Border.all(color: AppColors.brand, width: 2.0),
                     color: Colors.white,
                   ),
                   child: Stack(
@@ -424,7 +393,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
                       else
                         Icon(
                           Icons.attachment,
-                          color: Color(darkerGreyButton),
+                          color: AppColors.disabled,
                           size: 40,
                         ),
                     ],
@@ -439,32 +408,10 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
   }
 
   Widget _buildSalvarButton() {
-    return GestureDetector(
-      onTap: _salvarExposicao,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 12),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(primaryColorGradient),
-              Color(secondaryColorGradient),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(32),
-        ),
-        child: Center(
-          child: Text(
-            'Salvar exposição',
-            style: GoogleFonts.poppins(
-              fontSize: 15,
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ),
+    return AppGradientButton(
+      label: 'Salvar exposição',
+      fontSize: 15,
+      onPressed: _salvarExposicao,
     );
   }
 
@@ -474,7 +421,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
       children: [
         Text(
           'QR Code Vinculado',
-          style: TextStyle(color: Color(greySubtitleColor), fontSize: 16),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
         ),
         const SizedBox(height: 8),
         GestureDetector(
@@ -484,7 +431,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: Color(focusedBorderColor), width: 2.0),
+              border: Border.all(color: AppColors.brand, width: 2.0),
               color: Colors.white,
             ),
             child: Row(
@@ -493,29 +440,30 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
                   obra.qrCodeValue != null
                       ? Icons.qr_code
                       : Icons.qr_code_scanner,
-                  color: Color(
-                    obra.qrCodeValue != null ? titleColor : darkerGreyButton,
-                  ),
+                  color:
+                      obra.qrCodeValue != null
+                          ? AppColors.brand
+                          : AppColors.disabled,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     obra.qrCodeValue ?? 'Toque para escanear o QR Code',
                     style: TextStyle(
-                      color: Color(
-                        obra.qrCodeValue != null
-                            ? titleColor
-                            : darkerGreyButton,
-                      ),
+                      color:
+                          obra.qrCodeValue != null
+                              ? AppColors.brand
+                              : AppColors.disabled,
                       fontSize: 14,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 if (obra.qrCodeValue != null)
-                  GestureDetector(
-                    onTap: () => setState(() => obra.qrCodeValue = null),
-                    child: Icon(Icons.close, color: Color(darkerGreyButton)),
+                  IconButton(
+                    tooltip: 'Remover QR Code',
+                    onPressed: () => setState(() => obra.qrCodeValue = null),
+                    icon: Icon(Icons.close, color: AppColors.disabled),
                   ),
               ],
             ),
@@ -545,21 +493,21 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
       return;
     }
 
-    final locationName = _locais
-        .firstWhere((l) => l.id == _localSelecionadoId)
-        .name;
+    final locationName =
+        _locais.firstWhere((l) => l.id == _localSelecionadoId).name;
 
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => ReviewExposureScreen(
-          exhibitionName: _nomeExposicaoController.text,
-          locationName: locationName,
-          artworksCount: _obras.length,
-          description: _descricaoExposicaoController.text,
-          locationId: int.parse(_localSelecionadoId!),
-          obras: _obras,
-          onBack: widget.onConfirmed ?? widget.onBack,
-        ),
+        builder:
+            (_) => ReviewExposureScreen(
+              exhibitionName: _nomeExposicaoController.text,
+              locationName: locationName,
+              artworksCount: _obras.length,
+              description: _descricaoExposicaoController.text,
+              locationId: int.parse(_localSelecionadoId!),
+              obras: _obras,
+              onBack: widget.onConfirmed ?? widget.onBack,
+            ),
       ),
     );
   }

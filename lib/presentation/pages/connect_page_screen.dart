@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:roka_moka_app/constants/colors.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/login_service.dart';
 import 'package:roka_moka_app/presentation/controllers/home_controller.dart';
@@ -13,13 +14,15 @@ import '../widgets/snack_bar_rejeitada.dart';
 import '../widgets/urgent_alert_dialog.dart';
 
 class ConnectScreen extends StatefulWidget {
+  const ConnectScreen({super.key});
+
   @override
   _ConnectPageState createState() => _ConnectPageState();
 }
 
 class _ConnectPageState extends State<ConnectScreen> {
   // Controle do estado da senha visível
-  bool _obscureText = true;
+  final bool _obscureText = true;
 
   // Controladores dos campos de texto
   final TextEditingController _usernameController = TextEditingController();
@@ -35,6 +38,7 @@ class _ConnectPageState extends State<ConnectScreen> {
 
   // Variável para indicar se o formulário foi submetido (Para começar a exibir os erros)
   bool _submitted = false;
+  bool _isLoggingIn = false;
 
   // Instância do LoginService
   final LoginService _loginService = LoginService();
@@ -89,7 +93,9 @@ class _ConnectPageState extends State<ConnectScreen> {
 
   // Função de Login utilizando o LoginService
   Future<void> _login() async {
+    if (_isLoggingIn) return;
     if (_isUsernameValid && _isPasswordValid) {
+      setState(() => _isLoggingIn = true);
       try {
         await _loginService.login(
           _usernameController.text.trim(),
@@ -98,6 +104,7 @@ class _ConnectPageState extends State<ConnectScreen> {
 
         // Buscar a role real do usuário após login
         final userInfo = await _userService.getUserInfo();
+        if (!mounted) return;
         final roleFromAPI = userInfo['body']['role'];
         final roleEnum = _convertRoleStringToEnum(roleFromAPI);
 
@@ -116,11 +123,14 @@ class _ConnectPageState extends State<ConnectScreen> {
           (route) => false,
         );
       } catch (error) {
+        if (!mounted) return;
         final snackBar = SnackBarRejeitada(
           titulo: _verificaRetornoLoginInvalido(error.toString()),
           subtitulo: "Tente novamente!",
         ).buildSnackBar(context);
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      } finally {
+        if (mounted) setState(() => _isLoggingIn = false);
       }
     }
   }
@@ -150,8 +160,11 @@ class _ConnectPageState extends State<ConnectScreen> {
 
     if (shouldProceed != true) return; // Se não confirmou, cancela o login
 
+    if (_isLoggingIn) return;
+    setState(() => _isLoggingIn = true);
     try {
       await _userService.createAnonymousUser(_usernameController.text.trim());
+      if (!mounted) return;
       final snackBar = SnackBarAceita(
         titulo: "Login realizado com sucesso!",
         subtitulo: "Bem-vindo(a) ao Roka Moka!",
@@ -165,11 +178,14 @@ class _ConnectPageState extends State<ConnectScreen> {
         (route) => false,
       );
     } catch (error) {
+      if (!mounted) return;
       final snackBar = SnackBarRejeitada(
         titulo: _verificaRetornoLoginInvalido(error.toString()),
         subtitulo: "Tente novamente!",
       ).buildSnackBar(context);
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    } finally {
+      if (mounted) setState(() => _isLoggingIn = false);
     }
   }
 
@@ -245,6 +261,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: IconButton(
+                              tooltip: 'Voltar',
                               icon: Icon(
                                 Icons.arrow_back,
                                 color: Colors.white,
@@ -288,14 +305,14 @@ class _ConnectPageState extends State<ConnectScreen> {
                                           style: GoogleFonts.poppins(
                                             fontSize: 32,
                                             fontWeight: FontWeight.w600,
-                                            color: Color(titleColor),
+                                            color: AppColors.brand,
                                           ),
                                         ),
                                         // Subtítulo "Conecte-se na sua conta"
                                         Text(
                                           'Conecte-se na sua conta',
                                           style: GoogleFonts.poppins(
-                                            color: Color(greySubtitleColor),
+                                            color: AppColors.textSecondary,
                                             fontWeight: FontWeight.w500,
                                             fontSize: 20,
                                           ),
@@ -304,6 +321,10 @@ class _ConnectPageState extends State<ConnectScreen> {
                                         // Campo de texto para o username
                                         TextField(
                                           controller: _usernameController,
+                                          textInputAction: TextInputAction.next,
+                                          autofillHints: const [
+                                            AutofillHints.username,
+                                          ],
                                           onChanged: (value) {
                                             if (_submitted) {
                                               _validateUsername();
@@ -318,7 +339,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                             labelStyle: GoogleFonts.poppins(
                                               fontSize: 15,
                                               fontWeight: FontWeight.w500,
-                                              color: Color(borderColor),
+                                              color: AppColors.textHint,
                                             ),
                                             prefixIcon: Padding(
                                               padding: EdgeInsets.only(
@@ -330,8 +351,8 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                 Icons.person_outline,
                                                 color:
                                                     _usernameErrorText == null
-                                                        ? Color(0xFFE94C19)
-                                                        : Color(0xFF960000),
+                                                        ? AppColors.brand
+                                                        : AppColors.error,
                                               ),
                                             ),
                                             errorText:
@@ -345,6 +366,13 @@ class _ConnectPageState extends State<ConnectScreen> {
                                         TextField(
                                           controller: _passwordController,
                                           obscureText: _obscureText,
+                                          keyboardType:
+                                              TextInputType.visiblePassword,
+                                          textInputAction: TextInputAction.done,
+                                          autofillHints: const [
+                                            AutofillHints.password,
+                                          ],
+                                          onSubmitted: (_) => _validateFields(),
                                           onChanged: (value) {
                                             if (_submitted) {
                                               _validatePassword();
@@ -359,7 +387,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                             labelStyle: GoogleFonts.poppins(
                                               fontSize: 15,
                                               fontWeight: FontWeight.w500,
-                                              color: Color(borderColor),
+                                              color: AppColors.textHint,
                                             ),
                                             prefixIcon: Padding(
                                               padding: EdgeInsets.only(
@@ -371,8 +399,8 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                 Icons.lock_rounded,
                                                 color:
                                                     _passwordErrorText == null
-                                                        ? Color(0xFFE94C19)
-                                                        : Color(0xFF960000),
+                                                        ? AppColors.brand
+                                                        : AppColors.error,
                                               ),
                                             ),
                                             errorText:
@@ -381,58 +409,36 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                     : null,
                                           ),
                                         ),
-                                        SizedBox(height: 15),
-                                        GestureDetector(
-                                          onTap:
-                                              () => Navigator.pushNamed(
-                                                context,
-                                                sendEmailForgotPasswordRoute,
-                                              ),
-                                          child: Container(
-                                            child: Align(
-                                              alignment:
-                                                  AlignmentGeometry.topRight,
-                                              child: Text(
-                                                'Esqueceu a senha?',
-                                                style: GoogleFonts.poppins(
-                                                  fontSize: 16,
-                                                  color: Colors.black54,
-                                                  fontWeight: FontWeight.w600,
+                                        SizedBox(height: 4),
+                                        Align(
+                                          alignment: Alignment.centerRight,
+                                          child: TextButton(
+                                            onPressed:
+                                                () => Navigator.pushNamed(
+                                                  context,
+                                                  sendEmailForgotPasswordRoute,
                                                 ),
+                                            style: TextButton.styleFrom(
+                                              foregroundColor: Colors.black54,
+                                              padding: EdgeInsets.zero,
+                                            ),
+                                            child: Text(
+                                              'Esqueceu a senha?',
+                                              style: GoogleFonts.poppins(
+                                                fontSize: 16,
+                                                color: Colors.black54,
+                                                fontWeight: FontWeight.w600,
                                               ),
                                             ),
                                           ),
                                         ),
                                         SizedBox(height: 24),
                                         // Botão "Entrar"
-                                        GestureDetector(
-                                          onTap: _validateFields,
-                                          child: Container(
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: 120,
-                                              vertical: 14,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              gradient: LinearGradient(
-                                                colors: [
-                                                  Color(primaryColorGradient),
-                                                  Color(secondaryColorGradient),
-                                                ],
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(32),
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                'Entrar',
-                                                style: GoogleFonts.poppins(
-                                                  fontSize: 15,
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
+                                        AppGradientButton(
+                                          label: 'Entrar',
+                                          fontSize: 15,
+                                          isLoading: _isLoggingIn,
+                                          onPressed: _validateFields,
                                         ),
                                         SizedBox(height: 24),
                                         Align(
@@ -452,50 +458,30 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                   children: [
                                                     Text(
                                                       'Ou',
-                                                      style:
-                                                          GoogleFonts.poppins(
-                                                            fontSize: 20,
-                                                            fontWeight:
-                                                                FontWeight.w400,
-                                                            color: Color(
-                                                              greySubtitleColor,
-                                                            ),
-                                                          ),
+                                                      style: GoogleFonts.poppins(
+                                                        fontSize: 20,
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        color:
+                                                            AppColors
+                                                                .textSecondary,
+                                                      ),
                                                     ),
                                                     SizedBox(height: 20),
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        _loginAnonimo();
-                                                      },
-                                                      child: Container(
-                                                        padding:
-                                                            EdgeInsets.symmetric(
-                                                              horizontal: 60,
-                                                              vertical: 16,
-                                                            ),
-                                                        decoration: BoxDecoration(
-                                                          color: Colors.grey,
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                32,
-                                                              ),
-                                                        ),
-                                                        child: Center(
-                                                          child: Text(
-                                                            'Entrar de forma anônima',
-                                                            style:
-                                                                GoogleFonts.poppins(
-                                                                  fontSize: 15,
-                                                                  color:
-                                                                      Colors
-                                                                          .white,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                ),
+                                                    AppGradientButton(
+                                                      label:
+                                                          'Entrar de forma anônima',
+                                                      fontSize: 15,
+                                                      color: Colors.grey,
+                                                      padding:
+                                                          const EdgeInsets.symmetric(
+                                                            horizontal: 24,
+                                                            vertical: 16,
                                                           ),
-                                                        ),
-                                                      ),
+                                                      onPressed:
+                                                          _isLoggingIn
+                                                              ? null
+                                                              : _loginAnonimo,
                                                     ),
                                                   ],
                                                 ),
