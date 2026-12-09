@@ -147,43 +147,52 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
             final String exposicao =
                 exhibition is Map ? (exhibition['name'] as String? ?? '') : '';
 
-            return GestureDetector(
-              onTap: () => _openEmblemArtworks(emblema),
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: 40,
-                    backgroundColor: Colors.orange[100],
-                    child: const Icon(
-                      Icons.emoji_events,
-                      size: 40,
-                      color: AppColors.brand,
+            return Semantics(
+              button: true,
+              label:
+                  exposicao.isNotEmpty
+                      ? 'Emblema $nome, exposição $exposicao'
+                      : 'Emblema $nome',
+              excludeSemantics: true,
+              child: InkWell(
+                onTap: () => _openEmblemArtworks(emblema),
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                child: Column(
+                  children: [
+                    CircleAvatar(
+                      radius: 40,
+                      backgroundColor: Colors.orange[100],
+                      child: const Icon(
+                        Icons.emoji_events,
+                        size: 40,
+                        color: AppColors.brand,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    nome,
-                    style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                  ),
-                  if (exposicao.isNotEmpty)
+                    const SizedBox(height: AppSpacing.xs),
                     Text(
-                      exposicao,
+                      nome,
                       style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: Colors.black54,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black87,
                       ),
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       maxLines: 1,
                     ),
-                ],
+                    if (exposicao.isNotEmpty)
+                      Text(
+                        exposicao,
+                        style: GoogleFonts.poppins(
+                          fontSize: 12,
+                          color: Colors.black54,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                      ),
+                  ],
+                ),
               ),
             );
           },

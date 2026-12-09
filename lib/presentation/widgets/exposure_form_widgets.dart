@@ -239,40 +239,49 @@ class QrCodeField extends StatelessWidget {
           button: true,
           label: hasValue ? 'QR Code $value' : 'Escanear QR Code',
           excludeSemantics: !hasValue,
-          child: GestureDetector(
-            onTap: onScan,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(_fieldRadius),
-                border: Border.all(
-                  color: AppColors.brand,
-                  width: _fieldBorderWidth,
-                ),
-                color: Colors.white,
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(_fieldRadius),
+              border: Border.all(
+                color: AppColors.brand,
+                width: _fieldBorderWidth,
               ),
-              child: Row(
-                children: [
-                  Icon(
-                    hasValue ? Icons.qr_code : Icons.qr_code_scanner,
-                    color: color,
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      value ?? 'Toque para escanear o QR Code',
-                      style: TextStyle(color: color, fontSize: 14),
-                      overflow: TextOverflow.ellipsis,
+              color: Colors.white,
+            ),
+            child: InkWell(
+              onTap: onScan,
+              borderRadius: BorderRadius.circular(_fieldRadius),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 14,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      hasValue ? Icons.qr_code : Icons.qr_code_scanner,
+                      color: color,
                     ),
-                  ),
-                  if (hasValue)
-                    IconButton(
-                      tooltip: 'Remover QR Code',
-                      onPressed: onClear,
-                      icon: const Icon(Icons.close, color: AppColors.disabled),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        value ?? 'Toque para escanear o QR Code',
+                        style: TextStyle(color: color, fontSize: 14),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                ],
+                    if (hasValue)
+                      IconButton(
+                        tooltip: 'Remover QR Code',
+                        onPressed: onClear,
+                        icon: const Icon(
+                          Icons.close,
+                          color: AppColors.disabled,
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -324,19 +333,20 @@ class ArtworkImagePicker extends StatelessWidget {
           button: true,
           label:
               file != null ? 'Remover imagem selecionada' : 'Escolher imagem',
-          child: GestureDetector(
-            onTap: _onTap,
-            child: Container(
-              width: _size,
-              height: _size,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                border: Border.all(
-                  color: AppColors.brand,
-                  width: _fieldBorderWidth,
-                ),
-                color: Colors.white,
+          child: Ink(
+            width: _size,
+            height: _size,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              border: Border.all(
+                color: AppColors.brand,
+                width: _fieldBorderWidth,
               ),
+              color: Colors.white,
+            ),
+            child: InkWell(
+              onTap: _onTap,
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(14),
                 child:

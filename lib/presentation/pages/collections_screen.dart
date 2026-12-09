@@ -204,8 +204,8 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                       const SizedBox(width: AppSpacing.xs),
                       Semantics(
                         button: true,
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                           onTap: () async {
                             final novoProgresso = await Navigator.pushNamed(
                               context,
@@ -232,7 +232,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                             ),
                             child: Center(
                               widthFactor: 1,
-                              child: Container(
+                              child: Ink(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: AppSpacing.md,
                                   vertical: AppSpacing.xs,

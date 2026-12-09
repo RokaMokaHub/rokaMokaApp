@@ -106,52 +106,69 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
   }) {
     bool isSelected = selectedCargo == cargo;
 
-    return GestureDetector(
-      onTap:
-          (solicitacaoFeita || carregandoPermissao)
-              ? null
-              : () => setState(() => selectedCargo = cargo),
+    final enabled = !(solicitacaoFeita || carregandoPermissao);
+
+    return Semantics(
+      button: true,
+      inMutuallyExclusiveGroup: true,
+      selected: isSelected,
+      enabled: enabled,
       child: Opacity(
         opacity: carregandoPermissao ? 0.6 : 1,
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          padding: const EdgeInsets.all(AppSpacing.md),
-          decoration: BoxDecoration(
-            color: Colors.grey.shade300,
-            border: Border.all(
-              color: isSelected ? AppColors.brand : Colors.grey.shade500,
-              width: isSelected ? 3 : 2,
-            ),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            children: [
-              Icon(icon, color: Colors.black54, size: 48),
-              const SizedBox(width: AppSpacing.lg),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      cargo,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                        color: Colors.grey.shade600,
+        // Material próprio: o Ink pinta dentro do Opacity.
+        child: Material(
+          type: MaterialType.transparency,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: Ink(
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                border: Border.all(
+                  color: isSelected ? AppColors.brand : Colors.grey.shade500,
+                  width: isSelected ? 3 : 2,
+                ),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: InkWell(
+                onTap:
+                    enabled
+                        ? () => setState(() => selectedCargo = cargo)
+                        : null,
+                borderRadius: BorderRadius.circular(20),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Row(
+                    children: [
+                      Icon(icon, color: Colors.black54, size: 48),
+                      const SizedBox(width: AppSpacing.lg),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              cargo,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                                color: Colors.grey.shade600,
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.xxs),
+                            Text(
+                              descricao,
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey.shade600,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.xxs),
-                    Text(
-                      descricao,
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
