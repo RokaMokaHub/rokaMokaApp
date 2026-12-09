@@ -262,60 +262,62 @@ class _CreateEmblemSheetState extends State<_CreateEmblemSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
+    // O padding do teclado fica fora da rolagem: a área visível termina
+    // acima do teclado e o botão pode ser alcançado rolando.
+    return Padding(
       padding: EdgeInsets.only(
-        left: 24,
-        right: 24,
-        top: 24,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+        bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: Form(
-        key: _formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Adicionar Emblema',
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.brandText,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Adicionar Emblema',
+                style: GoogleFonts.poppins(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.brandText,
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.xxs),
-            Text(
-              widget.exhibitionName,
-              style: const TextStyle(
-                fontSize: 13,
-                color: AppColors.textSecondary,
+              const SizedBox(height: AppSpacing.xxs),
+              Text(
+                widget.exhibitionName,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.textSecondary,
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            ExposureTextField(
-              controller: _nomeController,
-              label: 'Nome do emblema',
-              required: true,
-              maxLength: 30,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            ExposureTextField(
-              controller: _descricaoController,
-              label: 'Descrição (opcional)',
-              maxLines: 3,
-              maxLength: 255,
-            ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              child: AppGradientButton(
-                label: 'Criar Emblema',
-                fontSize: 15,
-                isLoading: _isCreating,
-                onPressed: _isCreating ? null : _create,
+              const SizedBox(height: AppSpacing.md),
+              ExposureTextField(
+                controller: _nomeController,
+                label: 'Nome do emblema',
+                required: true,
+                maxLength: 30,
               ),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.sm),
+              ExposureTextField(
+                controller: _descricaoController,
+                label: 'Descrição (opcional)',
+                maxLines: 3,
+                maxLength: 255,
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                child: AppGradientButton(
+                  label: 'Criar Emblema',
+                  fontSize: 15,
+                  isLoading: _isCreating,
+                  onPressed: _isCreating ? null : _create,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
