@@ -1,4 +1,3 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -6,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
 

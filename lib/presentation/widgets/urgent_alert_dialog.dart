@@ -1,9 +1,9 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/core/theme/app_spacing.dart';
-import 'package:roka_moka_app/core/theme/app_colors.dart';
-import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 
 class UrgentAlertDialog extends StatelessWidget {
   final String title;

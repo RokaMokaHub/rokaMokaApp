@@ -1,9 +1,11 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
-import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
+
 import 'snack_bar_rejeitada.dart';
 
 class QrCodeUploadField extends StatefulWidget {

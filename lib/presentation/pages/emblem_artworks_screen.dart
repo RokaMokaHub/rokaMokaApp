@@ -1,12 +1,12 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/core/theme/app_spacing.dart';
-import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
-import 'package:roka_moka_app/core/theme/app_colors.dart';
-import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/emblem_service.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
+import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Tela somente-leitura que lista todas as obras de uma exposição cujo emblema
 /// já foi conquistado pelo usuário. O acesso é garantido pelo backend

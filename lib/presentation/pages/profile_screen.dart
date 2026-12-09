@@ -1,12 +1,12 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
-import 'package:roka_moka_app/core/theme/app_spacing.dart';
-import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:roka_moka_app/constants/routes.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
-import 'package:package_info_plus/package_info_plus.dart';
+import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
 
 import '../widgets/urgent_alert_dialog.dart';
 

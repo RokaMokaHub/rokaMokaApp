@@ -1,8 +1,8 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/core/theme/app_spacing.dart';
-import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 
 /// Tela de leitura de QR Code em tela cheia.
 ///

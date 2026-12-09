@@ -1,6 +1,6 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
-import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 
 class ExplorerScreen extends StatelessWidget {
   const ExplorerScreen({super.key});

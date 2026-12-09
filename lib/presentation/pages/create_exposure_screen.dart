@@ -1,18 +1,19 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/presentation/widgets/form_validation.dart';
-import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
-import 'package:roka_moka_app/core/theme/app_spacing.dart';
-import 'package:roka_moka_app/core/theme/app_colors.dart';
-import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:image_picker/image_picker.dart';
-import '../widgets/qr_scanner_page.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/domain/validators/link_validator.dart';
 import 'package:roka_moka_app/presentation/pages/location_form_screen.dart';
 import 'package:roka_moka_app/presentation/pages/review_exposure_screen.dart';
-import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/presentation/widgets/exposure_form_widgets.dart';
+import 'package:roka_moka_app/presentation/widgets/form_validation.dart';
+import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
+
+import '../widgets/qr_scanner_page.dart';
 
 // Classe principal da tela de criação de exposição
 class CreateExposureScreen extends StatefulWidget {

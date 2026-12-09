@@ -1,8 +1,9 @@
-import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
-import 'package:flutter/services.dart';
+
 import '../widgets/qr_scanner_page.dart';
 import '../widgets/snack_bar_rejeitada.dart';
 import 'post_qr_code_screen.dart';

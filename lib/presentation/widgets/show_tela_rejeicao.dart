@@ -1,8 +1,8 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
 // show_tela_rejeicao.dart
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 
 void showTelaRejeicao({
   required BuildContext context,

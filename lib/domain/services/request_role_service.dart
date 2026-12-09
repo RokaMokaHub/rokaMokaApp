@@ -1,8 +1,9 @@
 import 'dart:convert';
 
+import 'package:http/http.dart' as http;
+
 import '../../constants/webservice.dart';
 import 'auth_service.dart';
-import 'package:http/http.dart' as http;
 
 //Classe utilizada para solicitar acesso como pesquisador ou curador ou verificar status
 class RequestRoleService {

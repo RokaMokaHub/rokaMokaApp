@@ -1,13 +1,13 @@
-import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/core/theme/app_spacing.dart';
-import 'package:roka_moka_app/core/theme/app_colors.dart';
-import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/login_service.dart';
 import 'package:roka_moka_app/presentation/controllers/home_controller.dart';
+import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 
 import '../../constants/routes.dart';
 import '../../domain/services/user_service.dart';

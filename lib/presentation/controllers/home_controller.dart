@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:roka_moka_app/presentation/pages/permission_screen.dart';
-import 'package:roka_moka_app/presentation/pages/profile_screen.dart';
 import 'package:roka_moka_app/presentation/pages/collections_screen.dart';
-import 'package:roka_moka_app/presentation/pages/emblems_screen.dart';
 import 'package:roka_moka_app/presentation/pages/create_exposure_screen.dart';
 import 'package:roka_moka_app/presentation/pages/edit_exposure_screen.dart';
+import 'package:roka_moka_app/presentation/pages/emblems_screen.dart';
 import 'package:roka_moka_app/presentation/pages/locations_screen.dart';
+import 'package:roka_moka_app/presentation/pages/permission_screen.dart';
+import 'package:roka_moka_app/presentation/pages/profile_screen.dart';
 import 'package:roka_moka_app/presentation/pages/qr_code_screen.dart';
 import 'package:roka_moka_app/presentation/widgets/bottom_navbar.dart';
 
