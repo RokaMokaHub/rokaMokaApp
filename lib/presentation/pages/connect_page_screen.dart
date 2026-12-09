@@ -23,7 +23,7 @@ class ConnectScreen extends StatefulWidget {
 
 class _ConnectPageState extends State<ConnectScreen> {
   // Controle do estado da senha visível
-  final bool _obscureText = true;
+  bool _obscureText = true;
 
   // Controladores dos campos de texto
   final TextEditingController _usernameController = TextEditingController();
@@ -441,6 +441,25 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                 _loginFieldBorder(
                                                   AppColors.error,
                                                 ),
+                                            suffixIcon: IconButton(
+                                              tooltip:
+                                                  _obscureText
+                                                      ? 'Mostrar senha'
+                                                      : 'Ocultar senha',
+                                              icon: Icon(
+                                                _obscureText
+                                                    ? Icons.visibility_outlined
+                                                    : Icons
+                                                        .visibility_off_outlined,
+                                                color: AppColors.textHint,
+                                              ),
+                                              onPressed:
+                                                  () => setState(
+                                                    () =>
+                                                        _obscureText =
+                                                            !_obscureText,
+                                                  ),
+                                            ),
                                             errorMaxLines: 2,
                                             errorText:
                                                 _submitted
