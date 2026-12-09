@@ -214,7 +214,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
 
     if (_localSelecionadoId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarRejeitada(
+        const SnackBarRejeitada(
           titulo: 'Local não selecionado',
           subtitulo: 'Por favor, selecione um local antes de salvar.',
         ).buildSnackBar(context),
@@ -276,7 +276,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       if (!mounted) return;
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarAceita(
+        const SnackBarAceita(
           titulo: 'Exposição atualizada!',
           subtitulo: 'As alterações foram salvas com sucesso.',
         ).buildSnackBar(context),
@@ -369,7 +369,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       await _exposureService.deleteExhibition(exhibitionId);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarAceita(
+        const SnackBarAceita(
           titulo: 'Exposição excluída!',
           subtitulo: 'A exposição foi removida com sucesso.',
         ).buildSnackBar(context),
@@ -396,7 +396,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
   Future<void> _excluirObra(int index) async {
     if (_obras.length <= 1) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarRejeitada(
+        const SnackBarRejeitada(
           titulo: 'Não é possível excluir',
           subtitulo: 'A exposição deve ter ao menos uma obra.',
         ).buildSnackBar(context),
@@ -426,7 +426,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
         _obras.removeAt(index);
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarAceita(
+        const SnackBarAceita(
           titulo: 'Obra excluída!',
           subtitulo: 'A obra foi removida com sucesso.',
         ).buildSnackBar(context),
@@ -480,7 +480,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       if (!mounted) return;
       setState(() => _emblemByExhibitionId.remove(exId));
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarAceita(
+        const SnackBarAceita(
           titulo: 'Emblema excluído!',
           subtitulo: 'O emblema foi removido com sucesso.',
         ).buildSnackBar(context),
@@ -523,7 +523,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
     if (emblem != null) {
       setState(() => _emblemByExhibitionId[exId] = emblem);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarAceita(
+        const SnackBarAceita(
           titulo: 'Emblema criado!',
           subtitulo: 'O emblema foi cadastrado com sucesso.',
         ).buildSnackBar(context),
@@ -656,7 +656,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                                   ex['description'] as String,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: AppColors.textSecondary,
                                     fontSize: 13,
                                   ),
@@ -720,7 +720,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            FormSectionHeader('Dados da exposição'),
+            const FormSectionHeader('Dados da exposição'),
             const SizedBox(height: AppSpacing.md),
             ExposureTextField(
               controller: _nomeController,
@@ -744,7 +744,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             if (_obras.isNotEmpty) ...[
-              FormSectionHeader('Obras da exposição'),
+              const FormSectionHeader('Obras da exposição'),
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -844,7 +844,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        FormSectionHeader('Emblema da exposição'),
+        const FormSectionHeader('Emblema da exposição'),
         const SizedBox(height: AppSpacing.sm),
         if (emblem != null)
           Container(
@@ -881,7 +881,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                       if ((emblem['descricao'] as String?)?.isNotEmpty ?? false)
                         Text(
                           emblem['descricao'] as String,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             color: AppColors.textSecondary,
                           ),
@@ -895,13 +895,13 @@ class EditExposureScreenState extends State<EditExposureScreen> {
             ),
           )
         else
-          Row(
+          const Row(
             children: [
               Icon(
                 Icons.workspace_premium_outlined,
                 color: AppColors.textSecondary,
               ),
-              const SizedBox(width: AppSpacing.xs),
+              SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
                   'Nenhum emblema cadastrado. Adicione um pelo ícone de emblema na lista de exposições.',

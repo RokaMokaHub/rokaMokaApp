@@ -208,7 +208,7 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
 
     if (emblemId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarNeutro(
+        const SnackBarNeutro(
           titulo: 'Emblema indisponível',
           subtitulo: 'Não foi possível identificar este emblema.',
         ).buildSnackBar(context),

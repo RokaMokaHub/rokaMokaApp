@@ -180,8 +180,8 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: const [
+                      const Row(
+                        children: [
                           Icon(
                             Icons.location_on_outlined,
                             size: 32,

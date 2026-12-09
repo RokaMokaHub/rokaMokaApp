@@ -315,7 +315,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
-                                              SizedBox(height: AppSpacing.xxs),
+                                              const SizedBox(
+                                                height: AppSpacing.xxs,
+                                              ),
                                               Text(
                                                 req.userName,
                                                 style: const TextStyle(
@@ -323,7 +325,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                   fontWeight: FontWeight.w600,
                                                 ),
                                               ),
-                                              SizedBox(height: AppSpacing.xxs),
+                                              const SizedBox(
+                                                height: AppSpacing.xxs,
+                                              ),
                                               Text(
                                                 req.email,
                                                 style: const TextStyle(

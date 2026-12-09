@@ -89,7 +89,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
     if (exhibitionId == null) {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarRejeitada(
+        const SnackBarRejeitada(
           titulo: 'Erro ao criar exposição',
           subtitulo: 'ID da exposição não foi retornado pelo servidor.',
         ).buildSnackBar(context),
@@ -120,7 +120,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
         if (!mounted) return;
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBarRejeitada(
+          const SnackBarRejeitada(
             titulo: 'Erro ao salvar obra',
             subtitulo: 'Erro desconhecido ao salvar uma das obras.',
           ).buildSnackBar(context),
@@ -131,7 +131,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
 
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBarAceita(
+      const SnackBarAceita(
         titulo: 'Exposição salva!',
         subtitulo: 'A exposição foi cadastrada com sucesso.',
       ).buildSnackBar(context),
@@ -188,7 +188,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
               Expanded(
                 child: Text(
                   label,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 18,
                   ),

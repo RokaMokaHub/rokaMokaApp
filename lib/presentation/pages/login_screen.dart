@@ -30,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
           context: context,
           barrierDismissible: false,
           builder:
-              (_) => UrgentAlertDialog(
+              (_) => const UrgentAlertDialog(
                 title: 'Perfil atualizado',
                 content:
                     'Seu perfil foi atualizado. Faça login novamente para aplicar suas novas permissões.',
@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
           context: context,
           barrierDismissible: false,
           builder:
-              (_) => UrgentAlertDialog(
+              (_) => const UrgentAlertDialog(
                 title: 'Sessão expirada',
                 content:
                     'Sua sessão expirou. Por favor, faça login novamente para continuar.',
@@ -84,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 constraints: BoxConstraints(
                   minHeight: MediaQuery.sizeOf(context).height * 0.5,
                 ),
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   vertical: 0,
                   horizontal: AppSpacing.sm,
                 ),
@@ -113,7 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         fontSize: 20,
                       ),
                     ),
-                    SizedBox(height: 30),
+                    const SizedBox(height: 30),
                     Text(
                       'Já tem uma conta?',
                       style: GoogleFonts.poppins(
@@ -121,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: AppSpacing.md),
                     SizedBox(
                       width: double.infinity,
                       child: AppGradientButton(
@@ -131,7 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             () => Navigator.pushNamed(context, connectRoute),
                       ),
                     ),
-                    SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.lg),
                     Text(
                       'Usuário novo?',
                       style: GoogleFonts.poppins(
@@ -139,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: AppSpacing.md),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton(
@@ -147,11 +147,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             () => Navigator.pushNamed(context, signupRoute),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.brandText,
-                          padding: EdgeInsets.symmetric(vertical: 14),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(AppRadius.xl),
                           ),
-                          side: BorderSide(color: AppColors.brand),
+                          side: const BorderSide(color: AppColors.brand),
                         ),
                         child: Text(
                           'Cadastre-se',

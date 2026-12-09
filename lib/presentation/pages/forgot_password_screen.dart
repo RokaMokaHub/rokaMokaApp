@@ -70,7 +70,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         widget.token.toString(),
       );
       if (!mounted) return;
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: "Sucesso!",
         subtitulo: "Sua senha foi redefinida com sucesso!",
       ).buildSnackBar(context);

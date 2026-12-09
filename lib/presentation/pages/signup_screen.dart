@@ -183,7 +183,7 @@ class _SignupPageState extends State<SignupScreen> {
 
       context.read<UserProvider>().setRole(UserRole.comum);
 
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: "Seja bem vindo!",
         subtitulo: "Usuário criado com sucesso.",
       ).buildSnackBar(context);

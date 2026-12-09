@@ -178,7 +178,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
 
       if (!mounted) return;
 
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: 'Sucesso!',
         subtitulo: 'Local excluído com sucesso.',
       ).buildSnackBar(context);
@@ -235,7 +235,7 @@ class _LocationCard extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: Icon(Icons.edit_outlined, color: AppColors.brand),
+            icon: const Icon(Icons.edit_outlined, color: AppColors.brand),
             tooltip: 'Editar local',
             onPressed: onEdit,
           ),

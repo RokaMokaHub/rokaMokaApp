@@ -51,7 +51,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
 
   Future<void> _solicitarPermissao() async {
     if (selectedCargo == null || selectedCargo!.isEmpty) {
-      final snackBar = SnackBarRejeitada(
+      final snackBar = const SnackBarRejeitada(
         titulo: "Solicitação rejeitada!",
         subtitulo: "Selecione um cargo.",
       ).buildSnackBar(context);
@@ -73,7 +73,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
         solicitacaoFeita = true;
       });
 
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: "Solicitação enviada!",
         subtitulo: "Sua solicitação foi enviada com sucesso.",
       ).buildSnackBar(context);

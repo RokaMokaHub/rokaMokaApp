@@ -460,9 +460,9 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
     height: height,
     width: double.infinity,
     color: AppColors.surfaceMuted,
-    child: Column(
+    child: const Column(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: const [
+      children: [
         Icon(
           Icons.image_not_supported_outlined,
           size: 48,

@@ -112,7 +112,7 @@ class _ConnectPageState extends State<ConnectScreen> {
         // Atualizar no provider
         context.read<UserProvider>().setRole(roleEnum);
 
-        final snackBar = SnackBarAceita(
+        final snackBar = const SnackBarAceita(
           titulo: "Login realizado com sucesso!",
           subtitulo: "Bem-vindo(a) ao Roka Moka!",
         ).buildSnackBar(context);
@@ -139,7 +139,7 @@ class _ConnectPageState extends State<ConnectScreen> {
   //Metodo para login anonimo
   Future<void> _loginAnonimo() async {
     if (_usernameController.text.trim().isEmpty) {
-      final snackBar = SnackBarRejeitada(
+      final snackBar = const SnackBarRejeitada(
         titulo: "Login Recusado",
         subtitulo: "O nome de usuário deve estar preenchido.",
       ).buildSnackBar(context);
@@ -166,7 +166,7 @@ class _ConnectPageState extends State<ConnectScreen> {
     try {
       await _userService.createAnonymousUser(_usernameController.text.trim());
       if (!mounted) return;
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: "Login realizado com sucesso!",
         subtitulo: "Bem-vindo(a) ao Roka Moka!",
       ).buildSnackBar(context);
@@ -263,7 +263,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                             padding: const EdgeInsets.all(AppSpacing.xs),
                             child: IconButton(
                               tooltip: 'Voltar',
-                              icon: Icon(
+                              icon: const Icon(
                                 Icons.arrow_back,
                                 color: Colors.white,
                                 size: 30,
@@ -287,8 +287,10 @@ class _ConnectPageState extends State<ConnectScreen> {
                                 Expanded(
                                   child: Container(
                                     width: double.infinity,
-                                    padding: EdgeInsets.all(AppSpacing.lg),
-                                    decoration: BoxDecoration(
+                                    padding: const EdgeInsets.all(
+                                      AppSpacing.lg,
+                                    ),
+                                    decoration: const BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.only(
                                         topLeft: Radius.circular(AppRadius.md),
@@ -299,7 +301,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        SizedBox(height: 10),
+                                        const SizedBox(height: 10),
                                         // Título "Login"
                                         Text(
                                           'Login',
@@ -318,7 +320,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                             fontSize: 20,
                                           ),
                                         ),
-                                        SizedBox(height: 30),
+                                        const SizedBox(height: 30),
                                         // Campo de texto para o username
                                         TextField(
                                           controller: _usernameController,
@@ -343,7 +345,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                               color: AppColors.textHint,
                                             ),
                                             prefixIcon: Padding(
-                                              padding: EdgeInsets.only(
+                                              padding: const EdgeInsets.only(
                                                 left: 20.0,
                                                 top: 11.5,
                                                 bottom: 11.5,
@@ -381,7 +383,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                     : null,
                                           ),
                                         ),
-                                        SizedBox(height: 20),
+                                        const SizedBox(height: 20),
                                         // Campo de texto para a senha
                                         TextField(
                                           controller: _passwordController,
@@ -410,7 +412,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                               color: AppColors.textHint,
                                             ),
                                             prefixIcon: Padding(
-                                              padding: EdgeInsets.only(
+                                              padding: const EdgeInsets.only(
                                                 left: 20.0,
                                                 top: 11.5,
                                                 bottom: 11.5,
@@ -467,7 +469,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                     : null,
                                           ),
                                         ),
-                                        SizedBox(height: AppSpacing.xxs),
+                                        const SizedBox(height: AppSpacing.xxs),
                                         Align(
                                           alignment: Alignment.centerRight,
                                           child: TextButton(
@@ -490,7 +492,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                             ),
                                           ),
                                         ),
-                                        SizedBox(height: AppSpacing.lg),
+                                        const SizedBox(height: AppSpacing.lg),
                                         // Botão "Entrar"
                                         AppGradientButton(
                                           label: 'Entrar',
@@ -498,7 +500,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                           isLoading: _isLoggingIn,
                                           onPressed: _validateFields,
                                         ),
-                                        SizedBox(height: AppSpacing.lg),
+                                        const SizedBox(height: AppSpacing.lg),
                                         Align(
                                           alignment: Alignment.bottomCenter,
                                           child: SafeArea(
@@ -527,7 +529,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                                 .textSecondary,
                                                       ),
                                                     ),
-                                                    SizedBox(height: 20),
+                                                    const SizedBox(height: 20),
                                                     AppGradientButton(
                                                       label:
                                                           'Entrar de forma anônima',

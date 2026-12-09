@@ -159,24 +159,25 @@ class _MyAppState extends State<MyApp> {
 
       home:
           widget.loggedIn
-              ? HomeController()
+              ? const HomeController()
               : LoginScreen(
                 sessionExpired: widget.sessionExpired,
                 permissionsChanged: widget.permissionsChanged,
               ),
 
       routes: {
-        loginRoute: (_) => LoginScreen(),
-        editProfileRoute: (_) => EditProfileScreen(),
-        connectRoute: (_) => ConnectScreen(),
-        signupRoute: (_) => SignupScreen(),
-        profileRoute: (_) => ProfileScreen(),
-        emblemsRoute: (_) => EmblemsScreen(),
-        collectionsRoute: (_) => CollectionsScreen(),
-        qrCodeRoute: (_) => QRCodeScreen(),
-        explorerRoute: (_) => ExplorerScreen(),
-        switchPasswordRoute: (_) => SwitchPasswordScreen(),
-        sendEmailForgotPasswordRoute: (_) => SendEmailForgotPasswordScreen(),
+        loginRoute: (_) => const LoginScreen(),
+        editProfileRoute: (_) => const EditProfileScreen(),
+        connectRoute: (_) => const ConnectScreen(),
+        signupRoute: (_) => const SignupScreen(),
+        profileRoute: (_) => const ProfileScreen(),
+        emblemsRoute: (_) => const EmblemsScreen(),
+        collectionsRoute: (_) => const CollectionsScreen(),
+        qrCodeRoute: (_) => const QRCodeScreen(),
+        explorerRoute: (_) => const ExplorerScreen(),
+        switchPasswordRoute: (_) => const SwitchPasswordScreen(),
+        sendEmailForgotPasswordRoute:
+            (_) => const SendEmailForgotPasswordScreen(),
 
         forgotPasswordRoute: (context) {
           final token = ModalRoute.of(context)!.settings.arguments as String?;

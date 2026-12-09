@@ -53,7 +53,7 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
               children: <Widget>[
                 ListTile(
                   leading: const Icon(Icons.photo_library_outlined),
-                  title: Text("Galeria"),
+                  title: const Text("Galeria"),
                   onTap: () {
                     _pickImage(ImageSource.gallery);
                     Navigator.of(dialogContext).pop();
@@ -61,7 +61,7 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
                 ),
                 ListTile(
                   leading: const Icon(Icons.photo_camera_outlined),
-                  title: Text("Câmera"),
+                  title: const Text("Câmera"),
                   onTap: () {
                     _pickImage(ImageSource.camera);
                     Navigator.of(dialogContext).pop();

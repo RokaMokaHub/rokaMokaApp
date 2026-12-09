@@ -250,8 +250,8 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
     return Column(
       children: [
         _OrangeHeader(onBackButtonPressed: () => Navigator.pop(context, false)),
-        Expanded(
-          child: const AppStateView(
+        const Expanded(
+          child: AppStateView(
             icon: Icons.error_outline_rounded,
             title: 'Obra não encontrada',
             message:
@@ -336,9 +336,9 @@ class _OrangeHeader extends StatelessWidget {
     final topPadding = MediaQuery.of(context).padding.top;
     return Container(
       height: 80 + topPadding,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         gradient: AppColors.brandGradient,
-        borderRadius: const BorderRadius.only(
+        borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(AppRadius.pill),
           bottomRight: Radius.circular(AppRadius.pill),
         ),
@@ -414,7 +414,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
         Text(
           author,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 16,
             fontStyle: FontStyle.italic,
             color: AppColors.textSecondary,

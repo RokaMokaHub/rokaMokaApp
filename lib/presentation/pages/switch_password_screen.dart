@@ -88,7 +88,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
         );
         if (!mounted) return;
 
-        final snackBar = SnackBarAceita(
+        final snackBar = const SnackBarAceita(
           titulo: "Sucesso!",
           subtitulo: "Sua senha foi alterada com sucesso.",
         ).buildSnackBar(context);

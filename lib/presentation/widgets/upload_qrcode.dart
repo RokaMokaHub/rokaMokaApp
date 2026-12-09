@@ -52,7 +52,7 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
               children: <Widget>[
                 ListTile(
                   leading: const Icon(Icons.photo_library_outlined),
-                  title: Text("Galeria"),
+                  title: const Text("Galeria"),
                   onTap: () {
                     _pickQrCodeImage(ImageSource.gallery);
                     Navigator.of(dialogContext).pop();
@@ -60,7 +60,7 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
                 ),
                 ListTile(
                   leading: const Icon(Icons.photo_camera_outlined),
-                  title: Text("Câmera"),
+                  title: const Text("Câmera"),
                   onTap: () {
                     _pickQrCodeImage(ImageSource.camera);
                     Navigator.of(dialogContext).pop();

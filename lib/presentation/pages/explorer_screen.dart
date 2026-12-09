@@ -14,7 +14,7 @@ class ExplorerScreen extends StatelessWidget {
             fit: BoxFit.cover,
           ),
           Container(color: Colors.black.withValues(alpha: 0.9)),
-          Center(
+          const Center(
             child: Text(
               'Em breve!',
               style: TextStyle(

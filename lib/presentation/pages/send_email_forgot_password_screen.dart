@@ -40,7 +40,7 @@ class _SendEmailForgotPasswordScreenState
 
       Navigator.pop(context);
 
-      final snackBar = SnackBarAceita(
+      final snackBar = const SnackBarAceita(
         titulo: "Sucesso!",
         subtitulo:
             "Um email foi enviado para você com as instruções para redefinir sua senha.",

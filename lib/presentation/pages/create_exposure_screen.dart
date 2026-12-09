@@ -61,7 +61,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FormSectionHeader('Dados da exposição'),
+              const FormSectionHeader('Dados da exposição'),
               const SizedBox(height: AppSpacing.md),
               ExposureTextField(
                 controller: _nomeExposicaoController,
@@ -111,7 +111,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        FormSectionHeader('Obras da exposição'),
+        const FormSectionHeader('Obras da exposição'),
         ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -131,8 +131,8 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
           alignment: Alignment.centerRight,
           child: TextButton.icon(
             onPressed: () => setState(() => _obras.add(Obra())),
-            icon: Icon(Icons.add, color: AppColors.brandText),
-            label: Text(
+            icon: const Icon(Icons.add, color: AppColors.brandText),
+            label: const Text(
               'Adicionar obra',
               style: TextStyle(color: AppColors.brandText),
             ),
@@ -217,7 +217,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
 
     if (_localSelecionadoId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBarRejeitada(
+        const SnackBarRejeitada(
           titulo: 'Local não selecionado',
           subtitulo: 'Por favor, selecione um local antes de salvar.',
         ).buildSnackBar(context),
