@@ -39,7 +39,6 @@ dependencies:
   font_awesome_flutter: ^11.0.0
   provider: ^6.1.5
   image_picker: ^1.1.2
-  flutter_barcode_scanner_plus: ^3.0.1
   flutter_secure_storage: ^10.0.0
   shared_preferences: ^2.5.3
   package_info_plus: ^9.0.0
@@ -47,6 +46,7 @@ dependencies:
   http: ^1.5.0
   http_parser: ^4.1.2
   url_launcher: ^6.3.0
+  mobile_scanner: ^7.5.0
 
 dev_dependencies:
   flutter_test:

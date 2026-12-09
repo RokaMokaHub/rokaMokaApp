@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_barcode_scanner_plus/flutter_barcode_scanner_plus.dart';
+import '../widgets/qr_scanner_page.dart';
 import 'package:roka_moka_app/constants/colors.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/domain/validators/link_validator.dart';
@@ -526,13 +526,8 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
   }
 
   Future<void> _scanQrCode(Obra obra) async {
-    final result = await FlutterBarcodeScanner.scanBarcode(
-      '#FF6600',
-      'Cancelar',
-      true,
-      ScanMode.QR,
-    );
-    if (result != '-1' && mounted) {
+    final result = await QrScannerPage.scan(context);
+    if (result != null && mounted) {
       setState(() => obra.qrCodeValue = result);
     }
   }

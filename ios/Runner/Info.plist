@@ -6,6 +6,10 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Roká Moká</string>
+	<key>NSCameraUsageDescription</key>
+	<string>A câmera é usada para ler o QR Code das obras e fotografar obras ao cadastrá-las.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>O acesso às fotos é usado para escolher imagens das obras ao cadastrá-las.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

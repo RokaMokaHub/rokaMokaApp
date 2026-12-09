@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:flutter_barcode_scanner_plus/flutter_barcode_scanner_plus.dart';
+import '../widgets/qr_scanner_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:roka_moka_app/constants/auth_messages.dart';
 import 'package:roka_moka_app/constants/colors.dart';
@@ -1528,13 +1528,8 @@ class _EditExposureScreenState extends State<EditExposureScreen> {
   }
 
   Future<void> _scanQrCode(ObraEdit obra) async {
-    final result = await FlutterBarcodeScanner.scanBarcode(
-      '#FF6600',
-      'Cancelar',
-      true,
-      ScanMode.QR,
-    );
-    if (result != '-1' && mounted) {
+    final result = await QrScannerPage.scan(context);
+    if (result != null && mounted) {
       setState(() => obra.qrCodeValue = result);
     }
   }

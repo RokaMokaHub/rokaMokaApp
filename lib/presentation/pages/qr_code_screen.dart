@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_barcode_scanner_plus/flutter_barcode_scanner_plus.dart';
+import '../widgets/qr_scanner_page.dart';
 import '../widgets/snack_bar_rejeitada.dart';
 import 'post_qr_code_screen.dart';
 
@@ -21,16 +21,11 @@ class _QRCodeScreenState extends State<QRCodeScreen> {
     setState(() => _isScanning = true);
 
     try {
-      final String result = await FlutterBarcodeScanner.scanBarcode(
-        '#FF6600',
-        'Cancelar',
-        true,
-        ScanMode.QR,
-      );
+      final String? result = await QrScannerPage.scan(context);
 
       if (!mounted) return;
 
-      if (result != '-1') {
+      if (result != null) {
         await Navigator.push(
           context,
           MaterialPageRoute(
