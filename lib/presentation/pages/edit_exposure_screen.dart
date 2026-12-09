@@ -665,12 +665,12 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                           ),
                         ),
                         IconButton(
+                          // Preenchido quando a exposição já tem emblema.
                           icon: Icon(
-                            Icons.workspace_premium_outlined,
-                            color:
-                                _emblemByExhibitionId.containsKey(exId)
-                                    ? AppColors.brand
-                                    : AppColors.brand,
+                            _emblemByExhibitionId.containsKey(exId)
+                                ? Icons.workspace_premium
+                                : Icons.workspace_premium_outlined,
+                            color: AppColors.brand,
                           ),
                           tooltip: 'Gerenciar emblema',
                           onPressed: () => _gerenciarEmblema(ex),
@@ -904,7 +904,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  'Nenhum emblema cadastrado. Adicione um usando o ícone  na lista de exposições.',
+                  'Nenhum emblema cadastrado. Adicione um pelo ícone de emblema na lista de exposições.',
                   style: TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
