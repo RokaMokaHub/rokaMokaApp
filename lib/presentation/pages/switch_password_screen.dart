@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
@@ -177,7 +178,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
                     (v) => v == null || v.isEmpty ? 'Campo obrigatório' : null,
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.md),
 
               // Senha atual (VALIDAÇÃO FORTE)
               _buildPasswordField(
@@ -190,7 +191,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
                 validator: _validatePassword,
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.md),
 
               // Confirmar senha (VALIDAÇÃO FORTE + IGUALDADE)
               _buildPasswordField(
@@ -251,19 +252,19 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
           fontSize: 18,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: const BorderSide(color: Colors.grey, width: 2.5),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: const BorderSide(color: AppColors.brand, width: 3),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: const BorderSide(color: Colors.red, width: 2.5),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: const BorderSide(color: AppColors.error, width: 3),
         ),
       ),

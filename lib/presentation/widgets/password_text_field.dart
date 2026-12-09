@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 
 class PasswordTextField extends StatefulWidget {
@@ -75,7 +76,7 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
       decoration: InputDecoration(
         contentPadding: const EdgeInsets.symmetric(
           vertical: 10,
-          horizontal: 12,
+          horizontal: AppSpacing.sm,
         ),
         hintText: widget.placeholder,
         hintStyle: const TextStyle(color: AppColors.textHint),
@@ -90,19 +91,19 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
           onPressed: _togglePasswordVisibility,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: const BorderSide(color: AppColors.borderStrong, width: 2),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: const BorderSide(color: AppColors.brand, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: const BorderSide(color: Colors.red, width: 2),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           borderSide: const BorderSide(color: Colors.red, width: 2),
         ),
       ),

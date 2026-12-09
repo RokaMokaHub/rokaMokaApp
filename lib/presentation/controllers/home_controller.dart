@@ -29,6 +29,7 @@ class _HomeControllerState extends State<HomeController> {
 
   late final CreateExposureScreen _createExposureScreenInstance;
   late final EditExposureScreen _editExposureScreenInstance;
+  final _editExposureKey = GlobalKey<EditExposureScreenState>();
   late final PermissionsScreen _permissionsScreenInstance;
   late final LocationsScreen _locationsScreenInstance;
   late final QRCodeScreen _capturarScreen;
@@ -53,6 +54,7 @@ class _HomeControllerState extends State<HomeController> {
     );
 
     _editExposureScreenInstance = EditExposureScreen(
+      key: _editExposureKey,
       onBack: _goBackFromModalPage,
     );
 
@@ -119,7 +121,15 @@ class _HomeControllerState extends State<HomeController> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         if (isOnModalPage) {
-          _goBackFromModalPage();
+          // A edição de exposição tem duas etapas: o voltar segue a mesma
+          // lógica da seta da tela.
+          final editState = _editExposureKey.currentState;
+          if (identical(_modalPageContent, _editExposureScreenInstance) &&
+              editState != null) {
+            editState.handleBack();
+          } else {
+            _goBackFromModalPage();
+          }
         } else {
           _onTapNavItem(0);
         }

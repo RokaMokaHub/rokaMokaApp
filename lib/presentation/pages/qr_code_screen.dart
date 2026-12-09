@@ -68,7 +68,7 @@ class _QRCodeScreenState extends State<QRCodeScreen> {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   child: Align(
                     alignment: Alignment.topLeft,
                     child: IconButton(

@@ -79,94 +79,90 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          SafeArea(
-            top: false,
-            bottom: false,
-            child: Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.only(
-                            top: AppTabHeader.topPadding(
-                              context,
-                              designTop: 80,
-                            ),
-                            bottom: 20,
-                          ),
-                          decoration: BoxDecoration(color: AppColors.brandDark),
-                          child: Center(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  width: 148,
-                                  height: 148,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: AppColors.divider,
-                                    border: Border.all(
-                                      color: Colors.white,
-                                      width: 2,
-                                    ),
-                                    image: DecorationImage(
-                                      image: AssetImage(
-                                        'lib/presentation/assets/images/user_icon.png',
-                                      ),
-                                      fit: BoxFit.none,
-                                    ),
-                                  ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        // A versão fica no rodapé quando o conteúdo cabe na tela e desce para
+        // depois dos botões quando não cabe, sem sobrepor nada.
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Column(
+                children: [
+                  Container(
+                    padding: EdgeInsets.only(
+                      top: AppTabHeader.topPadding(context, designTop: 80),
+                      bottom: 20,
+                    ),
+                    decoration: BoxDecoration(color: AppColors.brandDark),
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 148,
+                            height: 148,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.divider,
+                              border: Border.all(color: Colors.white, width: 2),
+                              image: DecorationImage(
+                                image: AssetImage(
+                                  'lib/presentation/assets/images/user_icon.png',
                                 ),
-                                SizedBox(height: 10),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: AppSpacing.md,
-                                  ),
-                                  child: Text(
-                                    [
-                                      _firstName ?? _userName ?? 'Usuário',
-                                      _lastName ?? '',
-                                    ].where((p) => p.isNotEmpty).join(' '),
-                                    textAlign: TextAlign.center,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 32,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                                fit: BoxFit.none,
+                              ),
                             ),
                           ),
-                        ),
-                        _buildStack(_emblemCount, _starCount),
-                        _buildListButtons(context),
-                        SizedBox(height: 60),
-                      ],
+                          SizedBox(height: 10),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                            ),
+                            child: Text(
+                              [
+                                _firstName ?? _userName ?? 'Usuário',
+                                _lastName ?? '',
+                              ].where((p) => p.isNotEmpty).join(' '),
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 32,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          Positioned(
-            bottom: 16,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Text(
-                _appVersion,
-                style: TextStyle(fontSize: 12, color: Colors.black45),
+                  _buildStack(_emblemCount, _starCount),
+                  _buildListButtons(context),
+                ],
               ),
             ),
-          ),
-        ],
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Column(
+                children: [
+                  const Spacer(),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      top: AppSpacing.lg,
+                      bottom: AppSpacing.md,
+                    ),
+                    child: Text(
+                      _appVersion,
+                      style: TextStyle(fontSize: 12, color: Colors.black45),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -247,7 +243,10 @@ Widget _buildCards(int quantity, List<String> texts) {
 
 Widget _buildListButtons(BuildContext context) {
   return Padding(
-    padding: EdgeInsetsDirectional.only(start: 16, end: 16),
+    padding: EdgeInsetsDirectional.only(
+      start: AppSpacing.md,
+      end: AppSpacing.md,
+    ),
     child: Column(
       spacing: 25,
       children: [

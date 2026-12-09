@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
@@ -89,7 +90,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
       body: Column(
         children: [
           const AppTabHeader(title: 'Coleções'),
-          const SizedBox(height: 32),
+          const SizedBox(height: AppSpacing.xl),
           Expanded(child: _buildBody()),
         ],
       ),
@@ -98,43 +99,28 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const AppStateView.loading();
     }
 
     if (_errorMessage != null) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.error_outline, size: 48, color: Colors.grey),
-            const SizedBox(height: 12),
-            Text(
-              'Erro ao carregar coleções',
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: _loadExhibitions,
-              child: const Text('Tentar novamente'),
-            ),
-          ],
-        ),
+      return AppStateView.error(
+        title: 'Erro ao carregar coleções',
+        titleStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        onRetry: _loadExhibitions,
       );
     }
 
     if (_colecoes.isEmpty) {
-      return const Center(
-        child: Text(
-          'Nenhuma exposição disponível.',
-          style: TextStyle(color: Colors.grey),
-        ),
+      return const AppStateView(
+        title: 'Nenhuma exposição disponível.',
+        titleStyle: TextStyle(color: Colors.grey),
       );
     }
 
     return RefreshIndicator(
       onRefresh: _loadExhibitions,
       child: ListView.builder(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         itemCount: _colecoes.length,
         itemBuilder: (context, index) {
           final colecao = _colecoes[index];
@@ -144,13 +130,13 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
               total > 0 ? progresso / total : 0.0;
 
           return Card(
-            margin: const EdgeInsets.only(bottom: 16),
+            margin: const EdgeInsets.only(bottom: AppSpacing.md),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               side: const BorderSide(color: AppColors.border),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -162,14 +148,14 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                       color: AppColors.brand,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Stack(
                     children: [
                       Container(
                         height: 6,
                         decoration: BoxDecoration(
                           color: AppColors.border,
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(AppRadius.xs),
                         ),
                       ),
                       FractionallySizedBox(
@@ -178,18 +164,18 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                           height: 6,
                           decoration: BoxDecoration(
                             color: AppColors.brand,
-                            borderRadius: BorderRadius.circular(4),
+                            borderRadius: BorderRadius.circular(AppRadius.xs),
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     '$progresso/$total',
                     style: const TextStyle(fontSize: 12, color: Colors.black54),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -200,7 +186,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                             size: 32,
                             color: Colors.grey,
                           ),
-                          SizedBox(width: 4),
+                          SizedBox(width: AppSpacing.xxs),
                         ],
                       ),
                       Expanded(
@@ -214,7 +200,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                           maxLines: null,
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppSpacing.xs),
                       Semantics(
                         button: true,
                         child: GestureDetector(
@@ -247,8 +233,8 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                               widthFactor: 1,
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 8,
+                                  horizontal: AppSpacing.md,
+                                  vertical: AppSpacing.xs,
                                 ),
                                 decoration: BoxDecoration(
                                   color:
@@ -259,7 +245,9 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                                       colecao['completo'] as bool
                                           ? null
                                           : AppColors.brandGradient,
-                                  borderRadius: BorderRadius.circular(24),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.lg,
+                                  ),
                                 ),
                                 child: Text(
                                   progresso >= total

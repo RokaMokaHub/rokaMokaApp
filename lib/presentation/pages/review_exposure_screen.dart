@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -143,7 +144,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
     return Scaffold(
       appBar: _buildAppBar(),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -155,16 +156,16 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
                 color: Colors.black45,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.lg),
             _buildInfoRow('Nome', widget.exhibitionName),
             _buildInfoRow('Local', widget.locationName),
             _buildInfoRow(
               'Quantidade de obras adicionadas',
               widget.artworksCount.toString(),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xl),
             _buildConfirmarButton(),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xl),
           ],
         ),
       ),
@@ -188,8 +189,8 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
         decoration: BoxDecoration(
           gradient: AppColors.brandGradient,
           borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(32),
-            bottomRight: Radius.circular(32),
+            bottomLeft: Radius.circular(AppRadius.xl),
+            bottomRight: Radius.circular(AppRadius.xl),
           ),
         ),
       ),
@@ -206,7 +207,7 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

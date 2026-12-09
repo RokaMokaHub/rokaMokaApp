@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
@@ -99,7 +101,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
           builder:
               (ctx) => Dialog(
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Column(
@@ -109,7 +111,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(
                         vertical: 28,
-                        horizontal: 24,
+                        horizontal: AppSpacing.lg,
                       ),
                       decoration: const BoxDecoration(
                         gradient: AppColors.brandGradient,
@@ -142,7 +144,12 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.lg,
+                        20,
+                        AppSpacing.lg,
+                        AppSpacing.xs,
+                      ),
                       child: Column(
                         children: [
                           if (exhibitionName != null) ...[
@@ -166,7 +173,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                             ),
                           ],
                           if (unlockedEmblem != null) ...[
-                            const SizedBox(height: 16),
+                            const SizedBox(height: AppSpacing.md),
                             Container(
                               width: 52,
                               height: 52,
@@ -180,7 +187,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                                 color: Colors.amber,
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: AppSpacing.xs),
                             Text(
                               'Emblema desbloqueado!',
                               style: GoogleFonts.poppins(
@@ -190,7 +197,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                               ),
                               textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: AppSpacing.xxs),
                             Text(
                               unlockedEmblem['nome'] ?? '',
                               style: GoogleFonts.poppins(
@@ -204,7 +211,12 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.lg,
+                        AppSpacing.sm,
+                        AppSpacing.lg,
+                        20,
+                      ),
                       child: SizedBox(
                         width: double.infinity,
                         child: AppGradientButton(
@@ -240,7 +252,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
         _OrangeHeader(onBackButtonPressed: () => Navigator.pop(context, false)),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -259,7 +271,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.sm),
                 Text(
                   'Não foi possível carregar os detalhes desta obra. Verifique se o QR code está correto ou tente novamente.',
                   style: TextStyle(
@@ -284,7 +296,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
       backgroundColor: Colors.white,
       body:
           isLoading
-              ? const Center(child: CircularProgressIndicator())
+              ? const AppStateView.loading()
               : errorMessage != null
               ? _buildErrorState()
               : Column(
@@ -294,17 +306,19 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                   ),
                   Expanded(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const SizedBox(height: 16),
+                          const SizedBox(height: AppSpacing.md),
                           _ArtworkDetailsCard(
                             imageUrl: artworkData!['imageUrl'],
                             title: artworkData!['title'],
                             author: artworkData!['author'],
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: AppSpacing.lg),
                           ConstrainedBox(
                             constraints: BoxConstraints(
                               maxHeight:
@@ -321,15 +335,15 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: AppSpacing.lg),
                           _LinkSection(link: artworkData!['link'] as String),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: AppSpacing.lg),
                           _CollectStarButton(
                             onPressed: _onCollectStar,
                             isCollecting: isCollecting,
                             collected: collected,
                           ),
-                          const SizedBox(height: 32),
+                          const SizedBox(height: AppSpacing.xl),
                         ],
                       ),
                     ),
@@ -353,8 +367,8 @@ class _OrangeHeader extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: AppColors.brandGradient,
         borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(50),
-          bottomRight: Radius.circular(50),
+          bottomLeft: Radius.circular(AppRadius.pill),
+          bottomRight: Radius.circular(AppRadius.pill),
         ),
       ),
       child: Padding(
@@ -402,9 +416,9 @@ class _ArtworkDetailsCard extends StatelessWidget {
               ),
             ],
           ),
-          padding: const EdgeInsets.all(4),
+          padding: const EdgeInsets.all(AppSpacing.xxs),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             child: Base64Image(
               imageUrl,
               width: 212,
@@ -414,7 +428,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSpacing.xxs),
         Text(
           title,
           textAlign: TextAlign.center,
@@ -424,7 +438,7 @@ class _ArtworkDetailsCard extends StatelessWidget {
             color: AppColors.brand,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSpacing.xxs),
         Text(
           author,
           textAlign: TextAlign.center,
@@ -459,7 +473,7 @@ class _LinkSection extends StatelessWidget {
             color: AppColors.brandMuted,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.xs),
         InkWell(
           onTap: () async {
             final uri = Uri.tryParse(link);

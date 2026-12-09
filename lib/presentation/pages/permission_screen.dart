@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_aceita.dart';
@@ -210,8 +212,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
           decoration: const BoxDecoration(
             gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(32),
-              bottomRight: Radius.circular(32),
+              bottomLeft: Radius.circular(AppRadius.xl),
+              bottomRight: Radius.circular(AppRadius.xl),
             ),
           ),
         ),
@@ -224,11 +226,14 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       ),
       body:
           _isLoading
-              ? const Center(child: CircularProgressIndicator())
+              ? const AppStateView.loading()
               : Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.only(right: 16, top: 8),
+                    padding: const EdgeInsets.only(
+                      right: AppSpacing.md,
+                      top: AppSpacing.xs,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -241,7 +246,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                 color: Colors.grey,
                                 size: 16,
                               ),
-                              SizedBox(width: 4),
+                              SizedBox(width: AppSpacing.xxs),
                               Text(
                                 "Filtrar",
                                 style: TextStyle(
@@ -287,7 +292,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                     size: 80,
                                     color: Colors.grey[400],
                                   ),
-                                  const SizedBox(height: 16),
+                                  const SizedBox(height: AppSpacing.md),
                                   Text(
                                     "Nenhuma permissão encontrada",
                                     style: TextStyle(
@@ -296,7 +301,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
-                                  const SizedBox(height: 8),
+                                  const SizedBox(height: AppSpacing.xs),
                                   Text(
                                     "Não há solicitações de permissão no momento.",
                                     style: TextStyle(
@@ -309,25 +314,29 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                             )
                             : ListView.builder(
                               padding: const EdgeInsets.symmetric(
-                                vertical: 12,
-                                horizontal: 12,
+                                vertical: AppSpacing.sm,
+                                horizontal: AppSpacing.sm,
                               ),
                               itemCount: _filteredRequests.length,
                               itemBuilder: (context, index) {
                                 final req = _filteredRequests[index];
                                 return Card(
                                   margin: const EdgeInsets.symmetric(
-                                    vertical: 8,
+                                    vertical: AppSpacing.xs,
                                   ),
                                   shape: RoundedRectangleBorder(
                                     side: BorderSide(
                                       color: Colors.grey[400]!,
                                       width: 1,
                                     ),
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadius.sm,
+                                    ),
                                   ),
                                   child: Padding(
-                                    padding: const EdgeInsets.all(12.0),
+                                    padding: const EdgeInsets.all(
+                                      AppSpacing.sm,
+                                    ),
                                     child: Row(
                                       children: [
                                         const CircleAvatar(
@@ -338,7 +347,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                             color: Colors.black45,
                                           ),
                                         ),
-                                        const SizedBox(width: 12),
+                                        const SizedBox(width: AppSpacing.sm),
                                         Expanded(
                                           child: Column(
                                             crossAxisAlignment:
@@ -352,7 +361,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
-                                              SizedBox(height: 4),
+                                              SizedBox(height: AppSpacing.xxs),
                                               Text(
                                                 req.userName,
                                                 style: const TextStyle(
@@ -360,7 +369,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                   fontWeight: FontWeight.w600,
                                                 ),
                                               ),
-                                              SizedBox(height: 4),
+                                              SizedBox(height: AppSpacing.xxs),
                                               Text(
                                                 req.email,
                                                 style: const TextStyle(
@@ -372,7 +381,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                 Padding(
                                                   padding:
                                                       const EdgeInsets.only(
-                                                        top: 4.0,
+                                                        top: AppSpacing.xxs,
                                                       ),
                                                   child: Text(
                                                     "Motivo: ${req.rejectionReason}",
@@ -384,7 +393,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                             ],
                                           ),
                                         ),
-                                        const SizedBox(width: 12),
+                                        const SizedBox(width: AppSpacing.sm),
                                         Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.end,
@@ -433,7 +442,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                                                   ),
                                                 ),
                                               ),
-                                              const SizedBox(height: 8),
+                                              const SizedBox(
+                                                height: AppSpacing.xs,
+                                              ),
                                               ElevatedButton(
                                                 onPressed: () {
                                                   showTelaRejeicao(

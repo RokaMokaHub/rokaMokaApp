@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:flutter/services.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
@@ -105,8 +106,8 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
           decoration: const BoxDecoration(
             gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(32),
-              bottomRight: Radius.circular(32),
+              bottomLeft: Radius.circular(AppRadius.xl),
+              bottomRight: Radius.circular(AppRadius.xl),
             ),
           ),
         ),
@@ -165,9 +166,9 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
                     suffixIcon:
                         _isFetchingCep
                             ? const Padding(
-                              padding: EdgeInsets.all(12),
+                              padding: EdgeInsets.all(AppSpacing.sm),
                               child: SizedBox(
-                                width: 16,
+                                width: AppSpacing.md,
                                 height: 16,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
@@ -234,7 +235,7 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
         hintStyle: const TextStyle(color: AppColors.textHint, fontSize: 15),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
+          horizontal: AppSpacing.md,
           vertical: 14,
         ),
         suffixIcon: suffixIcon,

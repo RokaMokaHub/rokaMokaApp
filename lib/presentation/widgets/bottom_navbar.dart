@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:provider/provider.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -171,10 +172,10 @@ class BottomNavBar extends StatelessWidget {
       builder:
           (ctx) => Dialog(
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
             ),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
+              padding: const EdgeInsets.fromLTRB(28, AppSpacing.xl, 28, 28),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -186,7 +187,7 @@ class BottomNavBar extends StatelessWidget {
                       color: AppColors.brand,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     'O que você deseja fazer?',
                     style: GoogleFonts.poppins(
@@ -211,7 +212,7 @@ class BottomNavBar extends StatelessWidget {
                       onShowEditExposure();
                     },
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.xxs),
                 ],
               ),
             ),

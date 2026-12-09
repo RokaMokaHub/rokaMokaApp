@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -94,27 +96,13 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const AppStateView.loading();
     }
 
     if (_errorMessage != null) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.error_outline, size: 48, color: Colors.grey),
-            const SizedBox(height: 12),
-            const Text(
-              'Erro ao carregar emblemas',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: _loadEmblemas,
-              child: const Text('Tentar novamente'),
-            ),
-          ],
-        ),
+      return AppStateView.error(
+        title: 'Erro ao carregar emblemas',
+        onRetry: _loadEmblemas,
       );
     }
 
@@ -136,12 +124,12 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
                           size: 64,
                           color: Colors.grey,
                         ),
-                        SizedBox(height: 12),
+                        SizedBox(height: AppSpacing.sm),
                         Text(
                           'Nenhum emblema conquistado ainda.',
                           style: TextStyle(color: Colors.grey, fontSize: 16),
                         ),
-                        SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.xs),
                         Text(
                           'Colete todas as obras de uma exposição\npara ganhar seu emblema!',
                           style: TextStyle(color: Colors.grey, fontSize: 13),
@@ -159,7 +147,7 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
     return RefreshIndicator(
       onRefresh: () => _loadEmblemas(fromRefresh: true),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: GridView.builder(
           itemCount: _emblemas.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -188,7 +176,7 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
                       color: AppColors.brand,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     nome,
                     style: GoogleFonts.poppins(

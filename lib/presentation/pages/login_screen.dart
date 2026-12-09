@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -83,7 +84,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 constraints: BoxConstraints(
                   minHeight: MediaQuery.sizeOf(context).height * 0.5,
                 ),
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                padding: EdgeInsets.symmetric(
+                  vertical: 0,
+                  horizontal: AppSpacing.sm,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(36),
@@ -117,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.md),
                     SizedBox(
                       width: double.infinity,
                       child: AppGradientButton(
@@ -127,7 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             () => Navigator.pushNamed(context, connectRoute),
                       ),
                     ),
-                    SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.lg),
                     Text(
                       'Usuário novo?',
                       style: GoogleFonts.poppins(
@@ -135,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.md),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton(
@@ -145,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           foregroundColor: AppColors.brand,
                           padding: EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(32),
+                            borderRadius: BorderRadius.circular(AppRadius.xl),
                           ),
                           side: BorderSide(color: AppColors.brand),
                         ),

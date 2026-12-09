@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -259,7 +260,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                         children: [
                           // Botão de voltar
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: const EdgeInsets.all(AppSpacing.xs),
                             child: IconButton(
                               tooltip: 'Voltar',
                               icon: Icon(
@@ -286,12 +287,12 @@ class _ConnectPageState extends State<ConnectScreen> {
                                 Expanded(
                                   child: Container(
                                     width: double.infinity,
-                                    padding: EdgeInsets.all(24),
+                                    padding: EdgeInsets.all(AppSpacing.lg),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(16),
-                                        topRight: Radius.circular(16),
+                                        topLeft: Radius.circular(AppRadius.md),
+                                        topRight: Radius.circular(AppRadius.md),
                                       ),
                                     ),
                                     child: Column(
@@ -409,7 +410,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                     : null,
                                           ),
                                         ),
-                                        SizedBox(height: 4),
+                                        SizedBox(height: AppSpacing.xxs),
                                         Align(
                                           alignment: Alignment.centerRight,
                                           child: TextButton(
@@ -432,7 +433,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                             ),
                                           ),
                                         ),
-                                        SizedBox(height: 24),
+                                        SizedBox(height: AppSpacing.lg),
                                         // Botão "Entrar"
                                         AppGradientButton(
                                           label: 'Entrar',
@@ -440,7 +441,7 @@ class _ConnectPageState extends State<ConnectScreen> {
                                           isLoading: _isLoggingIn,
                                           onPressed: _validateFields,
                                         ),
-                                        SizedBox(height: 24),
+                                        SizedBox(height: AppSpacing.lg),
                                         Align(
                                           alignment: Alignment.bottomCenter,
                                           child: SafeArea(
@@ -450,7 +451,9 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                 decoration: BoxDecoration(
                                                   color: Colors.white,
                                                   borderRadius:
-                                                      BorderRadius.circular(16),
+                                                      BorderRadius.circular(
+                                                        AppRadius.md,
+                                                      ),
                                                 ),
                                                 child: Column(
                                                   mainAxisSize:
@@ -475,8 +478,10 @@ class _ConnectPageState extends State<ConnectScreen> {
                                                       color: Colors.grey,
                                                       padding:
                                                           const EdgeInsets.symmetric(
-                                                            horizontal: 24,
-                                                            vertical: 16,
+                                                            horizontal:
+                                                                AppSpacing.lg,
+                                                            vertical:
+                                                                AppSpacing.md,
                                                           ),
                                                       onPressed:
                                                           _isLoggingIn

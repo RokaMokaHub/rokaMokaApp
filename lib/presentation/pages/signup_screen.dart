@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -233,7 +234,9 @@ class _SignupPageState extends State<SignupScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 16.0),
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.md,
+                            ),
                             child: IconButton(
                               tooltip: 'Voltar',
                               icon: const Icon(
@@ -255,12 +258,14 @@ class _SignupPageState extends State<SignupScreen> {
                                 Expanded(
                                   child: Container(
                                     width: double.infinity,
-                                    padding: const EdgeInsets.all(24),
+                                    padding: const EdgeInsets.all(
+                                      AppSpacing.lg,
+                                    ),
                                     decoration: const BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(16),
-                                        topRight: Radius.circular(16),
+                                        topLeft: Radius.circular(AppRadius.md),
+                                        topRight: Radius.circular(AppRadius.md),
                                       ),
                                     ),
                                     child: Column(
@@ -302,7 +307,7 @@ class _SignupPageState extends State<SignupScreen> {
                                           onErrorChanged:
                                               (e) => _firstNameError = e,
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Sobrenome
                                         _buildTextField(
@@ -320,7 +325,7 @@ class _SignupPageState extends State<SignupScreen> {
                                           onErrorChanged:
                                               (e) => _lastNameError = e,
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Usuário
                                         _buildTextField(
@@ -334,7 +339,7 @@ class _SignupPageState extends State<SignupScreen> {
                                           validator: _validateName,
                                           onErrorChanged: (e) => _nameError = e,
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Email
                                         _buildTextField(
@@ -351,7 +356,7 @@ class _SignupPageState extends State<SignupScreen> {
                                           onErrorChanged:
                                               (e) => _emailError = e,
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Senha
                                         _buildTextField(
@@ -376,7 +381,7 @@ class _SignupPageState extends State<SignupScreen> {
                                             );
                                           },
                                         ),
-                                        const SizedBox(height: 16),
+                                        const SizedBox(height: AppSpacing.md),
 
                                         // Confirmar senha
                                         _buildTextField(
@@ -494,7 +499,7 @@ class _SignupPageState extends State<SignupScreen> {
                     : null,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 26.0,
-              vertical: 12.0,
+              vertical: AppSpacing.sm,
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30.0),
@@ -516,7 +521,7 @@ class _SignupPageState extends State<SignupScreen> {
         ),
         if (_submitted && error != null)
           Padding(
-            padding: const EdgeInsets.only(left: 16.0, top: 6.0),
+            padding: const EdgeInsets.only(left: AppSpacing.md, top: 6.0),
             child: Text(
               error,
               style: TextStyle(

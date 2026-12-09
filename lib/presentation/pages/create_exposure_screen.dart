@@ -1,15 +1,15 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../widgets/qr_scanner_page.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/domain/validators/link_validator.dart';
 import 'package:roka_moka_app/presentation/pages/location_form_screen.dart';
 import 'package:roka_moka_app/presentation/pages/review_exposure_screen.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
+import 'package:roka_moka_app/presentation/widgets/exposure_form_widgets.dart';
 
 // Classe principal da tela de criação de exposição
 class CreateExposureScreen extends StatefulWidget {
@@ -53,37 +53,41 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
     return Scaffold(
       appBar: _buildAppBar(),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(AppSpacing.md),
         child: Form(
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSectionHeader('Dados da exposição'),
-              const SizedBox(height: 16),
-              _buildTextField(
-                _nomeExposicaoController,
-                'Nome da exposição',
-                true,
+              FormSectionHeader('Dados da exposição'),
+              const SizedBox(height: AppSpacing.md),
+              ExposureTextField(
+                controller: _nomeExposicaoController,
+                label: 'Nome da exposição',
+                required: true,
                 maxLength: 30,
               ),
-              const SizedBox(height: 16),
-              _buildDropdownMuseus(),
-              const SizedBox(height: 12),
-              _buildAddLocationButton(),
-              const SizedBox(height: 16),
-              _buildTextField(
-                _descricaoExposicaoController,
-                'Descrição da exposição',
-                false,
+              const SizedBox(height: AppSpacing.md),
+              LocationDropdownField(
+                locais: _locais,
+                selectedId: _localSelecionadoId,
+                isLoading: _isLoadingLocais,
+                onChanged: (v) => setState(() => _localSelecionadoId = v),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              AddLocationButton(onPressed: _openAddLocationForm),
+              const SizedBox(height: AppSpacing.md),
+              ExposureTextField(
+                controller: _descricaoExposicaoController,
+                label: 'Descrição da exposição',
                 maxLines: 4,
                 maxLength: 255,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.lg),
               _buildObras(),
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSpacing.xl),
               _buildSalvarButton(),
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSpacing.xl),
             ],
           ),
         ),
@@ -108,8 +112,8 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
         decoration: BoxDecoration(
           gradient: AppColors.brandGradient,
           borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(32),
-            bottomRight: Radius.circular(32),
+            bottomLeft: Radius.circular(AppRadius.xl),
+            bottomRight: Radius.circular(AppRadius.xl),
           ),
         ),
       ),
@@ -122,157 +126,9 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
     );
   }
 
-  Widget _buildSectionHeader(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Row(
-        children: [
-          Container(
-            width: 4,
-            height: 22,
-            decoration: BoxDecoration(
-              gradient: AppColors.brandGradient,
-              borderRadius: BorderRadius.circular(4),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            title,
-            style: GoogleFonts.poppins(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-              color: AppColors.brand,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildObraHeader(int index) {
     return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          decoration: BoxDecoration(
-            gradient: AppColors.brandGradient,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Text(
-            'Obra ${index + 1} de ${_obras.length}',
-            style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTextField(
-    TextEditingController controller,
-    String label,
-    bool required, {
-    int maxLines = 1,
-    int? maxLength,
-    String? Function(String?)? validator,
-  }) {
-    final double borderRadiusValue = 30.0;
-
-    final OutlineInputBorder roundedInputBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(borderRadiusValue)),
-      borderSide: const BorderSide(color: AppColors.brand, width: 2.0),
-    );
-
-    return TextFormField(
-      controller: controller,
-      maxLines: maxLines,
-      maxLength: maxLength,
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: TextStyle(color: AppColors.disabled),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20.0,
-          vertical: 12.0,
-        ),
-        border: roundedInputBorder,
-        enabledBorder: roundedInputBorder,
-        focusedBorder: roundedInputBorder,
-        alignLabelWithHint: maxLines > 1 ? true : false,
-      ),
-      validator: (value) {
-        if (required && (value == null || value.isEmpty)) {
-          return 'Por favor, insira $label';
-        }
-        return validator?.call(value);
-      },
-    );
-  }
-
-  Widget _buildDropdownMuseus() {
-    final double borderRadiusValue = 30.0;
-    final OutlineInputBorder roundedInputBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(borderRadiusValue)),
-      borderSide: const BorderSide(color: AppColors.brand, width: 2.0),
-    );
-
-    final hasSelectedLocation = _locais.any(
-      (location) => location.id == _localSelecionadoId,
-    );
-
-    return DropdownButtonFormField<String>(
-      isExpanded: true,
-      dropdownColor: Colors.white,
-      decoration: InputDecoration(
-        labelText: 'Selecione o local',
-        labelStyle: TextStyle(color: AppColors.disabled),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20.0,
-          vertical: 12.0,
-        ),
-        border: roundedInputBorder,
-        enabledBorder: roundedInputBorder,
-        focusedBorder: roundedInputBorder,
-      ),
-      initialValue: hasSelectedLocation ? _localSelecionadoId : null,
-      items:
-          _locais
-              .map(
-                (location) => DropdownMenuItem(
-                  value: location.id,
-                  child: Text(location.name),
-                ),
-              )
-              .toList(),
-      onChanged:
-          _isLoadingLocais
-              ? null
-              : (newValue) => setState(() => _localSelecionadoId = newValue),
-      hint:
-          _isLoadingLocais
-              ? const Text('Carregando locais...')
-              : const Text('Escolha um local'),
-      validator:
-          (value) =>
-              value == null || value.isEmpty
-                  ? 'Por favor, selecione um local'
-                  : null,
-    );
-  }
-
-  Widget _buildAddLocationButton() {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: TextButton.icon(
-        onPressed: _openAddLocationForm,
-        icon: Icon(Icons.add_location_alt_outlined, color: AppColors.brand),
-        label: Text(
-          'Adicionar local',
-          style: TextStyle(color: AppColors.brand),
-        ),
-      ),
+      children: [ObraCounterBadge(index: index, total: _obras.length)],
     );
   }
 
@@ -280,7 +136,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader('Obras da exposição'),
+        FormSectionHeader('Obras da exposição'),
         ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -289,7 +145,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.md),
                 _buildObraHeader(index),
                 _buildObraForm(_obras, index),
               ],
@@ -314,7 +170,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
   Widget _buildObraForm(List<Obra> obras, int index) {
     final obra = obras[index];
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Column(
         children: [
           if (obras.length > 1)
@@ -327,80 +183,39 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
                 label: const Text('Excluir obra'),
               ),
             ),
-          _buildTextField(obra.artistaController, 'Nome do artista', true),
-          const SizedBox(height: 16),
-          _buildTextField(obra.tituloController, 'Título da obra', false),
-          const SizedBox(height: 16),
-          _buildTextField(
-            obra.descricaoController,
-            'Texto sobre a obra',
-            false,
+          ExposureTextField(
+            controller: obra.artistaController,
+            label: 'Nome do artista',
+            required: true,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          ExposureTextField(
+            controller: obra.tituloController,
+            label: 'Título da obra',
+          ),
+          const SizedBox(height: AppSpacing.md),
+          ExposureTextField(
+            controller: obra.descricaoController,
+            label: 'Texto sobre a obra',
             maxLines: 4,
             maxLength: 255,
           ),
-          const SizedBox(height: 16),
-          _buildTextField(
-            obra.linkController,
-            'Link da obra',
-            false,
+          const SizedBox(height: AppSpacing.md),
+          ExposureTextField(
+            controller: obra.linkController,
+            label: 'Link da obra',
             validator: (value) => LinkValidator.validate(value).errorMessage,
           ),
-          const SizedBox(height: 16),
-          _buildQrCodeScanner(obra),
-          const SizedBox(height: 16),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Imagem da obra',
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
-              ),
-              const SizedBox(height: 8),
-              GestureDetector(
-                onTap: () async {
-                  if (obra.imagem != null) {
-                    setState(() => obra.imagem = null);
-                  } else {
-                    final picked = await ImagePicker().pickImage(
-                      source: ImageSource.gallery,
-                    );
-                    if (picked != null) {
-                      setState(() => obra.imagem = picked);
-                    }
-                  }
-                },
-                child: Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16.0),
-                    border: Border.all(color: AppColors.brand, width: 2.0),
-                    color: Colors.white,
-                  ),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      if (obra.imagem != null)
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(14.0),
-                          child: Image.file(
-                            File(obra.imagem!.path),
-                            width: 120,
-                            height: 120,
-                            fit: BoxFit.cover,
-                          ),
-                        )
-                      else
-                        Icon(
-                          Icons.attachment,
-                          color: AppColors.disabled,
-                          size: 40,
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+          const SizedBox(height: AppSpacing.md),
+          QrCodeField(
+            value: obra.qrCodeValue,
+            onScan: () => _scanQrCode(obra),
+            onClear: () => setState(() => obra.qrCodeValue = null),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          ArtworkImagePicker(
+            file: obra.imagem,
+            onChanged: (f) => setState(() => obra.imagem = f),
           ),
         ],
       ),
@@ -412,64 +227,6 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
       label: 'Salvar exposição',
       fontSize: 15,
       onPressed: _salvarExposicao,
-    );
-  }
-
-  Widget _buildQrCodeScanner(Obra obra) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'QR Code Vinculado',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
-        ),
-        const SizedBox(height: 8),
-        GestureDetector(
-          onTap: () => _scanQrCode(obra),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: AppColors.brand, width: 2.0),
-              color: Colors.white,
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  obra.qrCodeValue != null
-                      ? Icons.qr_code
-                      : Icons.qr_code_scanner,
-                  color:
-                      obra.qrCodeValue != null
-                          ? AppColors.brand
-                          : AppColors.disabled,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    obra.qrCodeValue ?? 'Toque para escanear o QR Code',
-                    style: TextStyle(
-                      color:
-                          obra.qrCodeValue != null
-                              ? AppColors.brand
-                              : AppColors.disabled,
-                      fontSize: 14,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (obra.qrCodeValue != null)
-                  IconButton(
-                    tooltip: 'Remover QR Code',
-                    onPressed: () => setState(() => obra.qrCodeValue = null),
-                    icon: Icon(Icons.close, color: AppColors.disabled),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 

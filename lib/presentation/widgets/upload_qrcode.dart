@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:image_picker/image_picker.dart';
 import 'snack_bar_rejeitada.dart';
 
@@ -79,7 +80,7 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
       onTap: _showImageSourceDialog,
       child: Container(
         height: 120,
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey.shade400),
           borderRadius: BorderRadius.circular(8),
@@ -97,7 +98,7 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.error_outline, color: Colors.red, size: 32),
-                        SizedBox(height: 4),
+                        SizedBox(height: AppSpacing.xxs),
                         Text(
                           'Erro ao carregar',
                           textAlign: TextAlign.center,
@@ -110,7 +111,7 @@ class _QrCodeUploadFieldState extends State<QrCodeUploadField> {
               )
             else
               const Icon(Icons.qr_code_sharp, size: 32, color: Colors.grey),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               _qrCodeImageFile != null ? 'Alterar QR Code' : widget.label,
               textAlign: TextAlign.center,

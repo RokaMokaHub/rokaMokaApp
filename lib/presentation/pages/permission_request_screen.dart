@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/domain/services/request_role_service.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
@@ -112,8 +113,8 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
       child: Opacity(
         opacity: carregandoPermissao ? 0.6 : 1,
         child: Container(
-          margin: const EdgeInsets.symmetric(vertical: 8),
-          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+          padding: const EdgeInsets.all(AppSpacing.md),
           decoration: BoxDecoration(
             color: Colors.grey.shade300,
             border: Border.all(
@@ -125,7 +126,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
           child: Row(
             children: [
               Icon(icon, color: Colors.black54, size: 48),
-              const SizedBox(width: 24),
+              const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +139,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                         color: Colors.grey.shade600,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: AppSpacing.xxs),
                     Text(
                       descricao,
                       style: TextStyle(
@@ -176,8 +177,8 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
           decoration: const BoxDecoration(
             gradient: AppColors.brandGradient,
             borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(32),
-              bottomRight: Radius.circular(32),
+              bottomLeft: Radius.circular(AppRadius.xl),
+              bottomRight: Radius.circular(AppRadius.xl),
             ),
           ),
         ),
@@ -202,7 +203,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             _buildCargoTile(
               cargo: 'Curador',
               descricao: 'Gerencie e organize conteúdos das exposições.',
@@ -220,7 +221,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                     (solicitacaoFeita || carregandoPermissao)
                         ? null
                         : AppColors.brandGradient,
-                borderRadius: BorderRadius.circular(32),
+                borderRadius: BorderRadius.circular(AppRadius.xl),
                 color:
                     (solicitacaoFeita || carregandoPermissao)
                         ? Colors.grey[400]
@@ -237,7 +238,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                   shadowColor: Colors.transparent,
                   minimumSize: const Size(double.infinity, 50),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(32),
+                    borderRadius: BorderRadius.circular(AppRadius.xl),
                   ),
                 ),
                 child: const Text(
@@ -247,9 +248,9 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
               ),
             ),
             if (solicitacaoFeita) ...[
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSpacing.xl),
               const Divider(),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
               Center(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -263,12 +264,12 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSpacing.xs),
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(
                         vertical: 10,
-                        horizontal: 48,
+                        horizontal: AppSpacing.xxl,
                       ),
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.grey.shade600),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/password_text_field.dart';
 
@@ -86,7 +88,7 @@ class _EditProfileState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(body: AppStateView.loading());
     }
     return Scaffold(
       body: SafeArea(
@@ -97,7 +99,10 @@ class _EditProfileState extends State<EditProfileScreen> {
             _appBar(context),
             _buildStack(),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.md,
+                vertical: 20,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 20,
@@ -130,21 +135,24 @@ Widget _textField(String placeholder, TextEditingController textController) {
     controller: textController,
     enabled: false,
     decoration: InputDecoration(
-      contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      contentPadding: EdgeInsets.symmetric(
+        vertical: 10,
+        horizontal: AppSpacing.sm,
+      ),
       hintText: placeholder,
       hintStyle: TextStyle(color: AppColors.textHint),
       suffixIcon: Icon(Icons.edit, color: AppColors.textHint, size: 18.86),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(50),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         borderSide: BorderSide(color: AppColors.borderStrong, width: 2),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(50),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         borderSide: BorderSide(color: AppColors.brand, width: 2),
       ),
       disabledBorder: OutlineInputBorder(
         // 👈 Estilo quando desabilitado
-        borderRadius: BorderRadius.circular(50),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         borderSide: BorderSide(color: AppColors.borderStrong, width: 2),
       ),
     ),
@@ -191,7 +199,11 @@ Widget _buildStack() {
 
 Widget _appBar(BuildContext context) {
   return Container(
-    padding: EdgeInsets.only(top: 40, left: 16, right: 16),
+    padding: EdgeInsets.only(
+      top: 40,
+      left: AppSpacing.md,
+      right: AppSpacing.md,
+    ),
     decoration: BoxDecoration(color: AppColors.brandDark),
     child: Row(
       children: [

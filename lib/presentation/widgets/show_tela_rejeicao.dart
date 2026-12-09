@@ -1,5 +1,6 @@
 // show_tela_rejeicao.dart
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 
 void showTelaRejeicao({
@@ -13,11 +14,11 @@ void showTelaRejeicao({
     builder:
         (_) => Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Container(
             width: MediaQuery.of(context).size.width * 0.9,
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -26,7 +27,7 @@ void showTelaRejeicao({
                   style: TextStyle(fontSize: 18),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.md),
                 SizedBox(
                   height: 150,
                   width: double.infinity,
@@ -41,14 +42,16 @@ void showTelaRejeicao({
                         color: AppColors.textHint,
                       ),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(16)),
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(AppRadius.md),
+                        ),
                       ),
-                      contentPadding: EdgeInsets.all(12),
+                      contentPadding: EdgeInsets.all(AppSpacing.sm),
                     ),
                     textAlignVertical: TextAlignVertical.top,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.lg),
                 Row(
                   children: [
                     Expanded(
@@ -59,7 +62,7 @@ void showTelaRejeicao({
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           backgroundColor: Colors.transparent,
                           shadowColor: Colors.transparent,
@@ -67,7 +70,7 @@ void showTelaRejeicao({
                         child: Ink(
                           decoration: BoxDecoration(
                             color: Colors.grey,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -83,7 +86,7 @@ void showTelaRejeicao({
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () {
@@ -93,7 +96,7 @@ void showTelaRejeicao({
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           backgroundColor: Colors.transparent,
                           shadowColor: Colors.transparent,
@@ -101,7 +104,7 @@ void showTelaRejeicao({
                         child: Ink(
                           decoration: BoxDecoration(
                             gradient: AppColors.brandGradient,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 14),

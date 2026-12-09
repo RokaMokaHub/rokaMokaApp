@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -128,7 +130,7 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       builder:
           (_) => Column(
@@ -136,7 +138,12 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
             children: [
               const _BottomSheetHandle(),
               SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                padding: const EdgeInsets.fromLTRB(
+                  20,
+                  AppSpacing.sm,
+                  20,
+                  AppSpacing.xl,
+                ),
                 child: _ExhibitionHeader(
                   exposicao: _exposicao,
                   quantidadeObras: _obras.length,
@@ -150,7 +157,7 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const AppStateView.loading();
     }
 
     if (_isForbidden) {
@@ -194,12 +201,12 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
   }) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, size: 64, color: AppColors.textSecondary),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.md),
             Text(
               titulo,
               style: GoogleFonts.poppins(
@@ -209,7 +216,7 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               mensagem,
               style: GoogleFonts.poppins(
@@ -220,7 +227,7 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
               textAlign: TextAlign.center,
             ),
             if (onRetry != null) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.md),
               TextButton(
                 onPressed: onRetry,
                 child: const Text('Tentar novamente'),
@@ -248,11 +255,15 @@ class _Header extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(32),
-          bottomRight: Radius.circular(32),
+          bottomLeft: Radius.circular(AppRadius.xl),
+          bottomRight: Radius.circular(AppRadius.xl),
         ),
       ),
-      padding: EdgeInsets.only(top: topPadding + 4, bottom: 12, right: 4),
+      padding: EdgeInsets.only(
+        top: topPadding + AppSpacing.xxs,
+        bottom: AppSpacing.sm,
+        right: AppSpacing.xxs,
+      ),
       child: Row(
         children: [
           IconButton(
@@ -261,7 +272,7 @@ class _Header extends StatelessWidget {
             onPressed: onBack,
           ),
           const Icon(Icons.museum, color: Colors.white, size: 26),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.xs),
           Expanded(
             child: Text(
               titulo,
@@ -296,7 +307,7 @@ class _BottomSheetHandle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       child: Container(
         width: 32,
         height: 4,
@@ -337,7 +348,10 @@ class _ExhibitionHeader extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.brand.withValues(alpha: 0.2)),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: 10,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -379,16 +393,16 @@ class _ExhibitionHeader extends StatelessWidget {
             _InfoLine(icon: Icons.place_outlined, texto: local),
           ],
           if (quantidade != null) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xxs),
             _InfoLine(
               icon: Icons.collections_outlined,
               texto: '$quantidade ${quantidade == 1 ? 'obra' : 'obras'}',
             ),
           ],
           if (emblemDescricao.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             const Divider(height: 1),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             _InfoLine(
               icon: Icons.emoji_events_outlined,
               texto: emblemDescricao,
@@ -472,14 +486,14 @@ class _ArtworkCarouselState extends State<_ArtworkCarousel> {
                 (context, index) => Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 6,
-                    vertical: 4,
+                    vertical: AppSpacing.xxs,
                   ),
                   child: _ArtworkCard(artwork: widget.obras[index % _total]),
                 ),
           ),
         ),
         if (_total > 1) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             '${_realIndex + 1} de $_total',
             style: GoogleFonts.poppins(
@@ -488,7 +502,7 @@ class _ArtworkCarouselState extends State<_ArtworkCarousel> {
               color: AppColors.textSecondary,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.xs),
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 6,
@@ -501,13 +515,13 @@ class _ArtworkCarouselState extends State<_ArtworkCarousel> {
                 height: 8,
                 decoration: BoxDecoration(
                   color: active ? AppColors.brand : AppColors.divider,
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(AppRadius.xs),
                 ),
               );
             }),
           ),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.md),
       ],
     );
   }
@@ -541,7 +555,7 @@ class _ArtworkCard extends StatelessWidget {
           ),
         ],
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: LayoutBuilder(
         builder: (context, constraints) {
           return Column(
@@ -555,7 +569,7 @@ class _ArtworkCard extends StatelessWidget {
                 width: double.infinity,
                 child: _ArtworkImage(image: image),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
               // Texto em tamanho normal e completo. Fica numa área rolável
               // apenas como segurança: com descrições de até 255 caracteres e o
               // espaço disponível, ele aparece inteiro sem precisar rolar.
@@ -644,7 +658,7 @@ class _ArtworkImage extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       clipBehavior: Clip.antiAlias,
       child: Base64Image(image, fit: BoxFit.contain),

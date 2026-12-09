@@ -1,6 +1,7 @@
 // image_upload_field.dart (novo arquivo)
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:image_picker/image_picker.dart';
 import 'snack_bar_rejeitada.dart';
 
@@ -80,7 +81,7 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
       onTap: _showImageSourceDialog,
       child: Container(
         height: 120,
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey.shade400),
           borderRadius: BorderRadius.circular(8),
@@ -98,7 +99,7 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.error_outline, color: Colors.red, size: 32),
-                        SizedBox(height: 4),
+                        SizedBox(height: AppSpacing.xxs),
                         Text(
                           'Erro ao carregar',
                           textAlign: TextAlign.center,
@@ -115,7 +116,7 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
                 size: 32,
                 color: Colors.grey,
               ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               _displayedImageFile != null ? 'Alterar Imagem' : widget.label,
               textAlign: TextAlign.center,

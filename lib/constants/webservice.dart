@@ -83,4 +83,7 @@ const String createEmblemEndpoint = '$activeserver/emblems/create';
 
 String getEmblemByIdEndpoint(String id) => '$activeserver/emblems/$id';
 
+String emblemsByExhibitionEndpoint(int exhibitionId) =>
+    '$activeserver/emblems?exhibitionId=$exhibitionId';
+
 String deleteEmblemEndpoint(String id) => '$activeserver/emblems/$id';

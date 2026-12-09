@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -22,9 +23,11 @@ class UrgentAlertDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
+        padding: const EdgeInsets.fromLTRB(28, AppSpacing.xl, 28, 28),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -37,7 +40,7 @@ class UrgentAlertDialog extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               content,
               style: GoogleFonts.poppins(
@@ -56,7 +59,7 @@ class UrgentAlertDialog extends StatelessWidget {
               label: cancelText,
               onPressed: () => Navigator.pop(context, false),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xxs),
           ],
         ),
       ),

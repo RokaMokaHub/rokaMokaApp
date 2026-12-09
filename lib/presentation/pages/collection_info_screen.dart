@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
 import 'package:roka_moka_app/constants/routes.dart';
@@ -118,10 +120,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
     if (_isLoading) {
       return Scaffold(
         body: Stack(
-          children: [
-            _buildHeader(context),
-            const Center(child: CircularProgressIndicator()),
-          ],
+          children: [_buildHeader(context), const AppStateView.loading()],
         ),
       );
     }
@@ -131,20 +130,10 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
         body: Stack(
           children: [
             _buildHeader(context),
-            Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_outline, size: 48, color: Colors.grey),
-                  const SizedBox(height: 12),
-                  const Text('Erro ao carregar exposição'),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    onPressed: _loadData,
-                    child: const Text('Tentar novamente'),
-                  ),
-                ],
-              ),
+            AppStateView.error(
+              title: 'Erro ao carregar exposição',
+              titleStyle: const TextStyle(),
+              onRetry: _loadData,
             ),
           ],
         ),
@@ -180,8 +169,8 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
               ),
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 16,
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.md,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -208,7 +197,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                           size: 16,
                           color: Colors.grey,
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: AppSpacing.xxs),
                         Flexible(
                           child: Text(
                             museum,
@@ -227,7 +216,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                       style: const TextStyle(fontSize: 14),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSpacing.lg),
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
@@ -253,17 +242,17 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                             minHeight: 6,
                             backgroundColor: Colors.grey[300],
                             color: AppColors.brandMuted,
-                            borderRadius: BorderRadius.circular(4),
+                            borderRadius: BorderRadius.circular(AppRadius.xs),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.sm),
                         Text(
                           '$_collectedStars/$_totalStars',
                           style: const TextStyle(color: AppColors.brandMuted),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.md),
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
@@ -274,10 +263,10 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.sm),
                     _buildEmblemSection(),
                     if (_artworks.isNotEmpty) ...[
-                      const SizedBox(height: 24),
+                      const SizedBox(height: AppSpacing.lg),
                       const Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
@@ -321,7 +310,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
                         },
                       ),
                     ],
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSpacing.lg),
                     Container(
                       margin: const EdgeInsets.only(bottom: 18),
                       decoration: BoxDecoration(
@@ -391,7 +380,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
             ),
           ),
           if (nome.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               nome,
               style: const TextStyle(
@@ -403,7 +392,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
             ),
           ],
           if (descricao.isNotEmpty) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xxs),
             Text(
               descricao,
               style: const TextStyle(fontSize: 13, color: Colors.black54),
@@ -430,13 +419,13 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
               color: Colors.orange,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.xs),
           const Text(
             'Emblema em processamento...',
             style: TextStyle(fontSize: 13, color: Colors.orange),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.xxs),
           const Text(
             'Atualize a tela de emblemas em alguns instantes.',
             style: TextStyle(fontSize: 11, color: Colors.grey),
@@ -479,7 +468,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
           size: 48,
           color: AppColors.textHint,
         ),
-        SizedBox(height: 8),
+        SizedBox(height: AppSpacing.xs),
         Text(
           'Imagem indisponível',
           style: TextStyle(color: AppColors.textHint, fontSize: 14),
@@ -500,7 +489,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
           width: double.infinity,
           alignment: Alignment.topLeft,
           child: Padding(
-            padding: const EdgeInsets.only(top: 20.0, left: 8.0),
+            padding: const EdgeInsets.only(top: 20.0, left: AppSpacing.xs),
             child: IconButton(
               tooltip: 'Voltar',
               icon: const Icon(Icons.arrow_back, color: Colors.white),

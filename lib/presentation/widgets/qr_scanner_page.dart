@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -85,7 +86,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                   'Aponte a câmera para o QR Code da obra',
                   style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.lg),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -94,7 +95,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                       builder: (context, state, _) {
                         final torch = state.torchState;
                         if (torch == TorchState.unavailable) {
-                          return const SizedBox(width: 48);
+                          return const SizedBox(width: AppSpacing.xxl);
                         }
                         return IconButton(
                           tooltip: 'Lanterna',
@@ -120,7 +121,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: AppSpacing.xl),
               ],
             ),
           ),
@@ -155,7 +156,7 @@ class _ScanOverlayPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final window = RRect.fromRectAndRadius(
       scanWindow,
-      const Radius.circular(16),
+      const Radius.circular(AppRadius.md),
     );
 
     final background = Path()..addRect(Offset.zero & size);
@@ -194,7 +195,7 @@ class _ScannerError extends StatelessWidget {
       color: Colors.black,
       child: Center(
         child: Padding(
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(AppSpacing.xl),
           child: Text(
             message,
             textAlign: TextAlign.center,
