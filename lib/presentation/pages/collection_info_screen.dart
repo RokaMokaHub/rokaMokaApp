@@ -428,7 +428,7 @@ class _CollectionInfoScreenState extends State<CollectionInfoScreen> {
           const SizedBox(height: AppSpacing.xxs),
           const Text(
             'Atualize a tela de emblemas em alguns instantes.',
-            style: TextStyle(fontSize: 11, color: Colors.grey),
+            style: TextStyle(fontSize: 12, color: Colors.grey),
             textAlign: TextAlign.center,
           ),
         ],

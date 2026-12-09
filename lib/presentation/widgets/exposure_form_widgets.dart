@@ -142,7 +142,7 @@ class FormSectionHeader extends StatelessWidget {
             child: Text(
               title,
               style: GoogleFonts.poppins(
-                fontSize: 17,
+                fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.brandText,
               ),

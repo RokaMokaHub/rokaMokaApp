@@ -584,7 +584,7 @@ class _ArtworkCard extends StatelessWidget {
                           nome,
                           textAlign: TextAlign.center,
                           style: GoogleFonts.poppins(
-                            fontSize: 21,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: AppColors.brand,
                           ),

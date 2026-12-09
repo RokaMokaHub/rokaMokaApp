@@ -265,7 +265,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
                 const Text(
                   'Obra não encontrada',
                   style: TextStyle(
-                    fontSize: 26,
+                    fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: AppColors.brandDark,
                   ),

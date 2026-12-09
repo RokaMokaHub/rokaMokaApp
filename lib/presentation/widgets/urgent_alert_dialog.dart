@@ -34,7 +34,7 @@ class UrgentAlertDialog extends StatelessWidget {
             Text(
               title,
               style: GoogleFonts.poppins(
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: AppColors.brand,
               ),

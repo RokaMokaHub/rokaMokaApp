@@ -192,7 +192,7 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
                     Text(
                       exposicao,
                       style: GoogleFonts.poppins(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: Colors.black54,
                       ),
                       overflow: TextOverflow.ellipsis,
