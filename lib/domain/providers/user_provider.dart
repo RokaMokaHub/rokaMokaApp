@@ -11,7 +11,7 @@ class UserProvider with ChangeNotifier {
 
   Future<void> loadRole() async {
     final prefs = await SharedPreferences.getInstance();
-    final roleString = prefs.getString('user_role') ?? 'comum'; // padrão: anon
+    final roleString = prefs.getString('user_role') ?? 'comum';
     _role = _parseRole(roleString);
     notifyListeners();
   }
@@ -20,6 +20,14 @@ class UserProvider with ChangeNotifier {
     _role = role;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('user_role', role.name);
+    notifyListeners();
+  }
+
+  /// Volta ao cargo de menor privilégio e apaga o cargo persistido (logout).
+  Future<void> clear() async {
+    _role = UserRole.anon;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('user_role');
     notifyListeners();
   }
 
