@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:roka_moka_app/core/network/api_exception.dart';
 
 class ViaCepAddress {
   final String logradouro;
@@ -33,19 +36,38 @@ class ViaCepService {
   Future<ViaCepAddress> fetchAddress(String cep) async {
     final digits = cep.replaceAll(RegExp(r'\D'), '');
     if (digits.length != 8) {
-      throw Exception('CEP inválido: deve conter exatamente 8 dígitos.');
+      throw const ApiException(
+        'CEP inválido: deve conter exatamente 8 dígitos.',
+      );
     }
 
     final uri = Uri.parse('https://viacep.com.br/ws/$digits/json/');
-    final response = await _client.get(uri);
-
-    if (response.statusCode != 200) {
-      throw Exception('CEP inválido ou serviço indisponível.');
+    final http.Response response;
+    try {
+      response = await _client.get(uri).timeout(const Duration(seconds: 10));
+    } on TimeoutException {
+      throw const ApiException.network('A busca do CEP demorou demais.');
+    } on SocketException {
+      throw const ApiException.network();
+    } on http.ClientException {
+      throw const ApiException.network();
     }
 
-    final data = jsonDecode(response.body) as Map<String, dynamic>;
+    if (response.statusCode != 200) {
+      throw const ApiException('CEP inválido ou serviço indisponível.');
+    }
+
+    final Object? data;
+    try {
+      data = jsonDecode(response.body);
+    } on FormatException {
+      throw const ApiException('CEP inválido ou serviço indisponível.');
+    }
+    if (data is! Map<String, dynamic>) {
+      throw const ApiException('CEP inválido ou serviço indisponível.');
+    }
     if (data['erro'] == true || data['erro'] == 'true') {
-      throw Exception('CEP não encontrado.');
+      throw const ApiException('CEP não encontrado.');
     }
 
     return ViaCepAddress.fromJson(data);

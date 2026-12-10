@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/services/request_role_service.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
@@ -84,7 +85,7 @@ class _SolicitarPermissaoScreenState extends State<SolicitarPermissaoScreen> {
       if (!mounted) return;
       final snackBar = SnackBarRejeitada(
         titulo: "Erro ao solicitar!",
-        subtitulo: e.toString(),
+        subtitulo: friendlyErrorMessage(e),
       ).buildSnackBar(context);
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
     }

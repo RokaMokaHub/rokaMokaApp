@@ -1,8 +1,7 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:http/http.dart' as http;
 import 'package:roka_moka_app/constants/webservice.dart';
+import 'package:roka_moka_app/core/network/api_client.dart';
+import 'package:roka_moka_app/core/network/api_exception.dart';
 
 import 'auth_service.dart';
 
@@ -80,22 +79,18 @@ class LocationPayload {
 }
 
 class LocationService {
-  final AuthService _authService;
-  final http.Client _client;
+  final ApiClient _api;
 
   LocationService({AuthService? authService, http.Client? client})
-    : _authService = authService ?? AuthService(),
-      _client = client ?? http.Client();
+    : _api = ApiClient(authService: authService, client: client);
 
   Future<List<Location>> listLocations() async {
-    final response = await _authorizedGet(Uri.parse(listLocationsEndpoint));
-    final body = _decodeResponse(response);
-    final rawList = body['body'];
-
+    final response = await _api.get(Uri.parse(listLocationsEndpoint));
+    response.ensureSuccess('Erro ao listar locais.');
+    final rawList = response.body;
     if (rawList is! List) {
-      throw Exception('Resposta inválida ao listar locais.');
+      throw const ApiException('Resposta inválida ao listar locais.');
     }
-
     return rawList
         .whereType<Map<String, dynamic>>()
         .map(Location.fromJson)
@@ -103,119 +98,23 @@ class LocationService {
   }
 
   Future<Location> createLocation(LocationPayload payload) async {
-    final response = await _authorizedWrite(
+    final response = await _api.post(
       Uri.parse(createLocationEndpoint),
-      payload.toJson(),
-      method: 'POST',
+      json: payload.toJson(),
     );
-
-    final body = _decodeResponse(response);
-    final rawLocation = body['body'];
-
-    if (rawLocation is! Map<String, dynamic>) {
-      throw Exception('Resposta inválida ao criar local.');
-    }
-
-    return Location.fromJson(rawLocation);
+    return Location.fromJson(response.bodyMap('Erro ao criar local.'));
   }
 
   Future<Location> updateLocation(String id, LocationPayload payload) async {
-    final response = await _authorizedWrite(
+    final response = await _api.patch(
       Uri.parse(updateLocationEndpoint),
-      payload.toUpdateJson(id),
-      method: 'PATCH',
+      json: payload.toUpdateJson(id),
     );
-
-    final body = _decodeResponse(response);
-    final rawLocation = body['body'];
-
-    if (rawLocation is! Map<String, dynamic>) {
-      throw Exception('Resposta inválida ao editar local.');
-    }
-
-    return Location.fromJson(rawLocation);
-  }
-
-  Future<http.Response> _authorizedGet(Uri uri) async {
-    final token = await _authService.getToken();
-    return _client.get(
-      uri,
-      headers: {
-        'Content-Type': 'application/json',
-        HttpHeaders.authorizationHeader: 'Bearer $token',
-      },
-    );
-  }
-
-  Future<http.Response> _authorizedWrite(
-    Uri uri,
-    Map<String, dynamic> body, {
-    required String method,
-  }) async {
-    final token = await _authService.getToken();
-    final headers = {
-      'Content-Type': 'application/json',
-      HttpHeaders.authorizationHeader: 'Bearer $token',
-    };
-    final encodedBody = jsonEncode(body);
-
-    switch (method) {
-      case 'POST':
-        return _client.post(uri, headers: headers, body: encodedBody);
-      case 'PATCH':
-        return _client.patch(uri, headers: headers, body: encodedBody);
-      default:
-        throw ArgumentError('Método HTTP não suportado: $method');
-    }
-  }
-
-  Map<String, dynamic> _decodeResponse(http.Response response) {
-    final dynamic data =
-        response.body.isEmpty ? <String, dynamic>{} : jsonDecode(response.body);
-
-    if (response.statusCode == 200 || response.statusCode == 201) {
-      if (data is Map<String, dynamic>) {
-        return data;
-      }
-      throw Exception('Resposta inválida da API.');
-    }
-
-    if (data is Map<String, dynamic>) {
-      throw Exception(
-        data['error'] ?? data['exceptionMessage'] ?? 'Erro ao processar local.',
-      );
-    }
-
-    throw Exception('Erro ao processar local.');
+    return Location.fromJson(response.bodyMap('Erro ao editar local.'));
   }
 
   Future<void> deleteLocation(String id) async {
-    final uri = Uri.parse('$deleteLocationEndpoint/$id');
-
-    final response = await _authorizedDelete(uri);
-
-    if (response.statusCode != 200 && response.statusCode != 204) {
-      final data = response.body.isEmpty ? null : jsonDecode(response.body);
-
-      if (data is Map<String, dynamic>) {
-        throw Exception(
-          data['error'] ?? data['exceptionMessage'] ?? 'Erro ao excluir local.',
-        );
-      }
-
-      throw Exception('Erro ao excluir local.');
-    }
-  }
-
-  Future<http.Response> _authorizedDelete(Uri uri) async {
-    final token = await _authService.getToken();
-
-    return _client.delete(
-      uri,
-      headers: {
-        'Content-Type': 'application/json',
-        HttpHeaders.authorizationHeader: 'Bearer $token',
-      },
-    );
+    final response = await _api.delete(Uri.parse(deleteLocationEndpoint(id)));
+    response.ensureSuccess('Erro ao excluir local.');
   }
 }

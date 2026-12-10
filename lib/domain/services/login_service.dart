@@ -1,77 +1,58 @@
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:device_info_plus/device_info_plus.dart';
-import 'package:http/http.dart' as http;
 import 'package:roka_moka_app/constants/webservice.dart';
+import 'package:roka_moka_app/core/network/api_client.dart';
+import 'package:roka_moka_app/core/network/api_exception.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 
 import 'auth_service.dart';
 
 //Classe responsavel pelo login via banco do usuario
 class LoginService {
-  final AuthService _authService = AuthService();
+  final AuthService _authService;
+  final ApiClient _api;
+  final UserService _userService;
+
+  LoginService({
+    AuthService? authService,
+    ApiClient? apiClient,
+    UserService? userService,
+  }) : _authService = authService ?? AuthService(),
+       _api = apiClient ?? ApiClient(authService: authService),
+       _userService = userService ?? UserService(authService: authService);
 
   Future<void> login(String nome, String password) async {
-    final deviceId = await getDeviceId();
-    final url = Uri.parse(loginEndpoint);
-    final credentials = base64Encode(utf8.encode('$nome:$password'));
-
-    final response = await http.get(
-      url,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Basic $credentials',
-      },
+    final deviceId = await _userService.getDeviceId();
+    final response = await _api.getWithBasicAuth(
+      Uri.parse(loginEndpoint),
+      user: nome,
+      password: password,
     );
 
-    final data = jsonDecode(response.body);
-
-    if (response.statusCode == 200 && data['body']?['jwt'] != null) {
-      final token = data['body']['jwt'];
-
-      await _authService.saveAuthData(
-        token: token,
-        email: '',
-        userName: nome,
-        deviceId: deviceId,
-        firstName: '',
-        lastName: '',
-      );
-
-      final userInfo = await UserService().getUserInfo();
-      final firstName =
-          userInfo['body']?['firstName'] ?? userInfo['firstName'] ?? nome;
-      final lastName =
-          userInfo['body']?['lastName'] ?? userInfo['lastName'] ?? '';
-      final email = userInfo['body']?['email'] ?? userInfo['email'] ?? nome;
-
-      // 🔹 Atualiza os dados salvos com os nomes corretos
-      await _authService.saveAuthData(
-        token: token,
-        email: email,
-        userName: nome,
-        deviceId: deviceId,
-        firstName: firstName,
-        lastName: lastName,
-      );
-    } else {
-      final errorMessage = data['error'] ?? 'Erro ao fazer login.';
-      throw errorMessage;
-    }
-  }
-
-  Future<String> getDeviceId() async {
-    final deviceInfo = DeviceInfoPlugin();
-
-    if (Platform.isAndroid) {
-      final androidInfo = await deviceInfo.androidInfo;
-      return androidInfo.id; // ou androidId
-    } else if (Platform.isIOS) {
-      final iosInfo = await deviceInfo.iosInfo;
-      return iosInfo.identifierForVendor ?? 'ios-unknown';
+    final body = response.bodyMap('Erro ao fazer login.');
+    final token = body['jwt'];
+    if (token is! String || token.isEmpty) {
+      throw const ApiException('Resposta inválida do servidor.');
     }
 
-    return 'unsupported-platform';
+    // Limpa resquícios de uma sessão anterior antes de gravar a nova.
+    await _authService.clearAuthData();
+    await _authService.saveAuthData(
+      token: token,
+      email: '',
+      userName: nome,
+      deviceId: deviceId,
+      firstName: '',
+      lastName: '',
+    );
+
+    final userInfo = await _userService.getUserInfo();
+    final user = userInfo['body'] is Map ? userInfo['body'] as Map : userInfo;
+    await _authService.saveAuthData(
+      token: token,
+      email: '${user['email'] ?? nome}',
+      userName: nome,
+      deviceId: deviceId,
+      firstName: '${user['firstName'] ?? nome}',
+      lastName: '${user['lastName'] ?? ''}',
+    );
   }
 }

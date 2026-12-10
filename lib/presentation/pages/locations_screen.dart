@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/presentation/pages/location_form_screen.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
@@ -149,7 +150,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
       });
       final snackBar = SnackBarRejeitada(
         titulo: 'Erro ao carregar locais',
-        subtitulo: e.toString(),
+        subtitulo: friendlyErrorMessage(e),
       ).buildSnackBar(context);
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
     }
@@ -192,7 +193,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
 
       final snackBar = SnackBarRejeitada(
         titulo: 'Erro ao excluir local',
-        subtitulo: e.toString(),
+        subtitulo: friendlyErrorMessage(e),
       ).buildSnackBar(context);
 
       ScaffoldMessenger.of(context).showSnackBar(snackBar);

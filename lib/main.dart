@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:roka_moka_app/constants/routes.dart';
+import 'package:roka_moka_app/core/network/api_exception.dart';
 import 'package:roka_moka_app/core/theme/app_theme.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
@@ -69,6 +70,7 @@ void main() async {
       };
       if (privilegedRoles.contains(serverRole) && tokenRole != serverRole) {
         await authService.clearAuthData();
+        await userProvider.clear();
         loggedIn = false;
         permissionsChanged = true;
       }
@@ -76,9 +78,15 @@ void main() async {
       if (kDebugMode) {
         debugPrint('Erro ao sincronizar usuário: $e');
       }
-      await authService.clearAuthData();
-      loggedIn = false;
-      sessionExpired = true;
+      // Só derruba a sessão quando o servidor recusa o token. Sem rede (ou
+      // servidor fora do ar) o usuário continua logado e as telas exibem o
+      // erro de conexão, em vez de perder uma conta anônima sem senha.
+      if (e is ApiException && (e.isUnauthorized || e.isForbidden)) {
+        await authService.clearAuthData();
+        await userProvider.clear();
+        loggedIn = false;
+        sessionExpired = true;
+      }
     }
   }
 
@@ -135,10 +143,10 @@ class _MyAppState extends State<MyApp> {
   }
 
   void _handleUri(Uri uri) {
-    if (uri.host == 'rokamoka.inf.ufpel.edu.br') {
+    if (uri.scheme == 'https' && uri.host == 'rokamoka.inf.ufpel.edu.br') {
       final token = uri.queryParameters['token'];
 
-      if (token != null) {
+      if (token != null && token.isNotEmpty) {
         navigatorKey.currentState?.pushNamed(
           forgotPasswordRoute,
           arguments: token,

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:roka_moka_app/constants/auth_messages.dart';
 import 'package:roka_moka_app/constants/routes.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
+import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/presentation/widgets/urgent_alert_dialog.dart';
 
@@ -28,7 +30,9 @@ Future<void> promptPermissionChangedReLogin(BuildContext context) async {
 
   if (deveRelogar != true || !context.mounted) return;
 
+  final userProvider = context.read<UserProvider>();
   await AuthService().clearAuthData();
+  await userProvider.clear();
   if (!context.mounted) return;
 
   Navigator.of(

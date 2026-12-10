@@ -3,11 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
+import 'package:roka_moka_app/core/utils/external_link.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../widgets/snack_bar_rejeitada.dart';
 
@@ -64,7 +65,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
       });
     } catch (e) {
       setState(() {
-        errorMessage = 'Erro ao carregar os detalhes da obra: ${e.toString()}';
+        errorMessage = friendlyErrorMessage(e);
         isLoading = false;
       });
     }
@@ -241,7 +242,7 @@ class _PostQRCodeScreenState extends State<PostQRCodeScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBarRejeitada(
             titulo: 'Erro ao coletar estrela',
-            subtitulo: e.toString(),
+            subtitulo: friendlyErrorMessage(e),
           ).buildSnackBar(context),
         );
       }
@@ -453,12 +454,7 @@ class _LinkSection extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         InkWell(
-          onTap: () async {
-            final uri = Uri.tryParse(link);
-            if (uri != null && await canLaunchUrl(uri)) {
-              await launchUrl(uri, mode: LaunchMode.externalApplication);
-            }
-          },
+          onTap: () => openExternalLink(link),
           child: Text(
             link,
             style: const TextStyle(

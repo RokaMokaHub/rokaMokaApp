@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:roka_moka_app/core/network/api_exception.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
@@ -99,7 +101,7 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
       } catch (e) {
         if (!mounted) return;
         final snackBar = SnackBarRejeitada(
-          titulo: _verificaRetornoLoginInvalido(e.toString()),
+          titulo: _verificaRetornoLoginInvalido(e),
           subtitulo: "Tente novamente!",
         ).buildSnackBar(context);
 
@@ -108,14 +110,18 @@ class _SwitchPasswordScreenState extends State<SwitchPasswordScreen> {
     }
   }
 
-  String _verificaRetornoLoginInvalido(String retorno) {
+  String _verificaRetornoLoginInvalido(Object erro) {
+    final retorno =
+        erro is ApiException && erro.isUnauthorized
+            ? 'Unauthorized'
+            : friendlyErrorMessage(erro);
     if (retorno == 'Unauthorized') {
       return 'Credenciais inválidas, senha não foi alterada!';
     }
     if (retorno == "A senha informada é inválida") {
       return 'A senha informada é inválida';
     }
-    return 'Erro desconhecido';
+    return retorno;
   }
 
   @override

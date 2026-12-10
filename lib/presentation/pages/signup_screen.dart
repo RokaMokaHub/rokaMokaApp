@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
@@ -199,7 +200,7 @@ class _SignupPageState extends State<SignupScreen> {
       if (!mounted) return;
       if (kDebugMode) {
         final snackBar = SnackBarRejeitada(
-          titulo: e.toString(),
+          titulo: friendlyErrorMessage(e),
           subtitulo: "Tente novamente!",
         ).buildSnackBar(context);
         ScaffoldMessenger.of(context).showSnackBar(snackBar);

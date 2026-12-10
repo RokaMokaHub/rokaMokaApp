@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/provider.dart';
 import 'package:roka_moka_app/constants/routes.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/auth_service.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 import 'package:roka_moka_app/presentation/widgets/app_tab_header.dart';
@@ -288,8 +290,10 @@ Widget _buildButton(String descrButton, BuildContext context) {
           if (!context.mounted) return;
 
           if (shouldLogout == true) {
-            final authService = AuthService();
-            authService.clearAuthData();
+            final userProvider = context.read<UserProvider>();
+            await AuthService().clearAuthData();
+            await userProvider.clear();
+            if (!context.mounted) return;
             Navigator.pushNamedAndRemoveUntil(
               context,
               loginRoute,

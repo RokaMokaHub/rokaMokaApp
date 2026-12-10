@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:roka_moka_app/constants/auth_messages.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
 import 'package:roka_moka_app/domain/services/exposure_service.dart';
 import 'package:roka_moka_app/domain/validators/link_validator.dart';
@@ -43,26 +43,18 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
   final ArtworkService _artworkService = ArtworkService();
   bool _isLoading = false;
 
-  String _mensagemErro(Object e) {
-    final msg = e.toString();
-    if (msg.startsWith('Exception: ')) {
-      return msg.substring('Exception: '.length);
-    }
-    return msg;
-  }
-
   /// Mostra o erro adequado. Se o servidor recusou por permissões defasadas
   /// (token com `scope` anterior ao upgrade de cargo), oferece re-login em vez
   /// do snackbar genérico de erro.
   Future<void> _exibirErro(String titulo, Object e) async {
-    if (_mensagemErro(e) == permissionChangedMessage) {
+    if (isPermissionChangedError(e)) {
       await promptPermissionChangedReLogin(context);
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBarRejeitada(
         titulo: titulo,
-        subtitulo: _mensagemErro(e),
+        subtitulo: friendlyErrorMessage(e),
       ).buildSnackBar(context),
     );
   }

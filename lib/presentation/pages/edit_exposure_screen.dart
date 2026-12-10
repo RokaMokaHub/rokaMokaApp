@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:roka_moka_app/constants/auth_messages.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/services/artwork_service.dart';
 import 'package:roka_moka_app/domain/services/emblem_service.dart';
 import 'package:roka_moka_app/domain/services/exposure_service.dart';
@@ -132,7 +132,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       if (!mounted) return;
       setState(() {
         _isLoadingExhibitions = false;
-        _loadExhibitionsError = e.toString();
+        _loadExhibitionsError = friendlyErrorMessage(e);
       });
     }
   }
@@ -204,7 +204,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       if (!mounted) return;
       setState(() {
         _isLoadingObraData = false;
-        _loadObraError = e.toString();
+        _loadObraError = friendlyErrorMessage(e);
       });
     }
   }
@@ -334,18 +334,17 @@ class EditExposureScreenState extends State<EditExposureScreen> {
   }
 
   /// Exibe o erro de salvamento. Se o servidor recusou por permissões defasadas
-  /// (403 → [permissionChangedMessage]), oferece re-login em vez do snackbar.
+  /// (403 → [PermissionChangedException]), oferece re-login em vez do snackbar.
   Future<void> _tratarErroEdicao(String titulo, Object e) async {
-    final msg =
-        e.toString().startsWith('Exception: ')
-            ? e.toString().substring('Exception: '.length)
-            : e.toString();
-    if (msg == permissionChangedMessage) {
+    if (isPermissionChangedError(e)) {
       await promptPermissionChangedReLogin(context);
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBarRejeitada(titulo: titulo, subtitulo: msg).buildSnackBar(context),
+      SnackBarRejeitada(
+        titulo: titulo,
+        subtitulo: friendlyErrorMessage(e),
+      ).buildSnackBar(context),
     );
   }
 
@@ -387,7 +386,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBarRejeitada(
           titulo: 'Erro ao excluir exposição',
-          subtitulo: e.toString(),
+          subtitulo: friendlyErrorMessage(e),
         ).buildSnackBar(context),
       );
     }
@@ -438,7 +437,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBarRejeitada(
           titulo: 'Erro ao excluir obra',
-          subtitulo: e.toString(),
+          subtitulo: friendlyErrorMessage(e),
         ).buildSnackBar(context),
       );
     }
@@ -492,7 +491,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBarRejeitada(
           titulo: 'Erro ao excluir emblema',
-          subtitulo: e.toString(),
+          subtitulo: friendlyErrorMessage(e),
         ).buildSnackBar(context),
       );
     }
@@ -534,7 +533,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBarRejeitada(
           titulo: 'Erro ao criar emblema',
-          subtitulo: result.error.toString(),
+          subtitulo: friendlyErrorMessage(result.error!),
         ).buildSnackBar(context),
       );
     }

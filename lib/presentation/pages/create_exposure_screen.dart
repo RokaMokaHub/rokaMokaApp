@@ -3,6 +3,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/domain/validators/link_validator.dart';
 import 'package:roka_moka_app/presentation/pages/location_form_screen.dart';
@@ -290,7 +291,7 @@ class _CreateExposureScreenState extends State<CreateExposureScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBarRejeitada(
           titulo: 'Erro ao carregar locais',
-          subtitulo: e.toString(),
+          subtitulo: friendlyErrorMessage(e),
         ).buildSnackBar(context),
       );
     }

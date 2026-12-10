@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:roka_moka_app/core/network/api_exception.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/providers/user_provider.dart';
 import 'package:roka_moka_app/domain/services/login_service.dart';
 import 'package:roka_moka_app/presentation/controllers/home_controller.dart';
@@ -127,7 +129,7 @@ class _ConnectPageState extends State<ConnectScreen> {
       } catch (error) {
         if (!mounted) return;
         final snackBar = SnackBarRejeitada(
-          titulo: _verificaRetornoLoginInvalido(error.toString()),
+          titulo: _verificaRetornoLoginInvalido(error),
           subtitulo: "Tente novamente!",
         ).buildSnackBar(context);
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -182,7 +184,7 @@ class _ConnectPageState extends State<ConnectScreen> {
     } catch (error) {
       if (!mounted) return;
       final snackBar = SnackBarRejeitada(
-        titulo: _verificaRetornoLoginInvalido(error.toString()),
+        titulo: _verificaRetornoLoginInvalido(error),
         subtitulo: "Tente novamente!",
       ).buildSnackBar(context);
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -206,14 +208,18 @@ class _ConnectPageState extends State<ConnectScreen> {
     }
   }
 
-  String _verificaRetornoLoginInvalido(String retorno) {
+  String _verificaRetornoLoginInvalido(Object erro) {
+    final retorno =
+        erro is ApiException && erro.isUnauthorized
+            ? 'Unauthorized'
+            : friendlyErrorMessage(erro);
     if (retorno == 'Unauthorized') {
       return 'Credenciais inválidas, login não realizado!';
     }
     if (retorno == "O nome do usuário já está sendo utilizado") {
       return 'O nome do usuário já está sendo utilizado!';
     }
-    return 'Erro desconhecido';
+    return retorno;
   }
 
   // Função para validar ambos os campos e tentar o login
