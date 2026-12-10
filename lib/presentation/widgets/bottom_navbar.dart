@@ -59,7 +59,7 @@ class BottomNavBar extends StatelessWidget {
           _showCuratorModal(context);
           break;
         case UserRole.pesquisador:
-          _showOnlyExposure(context);
+          _showResearcherModal(context);
           break;
         case UserRole.comum:
           Navigator.pushNamed(context, permissionRequestRoute);
@@ -143,7 +143,9 @@ class BottomNavBar extends StatelessWidget {
     );
   }
 
-  void _showOnlyExposure(BuildContext context) {
+  /// Pesquisador: exposição e locais (o backend libera a escrita em
+  /// `/exhibition/**` e `/location/**` para ADMINISTRATOR e RESEARCHER).
+  void _showResearcherModal(BuildContext context) {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -160,6 +162,14 @@ class BottomNavBar extends StatelessWidget {
                   onTap: () {
                     Navigator.pop(modalContext);
                     _showExposureChoiceDialog(context);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.place_outlined),
+                  title: const Text('Locais'),
+                  onTap: () {
+                    Navigator.pop(modalContext);
+                    onShowLocations();
                   },
                 ),
               ],
