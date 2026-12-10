@@ -1,60 +1,25 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
-
-import '../../constants/webservice.dart';
-import 'auth_service.dart';
+import 'package:roka_moka_app/constants/webservice.dart';
+import 'package:roka_moka_app/core/network/api_client.dart';
 
 //Classe para gerenciar as solicitações de acesso
 class ManageRoleRequestService {
-  final _authService = AuthService();
-  final urlListPermission = Uri.parse(listPermissionsEndPoint);
+  final ApiClient _api;
+
+  ManageRoleRequestService({ApiClient? apiClient})
+    : _api = apiClient ?? ApiClient();
 
   /// lista de permissoes
   Future<Map<String, dynamic>> listRequestpermissions() async {
-    final token = await _authService.getToken();
-    final response = await http.get(
-      urlListPermission,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-
-    final data = jsonDecode(response.body);
-
-    if (response.statusCode == 200) {
-      return data;
-    } else {
-      final errorMessage =
-          data['exceptionMessage'] ?? 'Erro ao carregar lista de solicitações';
-      throw errorMessage;
-    }
+    final response = await _api.get(Uri.parse(listPermissionsEndPoint));
+    return response.envelope('Erro ao carregar lista de solicitações.');
   }
 
   //aceita permissoes
   Future<Map<String, dynamic>> acceptPermissions(int permissionId) async {
-    final token = await _authService.getToken();
-    final urlAcceptPermission = Uri.parse(
-      acceptPermissionEndpoint(permissionId),
+    final response = await _api.post(
+      Uri.parse(acceptPermissionEndpoint(permissionId)),
     );
-    final response = await http.post(
-      urlAcceptPermission,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-
-    final data = jsonDecode(response.body);
-
-    if (response.statusCode == 200) {
-      return data;
-    } else {
-      final errorMessage =
-          data['exceptionMessage'] ?? 'Erro ao aceitar solicitação';
-      throw errorMessage;
-    }
+    return response.envelope('Erro ao aceitar solicitação.');
   }
 
   //rejeita permissoes
@@ -63,32 +28,10 @@ class ManageRoleRequestService {
     String motivo,
     String userName,
   ) async {
-    final token = await _authService.getToken();
-
-    final urlRejectPermission = Uri.parse(
-      rejectPermissionEndpoint(permissionId),
+    final response = await _api.post(
+      Uri.parse(rejectPermissionEndpoint(permissionId)),
+      json: {'id': permissionId, 'justificativa': motivo, 'userName': userName},
     );
-
-    final response = await http.post(
-      urlRejectPermission,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-      body: jsonEncode({
-        'id': permissionId,
-        'justificativa': motivo,
-        'userName': userName,
-      }),
-    );
-
-    final data = jsonDecode(response.body);
-
-    if (response.statusCode == 200) {
-      return data;
-    } else {
-      final errorMessage = data['error'] ?? 'Erro ao rejeitar solicitação';
-      throw errorMessage;
-    }
+    return response.envelope('Erro ao rejeitar solicitação.');
   }
 }
