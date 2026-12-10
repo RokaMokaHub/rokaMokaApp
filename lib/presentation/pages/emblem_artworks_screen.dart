@@ -3,10 +3,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
+import 'package:roka_moka_app/core/utils/external_link.dart';
 import 'package:roka_moka_app/domain/services/emblem_service.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// Tela somente-leitura que lista todas as obras de uma exposição cujo emblema
 /// já foi conquistado pelo usuário. O acesso é garantido pelo backend
@@ -70,7 +71,7 @@ class _EmblemArtworksScreenState extends State<EmblemArtworksScreen> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = e.toString();
+          _errorMessage = friendlyErrorMessage(e);
           _isLoading = false;
         });
       }
@@ -587,15 +588,7 @@ class _ArtworkCard extends StatelessWidget {
                         if (link.isNotEmpty) ...[
                           const SizedBox(height: 10),
                           InkWell(
-                            onTap: () async {
-                              final uri = Uri.tryParse(link);
-                              if (uri != null && await canLaunchUrl(uri)) {
-                                await launchUrl(
-                                  uri,
-                                  mode: LaunchMode.externalApplication,
-                                );
-                              }
-                            },
+                            onTap: () => openExternalLink(link),
                             child: Text(
                               link,
                               textAlign: TextAlign.center,

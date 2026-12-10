@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_button.dart';
 
 import '../widgets/qr_scanner_page.dart';
@@ -42,7 +43,7 @@ class _QRCodeScreenState extends State<QRCodeScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBarRejeitada(
           titulo: 'Erro ao iniciar a câmera',
-          subtitulo: e.message ?? e.toString(),
+          subtitulo: e.message ?? friendlyErrorMessage(e),
         ).buildSnackBar(context),
       );
     } finally {

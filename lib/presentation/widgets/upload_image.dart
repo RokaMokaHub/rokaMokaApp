@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 
 import 'snack_bar_rejeitada.dart';
 
@@ -39,7 +40,7 @@ class _ImageUploadFieldState extends State<ImageUploadField> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBarRejeitada(
             titulo: 'Erro ao selecionar imagem',
-            subtitulo: e.toString(),
+            subtitulo: friendlyErrorMessage(e),
           ).buildSnackBar(context),
         );
       }

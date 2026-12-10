@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
 import 'package:roka_moka_app/presentation/widgets/snack_bar_aceita.dart';
@@ -92,8 +93,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         _isLoading = false;
       });
 
-      final snackBar = SnackBarRejeitada(
-        titulo: "Erro ao aceitar permissão: $e",
+      final snackBar = const SnackBarRejeitada(
+        titulo: "Erro ao carregar solicitações",
         subtitulo:
             "Tente novamente mais tarde. Se o erro persistir, entre em contato com o suporte.",
       ).buildSnackBar(context);
@@ -149,8 +150,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         _applyFilter(_selectedFilter);
       });
 
-      final snackBar = SnackBarRejeitada(
-        titulo: "Erro ao aceitar permissão: $e",
+      final snackBar = const SnackBarRejeitada(
+        titulo: "Erro ao aceitar permissão",
         subtitulo:
             "Tente novamente mais tarde. Se o erro persistir, entre em contato com o suporte.",
       ).buildSnackBar(context);
@@ -188,7 +189,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
 
       final snackBar = SnackBarRejeitada(
         nome: request.userName,
-        titulo: e.toString(),
+        titulo: friendlyErrorMessage(e),
         subtitulo:
             "Tente novamente mais tarde. Se o erro persistir, entre em contato com o suporte.",
       ).buildSnackBar(context);

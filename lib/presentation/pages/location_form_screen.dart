@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
 import 'package:roka_moka_app/domain/services/via_cep_service.dart';
 import 'package:roka_moka_app/presentation/widgets/app_gradient_app_bar.dart';
@@ -75,7 +76,7 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBarRejeitada(
           titulo: 'CEP não encontrado',
-          subtitulo: e.toString(),
+          subtitulo: friendlyErrorMessage(e),
         ).buildSnackBar(context),
       );
     } finally {
@@ -343,7 +344,7 @@ class _LocationFormScreenState extends State<LocationFormScreen> {
 
       final snackBar = SnackBarRejeitada(
         titulo: 'Erro ao salvar local',
-        subtitulo: e.toString(),
+        subtitulo: friendlyErrorMessage(e),
       ).buildSnackBar(context);
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
       setState(() {

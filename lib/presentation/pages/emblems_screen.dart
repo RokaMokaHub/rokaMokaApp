@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
+import 'package:roka_moka_app/core/utils/error_message.dart';
 import 'package:roka_moka_app/domain/services/user_service.dart';
 import 'package:roka_moka_app/presentation/pages/emblem_artworks_screen.dart';
 import 'package:roka_moka_app/presentation/widgets/app_state_view.dart';
@@ -76,7 +77,7 @@ class _EmblemsScreenState extends State<EmblemsScreen> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = e.toString();
+          _errorMessage = friendlyErrorMessage(e);
           _isLoading = false;
         });
       }
