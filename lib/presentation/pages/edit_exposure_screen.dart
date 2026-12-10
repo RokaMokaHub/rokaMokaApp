@@ -247,13 +247,43 @@ class EditExposureScreenState extends State<EditExposureScreen> {
     var algumCampoEstruturalIgnorado = false;
 
     for (final obra in _obras) {
+      final link = LinkValidator.normalizeOrNull(obra.linkController.text);
+
+      // Obra adicionada nesta edição: cria. Ao criar, ela recebe o id do
+      // servidor; assim, se uma obra seguinte falhar e o usuário salvar de
+      // novo, esta é atualizada em vez de duplicada.
+      if (obra.isNova) {
+        try {
+          final saved = await _artworkService.createArtworkMultipart(
+            exhibitionId: _selectedExhibitionId!,
+            nome: obra.tituloController.text,
+            nomeArtista: obra.artistaController.text,
+            descricao: obra.descricaoController.text,
+            link: link ?? '',
+            qrCode: obra.qrCodeValue,
+            imagem: obra.imagemNova,
+          );
+          if (!mounted) return;
+          setState(() {
+            obra.id = saved['id'] as int?;
+            _reconciliarObra(obra, saved);
+          });
+        } catch (e) {
+          if (!mounted) return;
+          setState(() => _isSaving = false);
+          await _tratarErroEdicao('Erro ao adicionar obra', e);
+          return;
+        }
+        continue;
+      }
+
       try {
         final saved = await _artworkService.updateArtwork(
-          id: obra.id,
+          id: obra.id!,
           nome: obra.tituloController.text,
           nomeArtista: obra.artistaController.text,
           descricao: obra.descricaoController.text,
-          link: LinkValidator.normalizeOrNull(obra.linkController.text) ?? '',
+          link: link ?? '',
           qrCode: obra.qrCodeValue,
           imagem: obra.imagemNova,
         );
@@ -309,6 +339,10 @@ class EditExposureScreenState extends State<EditExposureScreen> {
     obra.descricaoController.text = (saved['descricao'] ?? '').toString();
     obra.linkController.text = (saved['link'] ?? '').toString();
     obra.qrCodeValue = saved['qrCode']?.toString();
+    final imagemSalva = saved['image'];
+    if (imagemSalva is String && imagemSalva.isNotEmpty) {
+      obra.imagemBase64Atual = imagemSalva;
+    }
     obra.imagemNova = null;
   }
 
@@ -405,6 +439,30 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       return;
     }
 
+    final obra = _obras[index];
+
+    // Obra adicionada nesta edição e ainda não salva: nada a apagar no
+    // servidor. Só pede confirmação se o usuário já preencheu algo.
+    if (obra.isNova) {
+      if (obra.temConteudo) {
+        final remover = await showDialog<bool>(
+          context: context,
+          builder:
+              (_) => const UrgentAlertDialog(
+                title: 'Remover obra nova',
+                content:
+                    'Os dados preenchidos nesta obra ainda não foram salvos e serão descartados.',
+                confirmText: 'Remover',
+                cancelText: 'Cancelar',
+              ),
+        );
+        if (remover != true || !mounted) return;
+      }
+      setState(() => _obras.remove(obra));
+      obra.dispose();
+      return;
+    }
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder:
@@ -419,13 +477,11 @@ class EditExposureScreenState extends State<EditExposureScreen> {
 
     if (confirmed != true || !mounted) return;
 
-    final obra = _obras[index];
     try {
-      await _artworkService.deleteArtwork(obra.id);
+      await _artworkService.deleteArtwork(obra.id!);
       if (!mounted) return;
-      setState(() {
-        _obras.removeAt(index);
-      });
+      setState(() => _obras.remove(obra));
+      obra.dispose();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBarAceita(
           titulo: 'Obra excluída!',
@@ -441,6 +497,19 @@ class EditExposureScreenState extends State<EditExposureScreen> {
         ).buildSnackBar(context),
       );
     }
+  }
+
+  // ── Adicionar obra ────────────────────────────────────────────────────────
+
+  /// A exposição em edição já tem emblema. O emblema é conquistado ao coletar
+  /// todas as obras; adicionar uma obra depois mudaria a regra para quem já o
+  /// conquistou, então a adição fica bloqueada (mesma linha do backend, que
+  /// trava os campos estruturais das obras nesse caso).
+  bool get _exposicaoTemEmblema =>
+      _emblemByExhibitionId.containsKey(_selectedExhibitionId);
+
+  void _adicionarObra() {
+    setState(() => _obras.add(ObraEdit()));
   }
 
   // ── Dialog de detalhes do emblema ─────────────────────────────────────────
@@ -762,7 +831,9 @@ class EditExposureScreenState extends State<EditExposureScreen> {
                 },
               ),
             ],
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.xs),
+            _buildAdicionarObra(),
+            const SizedBox(height: AppSpacing.lg),
             _buildSalvarButton(),
             const SizedBox(height: AppSpacing.lg),
             _buildEmblemaSectionStep1(),
@@ -776,6 +847,7 @@ class EditExposureScreenState extends State<EditExposureScreen> {
   // ── Widgets auxiliares ────────────────────────────────────────────────────
 
   Widget _buildObraHeader(int index) {
+    final isNova = _obras[index].isNova;
     return Padding(
       padding: const EdgeInsets.only(
         top: AppSpacing.xs,
@@ -783,14 +855,45 @@ class EditExposureScreenState extends State<EditExposureScreen> {
       ),
       child: Row(
         children: [
-          ObraCounterBadge(index: index, total: _obras.length),
+          ObraCounterBadge(index: index, total: _obras.length, isNew: isNova),
           const Spacer(),
           IconButton(
             icon: const Icon(Icons.delete_outline, color: AppColors.danger),
-            tooltip: 'Excluir obra',
+            tooltip: isNova ? 'Remover obra nova' : 'Excluir obra',
             onPressed: () => _excluirObra(index),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildAdicionarObra() {
+    if (_exposicaoTemEmblema) {
+      return const Row(
+        children: [
+          Icon(Icons.lock_outline, color: AppColors.textSecondary),
+          SizedBox(width: AppSpacing.xs),
+          Expanded(
+            child: Text(
+              'Esta exposição já tem emblema, por isso não é possível adicionar novas obras.',
+              style: TextStyle(
+                fontSize: AppFontSize.sm,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    return Align(
+      alignment: Alignment.centerRight,
+      child: TextButton.icon(
+        // Cor pelo estilo (e não fixa no ícone/texto) para o estado
+        // desabilitado, durante o salvamento, ficar cinza.
+        style: TextButton.styleFrom(foregroundColor: AppColors.brandText),
+        onPressed: _isSaving ? null : _adicionarObra,
+        icon: const Icon(Icons.add),
+        label: const Text('Adicionar obra'),
       ),
     );
   }
@@ -953,9 +1056,11 @@ class EditExposureScreenState extends State<EditExposureScreen> {
 
 // ── Modelo interno ─────────────────────────────────────────────────────────
 
+/// Obra no formulário de edição. Sem [id], é uma obra adicionada nesta edição
+/// e ainda não salva no servidor.
 class ObraEdit {
-  final int id;
-  final String? imagemBase64Atual;
+  int? id;
+  String? imagemBase64Atual;
 
   final TextEditingController artistaController = TextEditingController();
   final TextEditingController tituloController = TextEditingController();
@@ -964,7 +1069,18 @@ class ObraEdit {
   String? qrCodeValue;
   XFile? imagemNova;
 
-  ObraEdit({required this.id, this.imagemBase64Atual});
+  ObraEdit({this.id, this.imagemBase64Atual});
+
+  bool get isNova => id == null;
+
+  /// Algum campo foi preenchido (usado para confirmar antes de descartar).
+  bool get temConteudo =>
+      artistaController.text.trim().isNotEmpty ||
+      tituloController.text.trim().isNotEmpty ||
+      descricaoController.text.trim().isNotEmpty ||
+      linkController.text.trim().isNotEmpty ||
+      qrCodeValue != null ||
+      imagemNova != null;
 
   void dispose() {
     artistaController.dispose();

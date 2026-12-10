@@ -158,12 +158,18 @@ class FormSectionHeader extends StatelessWidget {
   }
 }
 
-/// Pílula "Obra X de Y".
+/// Pílula "Obra X de Y" (com "· nova" para obra ainda não salva).
 class ObraCounterBadge extends StatelessWidget {
   final int index;
   final int total;
+  final bool isNew;
 
-  const ObraCounterBadge({super.key, required this.index, required this.total});
+  const ObraCounterBadge({
+    super.key,
+    required this.index,
+    required this.total,
+    this.isNew = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -177,7 +183,7 @@ class ObraCounterBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        'Obra ${index + 1} de $total',
+        'Obra ${index + 1} de $total${isNew ? ' · nova' : ''}',
         style: GoogleFonts.poppins(
           fontSize: AppFontSize.sm,
           fontWeight: FontWeight.w600,
