@@ -91,9 +91,8 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
     }
 
     for (var obra in widget.obras) {
-      bool success;
       try {
-        success = await _artworkService.createArtworkMultipart(
+        await _artworkService.createArtworkMultipart(
           exhibitionId: exhibitionId,
           nome: obra.tituloController.text,
           descricao: obra.descricaoController.text,
@@ -106,18 +105,6 @@ class _ReviewExposureScreenState extends State<ReviewExposureScreen> {
         if (!mounted) return;
         setState(() => _isLoading = false);
         await _exibirErro('Erro ao salvar obra', e);
-        return;
-      }
-
-      if (!success) {
-        if (!mounted) return;
-        setState(() => _isLoading = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBarRejeitada(
-            titulo: 'Erro ao salvar obra',
-            subtitulo: 'Erro desconhecido ao salvar uma das obras.',
-          ).buildSnackBar(context),
-        );
         return;
       }
     }

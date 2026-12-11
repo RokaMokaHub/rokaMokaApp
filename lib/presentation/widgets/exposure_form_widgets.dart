@@ -7,7 +7,9 @@ import 'package:roka_moka_app/core/theme/app_colors.dart';
 import 'package:roka_moka_app/core/theme/app_spacing.dart';
 import 'package:roka_moka_app/core/theme/app_typography.dart';
 import 'package:roka_moka_app/domain/services/location_service.dart';
+import 'package:roka_moka_app/domain/validators/image_validator.dart';
 import 'package:roka_moka_app/presentation/widgets/base64_image.dart';
+import 'package:roka_moka_app/presentation/widgets/snack_bar_rejeitada.dart';
 
 /// Widgets compartilhados pelos formulários de criar e editar exposição.
 /// Visual idêntico ao que existia duplicado em cada tela.
@@ -156,12 +158,18 @@ class FormSectionHeader extends StatelessWidget {
   }
 }
 
-/// Pílula "Obra X de Y".
+/// Pílula "Obra X de Y" (com "· nova" para obra ainda não salva).
 class ObraCounterBadge extends StatelessWidget {
   final int index;
   final int total;
+  final bool isNew;
 
-  const ObraCounterBadge({super.key, required this.index, required this.total});
+  const ObraCounterBadge({
+    super.key,
+    required this.index,
+    required this.total,
+    this.isNew = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +183,7 @@ class ObraCounterBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        'Obra ${index + 1} de $total',
+        'Obra ${index + 1} de $total${isNew ? ' · nova' : ''}',
         style: GoogleFonts.poppins(
           fontSize: AppFontSize.sm,
           fontWeight: FontWeight.w600,
@@ -300,6 +308,9 @@ class QrCodeField extends StatelessWidget {
 
 /// Quadro "Imagem da obra" 120×120. Toque escolhe uma imagem da galeria; se
 /// já houver uma imagem nova selecionada, o toque a remove.
+///
+/// A imagem é reduzida pelo seletor e validada por [ImageValidator] (tipo e
+/// tamanho) antes de ser aceita; se for recusada, um aviso explica o motivo.
 class ArtworkImagePicker extends StatelessWidget {
   final XFile? file;
   final String? currentBase64;
@@ -314,13 +325,35 @@ class ArtworkImagePicker extends StatelessWidget {
     this.currentBase64,
   });
 
-  Future<void> _onTap() async {
+  Future<void> _onTap(BuildContext context) async {
     if (file != null) {
       onChanged(null);
       return;
     }
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (picked != null) onChanged(picked);
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: ImageValidator.pickMaxDimension,
+      maxHeight: ImageValidator.pickMaxDimension,
+      imageQuality: ImageValidator.pickQuality,
+    );
+    if (picked == null) return;
+
+    final erro = ImageValidator.validate(
+      name: picked.name.isNotEmpty ? picked.name : picked.path,
+      mimeType: picked.mimeType,
+      lengthInBytes: await picked.length(),
+    );
+    if (erro != null) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBarRejeitada(
+          titulo: 'Imagem não aceita',
+          subtitulo: erro,
+        ).buildSnackBar(context),
+      );
+      return;
+    }
+    onChanged(picked);
   }
 
   @override
@@ -355,7 +388,7 @@ class ArtworkImagePicker extends StatelessWidget {
               color: AppColors.surface,
             ),
             child: InkWell(
-              onTap: _onTap,
+              onTap: () => _onTap(context),
               borderRadius: BorderRadius.circular(AppRadius.md),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(14),

@@ -20,8 +20,9 @@ class ArtworkService {
       );
 
   /// Cria uma obra de arte para uma dada exposição, lidando com upload de arquivos (imagem e QR code).
-  /// Retorna `true` se a obra for criada com sucesso.
-  Future<bool> createArtworkMultipart({
+  /// Retorna o `ArtworkOutputDTO` criado (`{id, nome, descricao, nomeArtista,
+  /// qrCode, link, image}`); lança [ApiException] em caso de falha.
+  Future<Map<String, dynamic>> createArtworkMultipart({
     required int exhibitionId,
     required String nome,
     required String descricao,
@@ -43,7 +44,10 @@ class ArtworkService {
       files: [if (imagem != null) await _imageFile(imagem)],
     );
 
-    if (response.isSuccess) return true;
+    if (response.isSuccess) {
+      final body = response.body;
+      return body is Map<String, dynamic> ? body : const {};
+    }
     if (response.statusCode == 403) throw const PermissionChangedException();
     if ((response.serverMessage ?? '').contains(
       'value too long for type character varying',

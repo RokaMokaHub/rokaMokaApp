@@ -55,6 +55,28 @@ void main() {
     });
   }
 
+  final menuMais = {
+    UserRole.administrador: ['Permissões', 'Exposição', 'Locais'],
+    UserRole.curador: ['Permissões'],
+    UserRole.pesquisador: ['Exposição', 'Locais'],
+  };
+  const todasOpcoes = ['Permissões', 'Exposição', 'Locais'];
+
+  menuMais.forEach((role, opcoes) {
+    testWidgets('${role.name}: menu "Mais" mostra $opcoes', (tester) async {
+      await pumpBar(tester, role);
+      await tester.tap(find.text('Mais'));
+      await tester.pumpAndSettle();
+      for (final opcao in todasOpcoes) {
+        expect(
+          find.text(opcao),
+          opcoes.contains(opcao) ? findsOneWidget : findsNothing,
+          reason: opcao,
+        );
+      }
+    });
+  });
+
   testWidgets('abas principais repassam o índice para onTap', (tester) async {
     final taps = await pumpBar(tester, UserRole.comum);
     await tester.tap(find.text('Coleções'));

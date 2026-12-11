@@ -143,6 +143,11 @@ class ApiClient {
   }
 }
 
+/// Mensagem exibida quando o servidor recusa o envio por tamanho (HTTP 413).
+const String payloadTooLargeMessage =
+    'O arquivo enviado é maior do que o servidor aceita. '
+    'Escolha uma imagem menor.';
+
 /// Resposta decodificada da API.
 class ApiResponse {
   final int statusCode;
@@ -197,6 +202,11 @@ class ApiResponse {
   }
 
   ApiException toException(String fallbackMessage) {
+    // 413 vem do Spring (limite de multipart) ou do proxy reverso, em geral
+    // sem o envelope da API: a mensagem do servidor não serve ao usuário.
+    if (statusCode == HttpStatus.requestEntityTooLarge) {
+      return ApiException(payloadTooLargeMessage, statusCode: statusCode);
+    }
     if (statusCode >= 500) {
       return ApiException(
         'O servidor encontrou um problema. Tente novamente mais tarde.',

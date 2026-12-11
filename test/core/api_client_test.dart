@@ -125,6 +125,23 @@ void main() {
       );
     });
 
+    test('413 (upload grande demais) vira mensagem amigável', () async {
+      final api = _client(
+        (_) async =>
+            http.Response('<html>413 Request Entity Too Large</html>', 413),
+      );
+
+      final response = await api.get(uri);
+      expect(
+        () => response.ensureSuccess('fallback'),
+        throwsA(
+          isA<ApiException>()
+              .having((e) => e.message, 'message', payloadTooLargeMessage)
+              .having((e) => e.statusCode, 'statusCode', 413),
+        ),
+      );
+    });
+
     test('corpo não-JSON (ex.: HTML de proxy) não quebra o parse', () async {
       final api = _client(
         (_) async => http.Response('<html>Bad Gateway</html>', 502),
